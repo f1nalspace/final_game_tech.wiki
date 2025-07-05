@@ -1,7 +1,8 @@
 Please use the following guidelines for formatting C/C++ code when contributing to any of my "final" projects.
 
 All those are based on Visual Studio 2022 formatting rules for C/C++.
-Therefore the structure of this guide matches exactly the VS C/C++ code style (Options -> Text Editor > C/C++ > Code Style).
+
+Therefore the structure of this guide matches exactly the C/C++ code style of Visual Studio (Options -> Text Editor > C/C++ > Code Style).
 
 ***
 
@@ -49,3 +50,29 @@ Therefore the structure of this guide matches exactly the VS C/C++ code style (O
 - [ ] Indent access specifier
 - [x] Indent namespace contents
 - [x] Preserve indentation of comments
+
+### New Lines
+
+- Position of Open Braces
+  - Position of open braces for namespaces
+    - [x] Keep on the same line, but add a space before
+  - Position of open braces for types
+    - [x] Keep on the same line, but add a space before
+  - Position of open braces for functions
+    - [x] Keep on the same line, but add a space before
+  - Position of open braces for control blocks
+    - [x] Keep on the same line, but add a space before
+  - Position of open braces for lambdas
+    - [x] Keep on the same line, but add a space before
+  - Position of open braces for scopes
+    - [ ] Place braces on separate lines
+
+- Position of Close Braces
+  - [ ] For empty types, move closing braces to the same line as opening brace
+  - [ ] For empty function bodies, move closing braces to the same line as opening braces
+
+- Position of Keywords
+  - [ ] Place 'catch' and similar keywords on a new line
+  - [ ] Place 'else' and similar keywords on a new line
+  - [ ] Place 'else' on a new line
+  - [ ] Place 'while' in a do-while loop on a new line
