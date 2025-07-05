@@ -348,28 +348,22 @@ void Function(int a) {
 ```
 
 - Spacing for braces
-  - [ ] Insert space before opening brace of blocks
-
-```Cpp
-if (i == 0) {
-    return 0;
-}
-```
-
+  - [x] Insert space before opening brace of blocks
   - [ ] Insert space between empty braces
-
-```Cpp
-void Function() {
-    int *i = new int{};
-    if (i != nullptr) {}
-}
-```
-
   - [x] Insert space before opening brace of uniform initialization and initializer list
   - [x] Insert space within braces of uniform initialization and initializer list
   - [x] Preserve spaces inside uniform initialization and initializer list
 
 ```Cpp
+if (i == 0) {
+    return 0;
+}
+
+void Function() {
+    int *i = new int{};
+    if (i != nullptr) {}
+}
+
 void Function() {
     vector<int> numbers = { 1, 2, 3 };
 }
@@ -377,5 +371,108 @@ void Function() {
 void Function() {
     vector<int> numbers = { 1,  2,  3,
                             10, 20, 30 };
+}
+```
+
+- Spacing for brackets
+  - [ ] Insert space before opening square brackets 
+  - [ ] Insert space within square brackets
+  - [ ] Insert space before empty square brackets
+  - [ ] Insert space between empty square brackets
+  - [x] Group square brackets for multi-dimensional arrays together
+  - [ ] Insert space within square brackets for lambdas
+  - [ ] Insert space between empty square brackets for lambdas
+
+```Cpp
+int Front(const vector<int> &numbers) {
+    return numbers[0];
+}
+
+void Function() {
+    int numbers[] = { 1, 2, 3 };
+}
+
+void Function() {
+    int numbers [ ][3] = { 1, 2, 3 };
+    numbers [0][0] = 0;
+}
+
+void Function(int a) {
+    auto empty = [a] { return; };
+}
+
+void Function() {
+    auto empty = [] { return; };
+}
+```
+
+- Spacing for delimeters
+  - [ ] Insert space before commas
+  - [x] Insert space after commas
+  - [x] Remove spaces before and after member operators
+  - [x] Insert spaces before colon for base in type declarations
+  - [x] Insert spaces before colon for constructors
+  - [x] Remove space before semicolons
+  - [x] Insert space after semicolons
+
+```Cpp
+void Function1(int a, int b) {
+    Function2(a, b);
+}
+
+void Function(vector<int> &numbers) {
+    numbers.push_back(0);
+}
+
+class MyClass : public MyBaseClass {
+}
+
+MyClass::MyClass() : m_variable(0) {
+}
+
+void Function(int a) {
+    for (int i = 1; i <= a; i++)
+        cout << i << endl;
+}
+```
+
+- Spacing for operators
+  - [x] Remove spaces between and after binary operators
+  - Binary operators
+    - [x] Insert spaces before and after binary operators
+    - [ ] Remove spaces around binary operators
+    - [ ] Don't change spaces around binary operators
+  - Assignment operators
+    - [x] Insert spaces around assignment operators
+    - [ ] Remove spaces around assignment operators
+    - [ ] Don't change spaces around assignment operators
+  - Pointer/reference alignment
+    - [ ] Align left
+    - [ ] Align center
+    - [x] Align right
+    - [ ] Leave unchanged
+  - Conditional operator
+    - [x] Insert spaces around conditional operators
+    - [ ] Remove spaces around conditional operators
+    - [ ] Don't change spaces around conditional operators
+
+```Cpp
+// Remove spaces between and after binary operators
+void Function(int a, int b) {
+    a++;
+    ++b;
+}
+
+// Spaces before and after binary operators
+void Function(int a, int b) {
+    int sum = a + b;
+}
+
+// Pointer/reference alignment to the right
+void Function(int *pInt, vector<int> &numbers);
+
+// Insert spaces between condition operators
+void Function(int a) {
+    bool positive = a > 0 ? true : false;
 }
 ```
