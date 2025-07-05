@@ -298,54 +298,19 @@ do {
   - [ ] Insert space within parenthesis of an argument list
   - [ ] Insert space between parenthesis when argument list is empty
 
-```Cpp
-void Function1(int a) {
-    Function2(a);
-}
-
-void Function1() {
-    Function2();
-}
-```
-
 - Spacing for control blocks
   - [x] Insert space between keyword and opening parenthesis
   - [ ] Insert space within parenthesis of a control statement
 
-```Cpp
-void Function(int a, int b) {
-    if (a < b) {
-    }
-}
-```
-
 - Spacing for lambdas
   - [x] Insert space before opening parenthesis of lambda parameter list
-
-```Cpp
-void Function() {
-    auto square = [] (int a) { return a * a; };
-}
-```
 
 - Spacing for C-style cases
   - [ ] Insert space within parenthesis of a C-style cast
   - [ ] Insert space after closing parenthesis of C-style cast
 
-```Cpp
-void Function(int a) {
-    double b = (double)a / 2;
-}
-```
-
 - Spacing for expressions
   - [ ] Insert space within parenthesis of parenthesized expression
-
-```Cpp
-void Function(int a) {
-    int b = (a + 1) / 2;
-}
-```
 
 - Spacing for braces
   - [x] Insert space before opening brace of blocks
@@ -353,26 +318,6 @@ void Function(int a) {
   - [x] Insert space before opening brace of uniform initialization and initializer list
   - [x] Insert space within braces of uniform initialization and initializer list
   - [x] Preserve spaces inside uniform initialization and initializer list
-
-```Cpp
-if (i == 0) {
-    return 0;
-}
-
-void Function() {
-    int *i = new int{};
-    if (i != nullptr) {}
-}
-
-void Function() {
-    vector<int> numbers = { 1, 2, 3 };
-}
-
-void Function() {
-    vector<int> numbers = { 1,  2,  3,
-                            10, 20, 30 };
-}
-```
 
 - Spacing for brackets
   - [ ] Insert space before opening square brackets 
@@ -383,58 +328,14 @@ void Function() {
   - [ ] Insert space within square brackets for lambdas
   - [ ] Insert space between empty square brackets for lambdas
 
-```Cpp
-int Front(const vector<int> &numbers) {
-    return numbers[0];
-}
-
-void Function() {
-    int numbers[] = { 1, 2, 3 };
-}
-
-void Function() {
-    int numbers [ ][3] = { 1, 2, 3 };
-    numbers [0][0] = 0;
-}
-
-void Function(int a) {
-    auto empty = [a] { return; };
-}
-
-void Function() {
-    auto empty = [] { return; };
-}
-```
-
 - Spacing for delimeters
   - [ ] Insert space before commas
   - [x] Insert space after commas
   - [x] Remove spaces before and after member operators
-  - [x] Insert spaces before colon for base in type declarations
-  - [x] Insert spaces before colon for constructors
+  - [ ] Insert spaces before colon for base in type declarations
+  - [ ] Insert spaces before colon for constructors
   - [x] Remove space before semicolons
   - [x] Insert space after semicolons
-
-```Cpp
-void Function1(int a, int b) {
-    Function2(a, b);
-}
-
-void Function(vector<int> &numbers) {
-    numbers.push_back(0);
-}
-
-class MyClass : public MyBaseClass {
-}
-
-MyClass::MyClass() : m_variable(0) {
-}
-
-void Function(int a) {
-    for (int i = 1; i <= a; i++)
-        cout << i << endl;
-}
-```
 
 - Spacing for operators
   - [x] Remove spaces between and after binary operators
@@ -457,6 +358,115 @@ void Function(int a) {
     - [ ] Don't change spaces around conditional operators
 
 ```Cpp
+// Remove spacing between function names and opening parentheses of argument lists
+// No space within parentheses of an argument lists
+void Function1(int a) {
+    Function2(a);
+}
+
+// No space between parentheses when argument list is empty
+void Function1()
+{
+    Function2();
+}
+
+// Insert space between keyword and opening parenthesis
+// No space within parenthesis of a control statement
+void Function(int a, int b) {
+    if (a < b) {
+    }
+}
+
+// Insert space before opening parenthesis of lambda parameter list
+void Function() {
+    auto square = [] (int a) { return a * a; };
+}
+
+// No space within parenthesis of a C-style cast
+// No space after closing parenthesis of C-style cast
+void Function(int a) {
+    double b = (double)a / 2;
+}
+
+// No space within parenthesis of parenthesized expression
+void Function(int a) {
+    int b = (a + 1) / 2;
+}
+
+// Insert space before opening brace of blocks
+if (i == 0) {
+    return 0;
+}
+
+// No space between empty braces
+void Function() {
+    int *i = new int{};
+    if (i != nullptr) {}
+}
+
+// Insert space within braces of uniform initialization and initializer lists
+void Function() {
+    vector<int> numbers = { 1, 2, 3 };
+}
+
+// Preserve spaces inside uniform initialization and initializer lists
+void Function() {
+    vector<int> numbers = { 1,  2,  3,
+                            10, 20, 30 };
+}
+
+// No space before/within square bracket
+int Front(const vector<int> &numbers) {
+    return numbers[0];
+}
+
+// No space before empty square brackets
+void Function() {
+    int numbers[] = { 1, 2, 3 };
+}
+
+// Group square brackets for multi-dimensional arrays together
+void Function() {
+    int numbers [][3] = { 1, 2, 3 };
+    numbers [0][0] = 0;
+}
+
+// No space within square brackets for lambdas
+void Function(int a) {
+    auto empty = [a] { return; };
+}
+
+// No space between empty square brackets for lambdas
+void Function() {
+    auto empty = [] { return; };
+}
+
+// No spacing before commas
+// Insert spacing after commas
+void Function1(int a, int b) {
+    Function2(a, b);
+}
+
+// Remove spaces before and after member operators
+void Function(vector<int> &numbers) {
+    numbers.push_back(0);
+}
+
+// No space before colon for base in type declarations
+class MyClass: public MyBaseClass {
+}
+
+// No space before colon for constructors
+MyClass::MyClass(): m_variable(0) {
+}
+
+// Remove space before semicolons
+// Insert space after semicolons
+void Function(int a) {
+    for (int i = 1; i <= a; i++)
+        cout << i << endl;
+}
+
 // Remove spaces between and after binary operators
 void Function(int a, int b) {
     a++;
