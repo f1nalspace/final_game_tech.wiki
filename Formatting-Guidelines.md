@@ -50,10 +50,8 @@ Therefore the structure of this guide matches exactly the C/C++ code style of Vi
 
 ```Cpp
 
-class MyClass
-{
-    int Function()
-    {
+class MyClass {
+    int Function() {
         return 0;
     }
 }
@@ -94,8 +92,7 @@ void Function(int a,
 - [ ] Indent braces following a case statement
 
 ```Cpp
-switch (name) 
-{
+switch (name) {
     case 1:
     {
         break;
@@ -108,13 +105,11 @@ switch (name)
 - [ ] Indent braces of lambdas
 
 ```Cpp
-auto square = [](int number)
-{
+auto square = [](int number) {
     return number * number;
 };
 
-for_each(v.begin(), v.end(), [](int &number)
-{
+for_each(v.begin(), v.end(), [](int &number) {
     number++;
 });
 ```
@@ -125,10 +120,8 @@ for_each(v.begin(), v.end(), [](int &number)
   - [ ] Leave indented
 
 ```Cpp
-class MyClass
-{
-    void Function()
-    {
+class MyClass {
+    void Function() {
         goto MyLabel;
     MyLabel:
         return;
@@ -142,10 +135,8 @@ class MyClass
   - [ ] Leave indented
 
 ```Cpp
-class MyClass
-{
-    void Function()
-    {
+class MyClass {
+    void Function() {
 #if DEBUG
         DebugPrint();
 #endif
@@ -156,8 +147,7 @@ class MyClass
 - [ ] Indent access specifier
 
 ```Cpp
-class MyClass
-{
+class MyClass {
 public:
     MyClass();
 }
@@ -168,8 +158,7 @@ public:
 ```Cpp
 namespace MyNamespace
 {
-    struct MyStruct
-    {
+    struct MyStruct {
         int variable;
     };
 }
@@ -251,8 +240,7 @@ void Function() {
     - [ ] Don't automatically reposition
 
 ```Cpp
-void Function()
-{
+void Function() {
     auto lambda1 = []() {
     };
     auto lambda2 = [&]() {
@@ -263,8 +251,7 @@ void Function()
     - [ ] Place braces on separate lines
 
 ```Cpp
-void Function()
-{
+void Function() {
     // Scope
     { int i;
     }
@@ -273,18 +260,13 @@ void Function()
 
 - Position of Close Braces
   - [ ] For empty types, move closing braces to the same line as opening brace
-
-```Cpp
-class MyException
-{
-}
-```
-
   - [ ] For empty function bodies, move closing braces to the same line as opening braces
 
 ```Cpp
-MyClass::~MyClass()
-{
+class MyException {
+}
+
+MyClass::~MyClass() {
 }
 ```
 
@@ -313,3 +295,35 @@ do {
     - [ ] Insert a space
     - [x] Remove spaces
     - [ ] Don't change spaces
+  - [ ] Insert space within parenthesis of an argument list
+  - [ ] Insert space between parenthesis when argument list is empty
+
+```Cpp
+void Function1(int a) {
+    Function2(a);
+}
+
+void Function1() {
+    Function2();
+}
+```
+
+- Spacing for control blocks
+  - [x] Insert space between keyword and opening parenthesis
+  - [ ] Insert space within parenthesis of a control statement
+
+```Cpp
+void Function(int a, int b) {
+    if (a < b) {
+    }
+}
+```
+
+- Spacing for lambdas
+  - [x] Insert space before opening parenthesis of lambda parameter list
+
+```Cpp
+void Function() {
+    auto square = [] (int a) { return a * a; };
+}
+```
