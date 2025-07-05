@@ -47,29 +47,146 @@ Therefore the structure of this guide matches exactly the C/C++ code style of Vi
 ### Indentation
 
 - [ ] Indent braces
+
+```Cpp
+
+class MyClass
+{
+    int Function()
+    {
+        return 0;
+    }
+}
+
+```
+
 - Indent each line relative to
   - [ ] Outermost parenthesis
   - [ ] Innermost parenthesis
   - [x] Beginning of statement
+
+```Cpp
+value1 = 1 + OuterFunction(nullptr,
+    InnerFunction(true,
+    false));
+
+value2 = 2 +
+    OuterFunction(nullptr,
+    InnerFunction(true, false));
+
+value3 = 3 +
+    InnerFunction(true,
+    false);
+```
+
 - With parentheses, align new lines when i type them
   - [ ] Align contents to opening parenthesis
   - [x] Indent new lines
 - [x] In existing code, use the setting for alignment of new lines within parenthesis
+
+```Cpp
+void Function(int a,
+    int b);
+```
+
 - [x] Indent case contents
 - [x] Indent case labels
 - [ ] Indent braces following a case statement
+
+```Cpp
+switch (name) 
+{
+    case 1:
+    {
+        break;
+    }
+    case 2:
+        break;
+}
+```
+
 - [ ] Indent braces of lambdas
+
+```Cpp
+auto square = [](int number)
+{
+    return number * number;
+};
+
+for_each(v.begin(), v.end(), [](int &number)
+{
+    number++;
+});
+```
+
 - Position of goto labels
   - [x] One indent to the left
   - [ ] Move to the leftmost column
   - [ ] Leave indented
+
+```Cpp
+class MyClass
+{
+    void Function()
+    {
+        goto MyLabel;
+    MyLabel:
+        return;
+    }
+}
+```
+
 - Position of preprocessor directives
   - [ ] One indent to the left
   - [x] Move to the leftmost column
   - [ ] Leave indented
+
+```Cpp
+class MyClass
+{
+    void Function()
+    {
+#if DEBUG
+        DebugPrint();
+#endif
+    }
+}
+```
+
 - [ ] Indent access specifier
+
+```Cpp
+class MyClass
+{
+public:
+    MyClass();
+}
+```
+
 - [x] Indent namespace contents
+
+```Cpp
+namespace MyNamespace
+{
+    struct MyStruct
+    {
+        int variable;
+    };
+}
+```
+
 - [x] Preserve indentation of comments
+
+```Cpp
+ #pragma once
+
+         //////////////////
+         // Declarations //
+         //////////////////
+
+ void Function1();
+ void Function2();
+```
 
 ### New Lines
 
