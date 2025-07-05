@@ -3,6 +3,8 @@ Please use the following guidelines for formatting C/C++ code when contributing 
 All those are based on Visual Studio 2022 formatting rules for C/C++.
 Therefore the structure of this guide matches exactly the VS C/C++ code style (Options -> Text Editor > C/C++ > Code Style).
 
+***
+
 # Code Style
 
 ## General
