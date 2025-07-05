@@ -75,15 +75,25 @@ Therefore the structure of this guide matches exactly the C/C++ code style of Vi
 
 - Position of Open Braces
   - Position of open braces for namespaces
+    - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
+    - [ ] Don't automatically reposition
   - Position of open braces for types
+    - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
+    - [ ] Don't automatically reposition
   - Position of open braces for functions
+    - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
+    - [ ] Don't automatically reposition
   - Position of open braces for control blocks
+    - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
+    - [ ] Don't automatically reposition
   - Position of open braces for lambdas
+    - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
+    - [ ] Don't automatically reposition
   - Position of open braces for scopes
     - [ ] Place braces on separate lines
 
@@ -93,7 +103,6 @@ Therefore the structure of this guide matches exactly the C/C++ code style of Vi
 
 - Position of Keywords
   - [ ] Place 'catch' and similar keywords on a new line
-  - [ ] Place 'else' and similar keywords on a new line
   - [ ] Place 'else' on a new line
   - [ ] Place 'while' in a do-while loop on a new line
 
