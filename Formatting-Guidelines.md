@@ -178,14 +178,14 @@ namespace MyNamespace
 - [x] Preserve indentation of comments
 
 ```Cpp
- #pragma once
+#pragma once
 
          //////////////////
          // Declarations //
          //////////////////
 
- void Function1();
- void Function2();
+void Function1();
+void Function2();
 ```
 
 ### New Lines
@@ -195,33 +195,116 @@ namespace MyNamespace
     - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
     - [ ] Don't automatically reposition
+
+```Cpp
+namespace Namespace1 {
+    namespace Namespace2 {
+    }
+}
+```
+
   - Position of open braces for types
     - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
     - [ ] Don't automatically reposition
+
+```Cpp
+struct MyStruct {
+    int unused;
+};
+
+class Mylass1 {
+    int unused;
+};
+```
+
   - Position of open braces for functions
     - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
     - [ ] Don't automatically reposition
+
+```Cpp
+void Function2() {
+}
+
+void Class1::Function1() {
+}
+```
+
   - Position of open braces for control blocks
     - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
     - [ ] Don't automatically reposition
+
+```Cpp
+void Function() {
+    while (cin >> word) {
+        if (word.length() > 2) {
+        }
+    }
+}
+```
+
   - Position of open braces for lambdas
     - [ ] Move to a new line
     - [x] Keep on the same line, but add a space before
     - [ ] Don't automatically reposition
+
+```Cpp
+void Function()
+{
+    auto lambda1 = []() {
+    };
+    auto lambda2 = [&]() {
+    };
+}
+```
   - Position of open braces for scopes
     - [ ] Place braces on separate lines
 
+```Cpp
+void Function()
+{
+    // Scope
+    { int i;
+    }
+}
+```
+
 - Position of Close Braces
   - [ ] For empty types, move closing braces to the same line as opening brace
+
+```Cpp
+class MyException
+{
+}
+```
+
   - [ ] For empty function bodies, move closing braces to the same line as opening braces
+
+```Cpp
+MyClass::~MyClass()
+{
+}
+```
 
 - Position of Keywords
   - [ ] Place 'catch' and similar keywords on a new line
   - [ ] Place 'else' on a new line
   - [ ] Place 'while' in a do-while loop on a new line
+
+```Cpp
+try {
+} catch (...) {
+}
+
+if (a < b) {
+} else {
+}
+
+do {
+} while (false);
+```
 
 ### Spacing
 
