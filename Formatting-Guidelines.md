@@ -16,6 +16,8 @@ Therefore the structure of this guide matches exactly the VS C/C++ code style (O
 
 ## Formatting
 
+### General
+
 - [ ] Automatically indent when i type a tab
 - [x] Automatically format statement when i type a;
 - [x] Automatically format block when i type a }
@@ -27,3 +29,23 @@ Therefore the structure of this guide matches exactly the VS C/C++ code style (O
   - [x] Run ClangFormat for all formatting scenarios
 - Default formatting style
   - [x] Visual Studio
+
+### Indentation
+
+- [ ] Indent braces
+- Indent each line relative to
+  - [x] Beginning of statement
+- With parantheses, align new lines when i type them
+  - [x] Indent new lines
+- [x] In existing code, use the setting for alignment of new lines within parenthesis
+- [x] Indent case contents
+- [x] Indent case labels
+- [ ] Indent braces following a case statement
+- [ ] Indent braces of lambdas
+- Position of goto labels
+  - [x] One indent to the left
+- Position of preprocessor directives
+  - [x] Move to the leftmost column
+- [ ] Indent access specifier
+- [x] Indent namespace contents
+- [x] Preserve indentation of comments
