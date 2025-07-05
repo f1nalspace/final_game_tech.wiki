@@ -327,3 +327,55 @@ void Function() {
     auto square = [] (int a) { return a * a; };
 }
 ```
+
+- Spacing for C-style cases
+  - [ ] Insert space within parenthesis of a C-style cast
+  - [ ] Insert space after closing parenthesis of C-style cast
+
+```Cpp
+void Function(int a) {
+    double b = (double)a / 2;
+}
+```
+
+- Spacing for expressions
+  - [ ] Insert space within parenthesis of parenthesized expression
+
+```Cpp
+void Function(int a) {
+    int b = (a + 1) / 2;
+}
+```
+
+- Spacing for braces
+  - [ ] Insert space before opening brace of blocks
+
+```Cpp
+if (i == 0) {
+    return 0;
+}
+```
+
+  - [ ] Insert space between empty braces
+
+```Cpp
+void Function() {
+    int *i = new int{};
+    if (i != nullptr) {}
+}
+```
+
+  - [x] Insert space before opening brace of uniform initialization and initializer list
+  - [x] Insert space within braces of uniform initialization and initializer list
+  - [x] Preserve spaces inside uniform initialization and initializer list
+
+```Cpp
+void Function() {
+    vector<int> numbers = { 1, 2, 3 };
+}
+
+void Function() {
+    vector<int> numbers = { 1,  2,  3,
+                            10, 20, 30 };
+}
+```
