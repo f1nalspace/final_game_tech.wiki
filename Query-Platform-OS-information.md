@@ -8,7 +8,11 @@ FPL provides a couple of functions for querying operating system or platform inf
 
 # <a name="section_category_platform_type"></a> Get Current Platform Type/Name
 
-Use [fplGetPlatformType()](Platform-functions#ga49aadcfe9d1031818c9cedfe70e02705) to get the current [fplPlatformType](Settings-Configurations#gacd1fb91ca6bc11081b1694e14cae9b04) . This can be useful to do different operations on different platforms. Use [fplGetPlatformName()](Platform-functions#gaf721f921d4e1793485e7b0873b92bbe2) to get a string representation for the given [fplPlatformType](Settings-Configurations#gacd1fb91ca6bc11081b1694e14cae9b04) .
+Use [fplGetPlatformType()](Platform-functions#ga49aadcfe9d1031818c9cedfe70e02705) to get the current [fplPlatformType](Settings-Configurations#gacd1fb91ca6bc11081b1694e14cae9b04) .
+
+This can be useful to do different operations on different platforms.
+
+Use [fplGetPlatformName()](Platform-functions#gaf721f921d4e1793485e7b0873b92bbe2) to get a string representation for the given [fplPlatformType](Settings-Configurations#gacd1fb91ca6bc11081b1694e14cae9b04) .
 
 ```c
  currentPlatform = ();
@@ -18,7 +22,9 @@ const char *platformName = (currentPlatform);
 
 # <a name="section_category_platform_os_version"></a> Query OS Version, Kernel, Distribution etc.
 
-You can retrieve the version/name of your operating system by calling [fplOSGetVersionInfos()](Operating-system-Infos#ga9987ace368c24cef1720ea68d422dd53) . See [fplOSVersionInfos](fplOSVersionInfos-Struct-Reference) for more details.
+You can retrieve the version/name of your operating system by calling [fplOSGetVersionInfos()](Operating-system-Infos#ga9987ace368c24cef1720ea68d422dd53) .
+
+See [fplOSVersionInfos](fplOSVersionInfos-Struct-Reference) for more details.
 
 ```c
  infos = ;

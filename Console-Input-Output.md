@@ -5,7 +5,9 @@
 - [Reading a character](#section_category_console_input)
 - [Notes](#section_category_console_notes)
 
-FPL provides a couple of functions for writing text to the console and reading a single character from it. These work with the standard output and standard error streams.
+FPL provides a couple of functions for writing text to the console and reading a single character from it.
+
+These work with the standard output and standard error streams.
 
 > **Note:** To get an actual console window on Windows, include the
 > 
@@ -26,7 +28,9 @@ Use [fplConsoleOut()](Console-functions#ga1497e859bae3337de01c16a0bd524c6c) to w
 
 # <a name="section_category_console_formatout"></a> Writing formatted text
 
-For printf-style formatting, use [fplConsoleFormatOut()](Console-functions#ga247dcad4f9344892b80ac2c020118750) for the standard output and [fplConsoleFormatError()](Console-functions#gafb6346ec068353297b8be6dd2da20375) for the standard error stream. Both take a format string followed by a variable number of arguments.
+For printf-style formatting, use [fplConsoleFormatOut()](Console-functions#ga247dcad4f9344892b80ac2c020118750) for the standard output and [fplConsoleFormatError()](Console-functions#gafb6346ec068353297b8be6dd2da20375) for the standard error stream.
+
+Both take a format string followed by a variable number of arguments.
 
 ```c
 int frame = 42;

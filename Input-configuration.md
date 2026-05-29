@@ -12,7 +12,11 @@
 
 # <a name="section_category_input_config_overview"></a> Overview
 
-The input subsystem is split into three independent sources - **Keyboard**, **Mouse** and **Gamepad** - and into multiple backends per platform (XInput, Win32 keyboard/mouse, X11 keyboard/mouse, Linux Joystick, etc.). Sources are selected through the [fplInitFlags](Settings-Configurations#ga293c13e9c1e86f845da8815f01cc254d) passed to [fplPlatformInit](Platform-functions#ga363c31ec4f04f13db0590ecf60581383), while backends are selected through the [fplInputSettings](fplInputSettings-Struct-Reference) structure or compiled out via preprocessor switches. Input can be used with or without a window. When no window is present, the backends operate in detached mode and the application drives the subsystem itself - see [Using input without a window](#section_category_input_config_no_window).
+The input subsystem is split into three independent sources - **Keyboard**, **Mouse** and **Gamepad** - and into multiple backends per platform (XInput, Win32 keyboard/mouse, X11 keyboard/mouse, Linux Joystick, etc.).
+
+Sources are selected through the [fplInitFlags](Settings-Configurations#ga293c13e9c1e86f845da8815f01cc254d) passed to [fplPlatformInit](Platform-functions#ga363c31ec4f04f13db0590ecf60581383), while backends are selected through the [fplInputSettings](fplInputSettings-Struct-Reference) structure or compiled out via preprocessor switches.
+
+Input can be used with or without a window. When no window is present, the backends operate in detached mode and the application drives the subsystem itself - see [Using input without a window](#section_category_input_config_no_window).
 
 # <a name="section_category_input_config_initflags"></a> Selecting input sources via init flags
 
@@ -22,7 +26,9 @@ Each input source has its own flag in [fplInitFlags](Settings-Configurations#ga2
 - [fplInitFlags_Mouse](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da112aba4a33d19255a236b8d069935f7e)
 - [fplInitFlags_Gamepad](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da30df3e6c2015ed3459778de61a5deab9)
 
-The composite [fplInitFlags_Input](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254daaf7a0dcd15148cf792c916a53f59bdb6) is the bitwise OR of all three. [fplInitFlags_All](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da1efcac3983d042db1f6266af67535a71) also enables every input source. [fplInitFlags_Window](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da7879628f0f9baec9366b3cda11d7e16b) implies [fplInitFlags_Keyboard](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da2784b83459ea048b61ab9677563fc367) and [fplInitFlags_Mouse](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da112aba4a33d19255a236b8d069935f7e), so windowed applications keep working without changes. Gamepads must always be requested explicitly with [fplInitFlags_Gamepad](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da30df3e6c2015ed3459778de61a5deab9).
+The composite [fplInitFlags_Input](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254daaf7a0dcd15148cf792c916a53f59bdb6) is the bitwise OR of all three. [fplInitFlags_All](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da1efcac3983d042db1f6266af67535a71) also enables every input source.
+
+[fplInitFlags_Window](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da7879628f0f9baec9366b3cda11d7e16b) implies [fplInitFlags_Keyboard](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da2784b83459ea048b61ab9677563fc367) and [fplInitFlags_Mouse](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da112aba4a33d19255a236b8d069935f7e), so windowed applications keep working without changes. Gamepads must always be requested explicitly with [fplInitFlags_Gamepad](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da30df3e6c2015ed3459778de61a5deab9).
 
 ```c
 // Console-only application that polls a gamepad
@@ -35,7 +41,9 @@ if ((, &settings)) {
 
 # <a name="section_category_input_config_backends"></a> Selecting input backends
 
-A backend is a concrete implementation that talks to the operating system (XInput, /dev/input/jsX, X11, etc.). Several backends can be active at once - for example XInput and DirectInput cover different gamepad classes on Windows. By default all backends compiled into the build are enabled. To restrict which backends are used at runtime, populate [fplInputSettings::enabledBackends](fplInputSettings-Struct-Reference#a3f4b9b602e4378dd918b71b1e0edeb6c) with [fplInputBackendMaskEnable](Settings-Configurations#gac387c758bb8ac9694a73c0eaf48cb55a) / [fplInputBackendMaskDisable](Settings-Configurations#ga4a553b9ebc3a77a9f7e878e7aa808463) :
+A backend is a concrete implementation that talks to the operating system (XInput, /dev/input/jsX, X11, etc.). Several backends can be active at once - for example XInput and DirectInput cover different gamepad classes on Windows.
+
+By default all backends compiled into the build are enabled. To restrict which backends are used at runtime, populate [fplInputSettings::enabledBackends](fplInputSettings-Struct-Reference#a3f4b9b602e4378dd918b71b1e0edeb6c) with [fplInputBackendMaskEnable](Settings-Configurations#gac387c758bb8ac9694a73c0eaf48cb55a) / [fplInputBackendMaskDisable](Settings-Configurations#ga4a553b9ebc3a77a9f7e878e7aa808463) :
 
 ```c
  settings;
@@ -52,7 +60,9 @@ if ((, &settings)) {
 }
 ```
 
-Bits for backends that are not compiled in (or not supported on the current platform) are silently ignored at init time. To inspect which backends the build supports use [fplGetInputBackendSupport](Input-types-and-functions#gaa977aee50d8dc6d587446d4a1e1ac0aa) :
+Bits for backends that are not compiled in (or not supported on the current platform) are silently ignored at init time.
+
+To inspect which backends the build supports use [fplGetInputBackendSupport](Input-types-and-functions#gaa977aee50d8dc6d587446d4a1e1ac0aa) :
 
 ```c
  supports[16];
@@ -77,7 +87,9 @@ for (uint32_t i = 0; i < count; ++i) {
 }
 ```
 
-Each device exposes a stable [fplInputDeviceGuid](fplInputDeviceGuid-Struct-Reference) that survives reconnects on the same backend slot. Use [fplFindInputDevice](Input-types-and-functions#ga5ddf5a0af23414f3234210b78a3348e8) to look up a single device by GUID later. Convenience wrappers [fplGetKeyboardDevices](Input-types-and-functions#gaf70109b7cad0f2ce59f33edb78c0ef41), [fplGetMouseDevices](Input-types-and-functions#gaccfba437722b033ff1bfdaae3ecf6ace), [fplGetGamepadDevices](Input-types-and-functions#ga6790cc9d780709ee1067b42549aa0bcc) return only devices of the requested source type.
+Each device exposes a stable [fplInputDeviceGuid](fplInputDeviceGuid-Struct-Reference) that survives reconnects on the same backend slot. Use [fplFindInputDevice](Input-types-and-functions#ga5ddf5a0af23414f3234210b78a3348e8) to look up a single device by GUID later.
+
+Convenience wrappers [fplGetKeyboardDevices](Input-types-and-functions#gaf70109b7cad0f2ce59f33edb78c0ef41), [fplGetMouseDevices](Input-types-and-functions#gaccfba437722b033ff1bfdaae3ecf6ace), [fplGetGamepadDevices](Input-types-and-functions#ga6790cc9d780709ee1067b42549aa0bcc) return only devices of the requested source type.
 
 # <a name="section_category_input_config_no_window"></a> Using input without a window
 
@@ -107,7 +119,9 @@ See the `FPL_ConsoleGamepad` demo for a complete `FPL_NO_WINDOW` example.
 
 # <a name="section_category_input_config_param_gamepad_detection_frequency"></a> Controller detection frequency
 
-Use [fplGamepadSettings::detectionFrequency](fplGamepadSettings-Struct-Reference#ad27ec229a48f0272cd8eeab4df562fcf) (accessed via [fplInputSettings::gamepad](fplInputSettings-Struct-Reference#acbc14c7e68945ac4ec6883331c40b204)) to change the frequency (in milliseconds) at which gamepad backends scan for newly connected or removed controllers. Setting this to zero forces a scan every frame, which is not recommended due to its cost. The default value is suitable for most games.
+Use [fplGamepadSettings::detectionFrequency](fplGamepadSettings-Struct-Reference#ad27ec229a48f0272cd8eeab4df562fcf) (accessed via [fplInputSettings::gamepad](fplInputSettings-Struct-Reference#acbc14c7e68945ac4ec6883331c40b204)) to change the frequency (in milliseconds) at which gamepad backends scan for newly connected or removed controllers.
+
+Setting this to zero forces a scan every frame, which is not recommended due to its cost. The default value is suitable for most games.
 
 # <a name="section_category_input_config_param_disabledevents"></a> Disable input events
 
@@ -127,4 +141,6 @@ See [Compiler Options](Compiler-Options) for the full list.
 
 # <a name="section_category_input_config_default"></a> Initialize to default settings
 
-If needed you can use [fplSetDefaultInputSettings](Settings-Configurations#ga0c7070651511b606097ba00b2d49d2a4) to reset the [fplInputSettings](fplInputSettings-Struct-Reference) structure to a default state. You don't have to use this call if you have already initialized the [fplSettings](fplSettings-Struct-Reference) structure via [fplMakeDefaultSettings](Settings-Configurations#ga2c7886820381ce83a5daab3084181747) or [fplSetDefaultSettings](Settings-Configurations#gac8ccc0c564c5f377fe8bc11de5a559f0).
+If needed you can use [fplSetDefaultInputSettings](Settings-Configurations#ga0c7070651511b606097ba00b2d49d2a4) to reset the [fplInputSettings](fplInputSettings-Struct-Reference) structure to a default state.
+
+You don't have to use this call if you have already initialized the [fplSettings](fplSettings-Struct-Reference) structure via [fplMakeDefaultSettings](Settings-Configurations#ga2c7886820381ce83a5daab3084181747) or [fplSetDefaultSettings](Settings-Configurations#gac8ccc0c564c5f377fe8bc11de5a559f0).

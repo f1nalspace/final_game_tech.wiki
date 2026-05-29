@@ -14,13 +14,17 @@
   - [Copy (n)-bytes of memory to another memory location](#subsection_category_memory_handling_ops_copy)
 - [Useful macro functions](#section_category_memory_handling_macrofuncs)
 
-FPL provides a couple of functions to allocate/set/clear memory for you. You are free to use it as you like, but you can use malloc(), free() as well if you want to.
+FPL provides a couple of functions to allocate/set/clear memory for you.
+
+You are free to use it as you like, but you can use malloc(), free() as well if you want to.
 
 # <a name="section_category_memory_handling_normal"></a> Default/Unaligned memory allocation
 
 ## <a name="subsection_category_memory_handling_normal_allocate"></a> Allocate (n)-bytes of memory
 
-To allocate a block of contiguous memory, you simply call [fplMemoryAllocate()](Memory-functions#ga6cba67b0ebe05c7abc634e5dcdb94228) with the number of bytes you want to allocate. This will return a pointer you can start to write into.
+To allocate a block of contiguous memory, you simply call [fplMemoryAllocate()](Memory-functions#ga6cba67b0ebe05c7abc634e5dcdb94228) with the number of bytes you want to allocate.
+
+This will return a pointer you can start to write into.
 
 ```c
 // Allocate 4MB of memory
@@ -78,7 +82,9 @@ Here you can see the full data-layout for a default/unaligned memory block:
 
 ## <a name="subsection_category_memory_handling_aligned_allocate"></a> Allocate custom aligned (n)-bytes of memory
 
-To allocate a **custom aligned** block of contiguous memory, you simply call [fplMemoryAlignedAllocate()](Memory-functions#gad9b4dd8af82117eba625e882362658e7) with the number of bytes you want to allocate and the custom alignment. This will return a guaranteed aligned pointer you can start to write into.
+To allocate a **custom aligned** block of contiguous memory, you simply call [fplMemoryAlignedAllocate()](Memory-functions#gad9b4dd8af82117eba625e882362658e7) with the number of bytes you want to allocate and the custom alignment.
+
+This will return a guaranteed aligned pointer you can start to write into.
 
 ```c
 // Allocate a bunch of 4x4 matrices aligned by 16-bytes

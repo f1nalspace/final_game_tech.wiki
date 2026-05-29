@@ -23,7 +23,9 @@ if ((, &settings)) {
 
 ## <a name="subsection_category_audio_general_default_init_clientcallback"></a> Setting the client callback
 
-Next is to specify the client user callback which gets invoked regularly when the audio device requires new samples to play. This [client callback](Settings-Configurations#ga28906cd41149ce74fbbffa31ab3ff2f2) can be set up in the [fplAudioSettings::clientReadCallback](fplAudioSettings-Struct-Reference#a90466243b315f6d9ea43b7bf2f23034a) field from the [fplSettings::audio](fplSettings-Struct-Reference#a930b054988c05c2fe13271dc94f75d9f) or changed by calling [fplSetAudioClientReadCallback()](Audio-functions#gaf56fde1b34be60096f36d479a437a70b) :
+Next is to specify the client user callback which gets invoked regularly when the audio device requires new samples to play.
+
+This [client callback](Settings-Configurations#ga28906cd41149ce74fbbffa31ab3ff2f2) can be set up in the [fplAudioSettings::clientReadCallback](fplAudioSettings-Struct-Reference#a90466243b315f6d9ea43b7bf2f23034a) field from the [fplSettings::audio](fplSettings-Struct-Reference#a930b054988c05c2fe13271dc94f75d9f) or changed by calling [fplSetAudioClientReadCallback()](Audio-functions#gaf56fde1b34be60096f36d479a437a70b) :
 
 ```c
 static uint32_t MyAudioPlaybackCallback(const  *nativeFormat, const uint32_t frameCount, void *outputSamples, void *userData) {
@@ -76,7 +78,9 @@ If the
 
 # <a name="section_category_audio_general_choosing_driver"></a> Choosing the audio backend
 
-By default, FPL uses the first available audio backend which is supported on your platform. If you want to force FPL to use a certain audio backend, you can do this by changing the [fplAudioSettings::backend](fplAudioSettings-Struct-Reference#ace4c53acc04e27c6672421e28aef3ae8) field in the [fplAudioSettings](fplAudioSettings-Struct-Reference) structure:
+By default, FPL uses the first available audio backend which is supported on your platform.
+
+If you want to force FPL to use a certain audio backend, you can do this by changing the [fplAudioSettings::backend](fplAudioSettings-Struct-Reference#ace4c53acc04e27c6672421e28aef3ae8) field in the [fplAudioSettings](fplAudioSettings-Struct-Reference) structure:
 
 ```c
  settings;
@@ -97,7 +101,11 @@ It is recommended to use the default [fplAudioBackendType_Auto](Settings-Configu
 
 # <a name="section_category_audio_general_autoplay"></a> Automatic play/stop of audio samples playback
 
-By default, FPL starts the playback of audio samples automatically, but only when [fplAudioSettings::clientReadCallback](fplAudioSettings-Struct-Reference#a90466243b315f6d9ea43b7bf2f23034a) was set! Also audio playback will be stopped when [fplPlatformRelease()](Platform-functions#gab7c4dbe38171030081703f71f777f9bd) is called as well. You can disable this behavior by changing the fields [fplAudioSettings::startAuto](fplAudioSettings-Struct-Reference#a5a2ee5890f2da43b7477ac0aa45671a1) and [fplAudioSettings.stopAuto](fplAudioSettings-Struct-Reference#a9efc8059b1474ac169ab8d4b4d7ef774) in the [fplAudioSettings](fplAudioSettings-Struct-Reference) configuration respectively.
+By default, FPL starts the playback of audio samples automatically, but only when [fplAudioSettings::clientReadCallback](fplAudioSettings-Struct-Reference#a90466243b315f6d9ea43b7bf2f23034a) was set!
+
+Also audio playback will be stopped when [fplPlatformRelease()](Platform-functions#gab7c4dbe38171030081703f71f777f9bd) is called as well.
+
+You can disable this behavior by changing the fields [fplAudioSettings::startAuto](fplAudioSettings-Struct-Reference#a5a2ee5890f2da43b7477ac0aa45671a1) and [fplAudioSettings.stopAuto](fplAudioSettings-Struct-Reference#a9efc8059b1474ac169ab8d4b4d7ef774) in the [fplAudioSettings](fplAudioSettings-Struct-Reference) configuration respectively.
 
 # <a name="section_category_audio_general_manualplay"></a> Manual play/stop of audio samples playback
 
@@ -116,4 +124,10 @@ For manual control of start/stop playback of audio samples use the following fun
 
 # <a name="section_category_audio_general_notes"></a> Notes
 
-There is no guarantee that you get the desired audio format you specified back! You should always check the [nativeAudioFormat](fplAudioFormat-Struct-Reference) in your client callback and convert/write the correct samples the audio device expects! For more details see the page: [Audio Samples Writing](Audio-Samples-Writing) If needed you can use [fplSetDefaultAudioSettings()](Settings-Configurations#ga0bc08cbbebed2aa35381f4701db29e24) to fill in just the default video settings inside the [fplAudioSettings](fplAudioSettings-Struct-Reference) structure.
+There is no guarantee that you get the desired audio format you specified back!
+
+You should always check the [nativeAudioFormat](fplAudioFormat-Struct-Reference) in your client callback and convert/write the correct samples the audio device expects!
+
+For more details see the page: [Audio Samples Writing](Audio-Samples-Writing)
+
+If needed you can use [fplSetDefaultAudioSettings()](Settings-Configurations#ga0bc08cbbebed2aa35381f4701db29e24) to fill in just the default video settings inside the [fplAudioSettings](fplAudioSettings-Struct-Reference) structure.

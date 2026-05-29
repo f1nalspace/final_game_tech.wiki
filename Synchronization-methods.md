@@ -11,7 +11,15 @@
 
 # <a name="section_category_threading_sync_why"></a> Why synchronization is needed
 
-When multiple Threads access the same data, reads and writes can interleave in any order. Without synchronization the result is a race condition: lost updates, torn reads, or inconsistent state. Even a single statement like **counter++** is not atomic - it is a load, an add and a store. Two threads running it in parallel can both read the same value, add one, and write back the same result - losing one increment. Synchronization primitives serialize access to shared data or signal state changes between Threads, so the program behaves as intended.
+When multiple Threads access the same data, reads and writes can interleave in any order.
+
+Without synchronization the result is a race condition: lost updates, torn reads, or inconsistent state.
+
+Even a single statement like **counter++** is not atomic - it is a load, an add and a store.
+
+Two threads running it in parallel can both read the same value, add one, and write back the same result - losing one increment.
+
+Synchronization primitives serialize access to shared data or signal state changes between Threads, so the program behaves as intended.
 
 # <a name="section_category_threading_sync_examples"></a> Solving race conditions
 

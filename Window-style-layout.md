@@ -22,7 +22,13 @@
 
 ## <a name="subsection_category_window_style_style_decorated"></a> Decoration (Border, Titlebar)
 
-By default, a window is decorated. This means that it has a border, a title bar, and can be moved by the user. If you enable window decorations, your window will have a border and a title bar always. Use [fplIsWindowDecorated()](Window-functions#ga298318208aacc46eb58eb4fef0879f29) to determine if the window has decoration enabled or not. Use [fplSetWindowDecorated()](Window-functions#ga396ce33c4134eb80ec04bc3123c75566) to enable/disable the window decoration.
+By default, a window is decorated. This means that it has a border, a title bar, and can be moved by the user.
+
+If you enable window decorations, your window will have a border and a title bar always.
+
+Use [fplIsWindowDecorated()](Window-functions#ga298318208aacc46eb58eb4fef0879f29) to determine if the window has decoration enabled or not.
+
+Use [fplSetWindowDecorated()](Window-functions#ga396ce33c4134eb80ec04bc3123c75566) to enable/disable the window decoration.
 
 **Example:**
 
@@ -47,7 +53,13 @@ By default, a window is decorated. This means that it has a border, a title bar,
 
 ## <a name="subsection_category_window_style_floating"></a> Floating (Always on top)
 
-By default, a window is not in floating mode. This means when another window gets focus, your window loses its focus. If you set your window to floating instead, your window will always be on top of others. Use [fplIsWindowFloating()](Window-functions#ga2b1ad4e0024377cbcaeb774913083fb5) to determine if the window is floating or not. Use [fplSetWindowFloating()](Window-functions#ga19df5c7d964a513e4ff52dcdd893a2a3) to enable/disable the window floating.
+By default, a window is not in floating mode. This means when another window gets focus, your window loses its focus.
+
+If you set your window to floating instead, your window will always be on top of others.
+
+Use [fplIsWindowFloating()](Window-functions#ga2b1ad4e0024377cbcaeb774913083fb5) to determine if the window is floating or not.
+
+Use [fplSetWindowFloating()](Window-functions#ga19df5c7d964a513e4ff52dcdd893a2a3) to enable/disable the window floating.
 
 **Example:**
 
@@ -72,7 +84,11 @@ By default, a window is not in floating mode. This means when another window get
 
 ## <a name="subsection_category_window_style_resizable"></a> Resizeable
 
-By default, a window is resizeable. This means you can resize your window however you like. Use [fplIsWindowResizable()](Window-functions#ga5b0b4916968cd58b543b01efcc473256) to determine if the window is resizable or not. Use [fplSetWindowResizeable()](Window-functions#ga3bad16c29203891c73407a99d2b75310) to enable/disable the window resizing.
+By default, a window is resizeable. This means you can resize your window however you like.
+
+Use [fplIsWindowResizable()](Window-functions#ga5b0b4916968cd58b543b01efcc473256) to determine if the window is resizable or not.
+
+Use [fplSetWindowResizeable()](Window-functions#ga3bad16c29203891c73407a99d2b75310) to enable/disable the window resizing.
 
 **Example:**
 
@@ -99,7 +115,9 @@ By default, a window is resizeable. This means you can resize your window howeve
 
 ## <a name="subsection_category_window_style_size_pos"></a> Window position
 
-By default, a window uses either the default position from the platform or a fixed location of 0x0 screen units. Use [fplSetWindowPosition()](Window-functions#ga60bf027f9703abfd35d9956232e815f8) to change the position of the window Use [fplGetWindowPosition()](Window-functions#ga1961b2f4baf8580f48894a496ea3a41f) to retrieve the current absolute window position from the top-left corner
+By default, a window uses either the default position from the platform or a fixed location of 0x0 screen units.
+
+Use [fplSetWindowPosition()](Window-functions#ga60bf027f9703abfd35d9956232e815f8) to change the position of the window Use [fplGetWindowPosition()](Window-functions#ga1961b2f4baf8580f48894a496ea3a41f) to retrieve the current absolute window position from the top-left corner
 
 **Example:**
 
@@ -116,7 +134,11 @@ if ((&curPos)) {
 
 ## <a name="subsection_category_window_style_size_window"></a> Window size
 
-By default, a window is created using either the default size of the platform or a fixed size of 400x400 screen units. Use [fplSetWindowSize()](Window-functions#gab09d97edc9af2f681d7520923ccc3513) to change the size of the area of the window. Use [fplGetWindowSize()](Window-functions#ga78b0699f68b5467c4d73531f7dac5474) to get the size of the area of the window.
+By default, a window is created using either the default size of the platform or a fixed size of 400x400 screen units.
+
+Use [fplSetWindowSize()](Window-functions#gab09d97edc9af2f681d7520923ccc3513) to change the size of the area of the window.
+
+Use [fplGetWindowSize()](Window-functions#ga78b0699f68b5467c4d73531f7dac5474) to get the size of the area of the window.
 
 **Example:**
 
@@ -143,7 +165,13 @@ Changing the window size changes the total size of the window - when decorations
 
 ## <a name="subsection_category_window_style_size_fullscreen"></a> Fullscreen size
 
-By default, the window is created in non-fullscreen mode, using [fplWindowSettings::windowSize](fplWindowSettings-Struct-Reference#a10b54a60926eb8bca251d56a36a6792e) from the [fplSettings::window](fplSettings-Struct-Reference#a1fb7180bd7fc7671451233c467db4a42) or the default window size. See [Window size](#subsection_category_window_style_size_window) for more details. Use [fplSetWindowFullscreenSize()](Window-functions#ga8407f8d99693a530cc048d7f78bda811) to enable/disable fullscreen for the window with a given **size** and a **color depth** with support of switching the screen-resolution if needed. Use [fplSetWindowFullscreenRect()](Window-functions#ga1c13dc0085def72d17749128ef7307fa) to enable/disable fullscreen for the window with a given **size** and a **position** without changing the screen-resolution. Use [fplIsWindowFullscreen()](Window-functions#gaf3f31d732c775978eaab0cf802ce2ab6) to determine if the window is in fullscreen mode or not.
+By default, the window is created in non-fullscreen mode, using [fplWindowSettings::windowSize](fplWindowSettings-Struct-Reference#a10b54a60926eb8bca251d56a36a6792e) from the [fplSettings::window](fplSettings-Struct-Reference#a1fb7180bd7fc7671451233c467db4a42) or the default window size. See [Window size](#subsection_category_window_style_size_window) for more details.
+
+Use [fplSetWindowFullscreenSize()](Window-functions#ga8407f8d99693a530cc048d7f78bda811) to enable/disable fullscreen for the window with a given **size** and a **color depth** with support of switching the screen-resolution if needed.
+
+Use [fplSetWindowFullscreenRect()](Window-functions#ga1c13dc0085def72d17749128ef7307fa) to enable/disable fullscreen for the window with a given **size** and a **position** without changing the screen-resolution.
+
+Use [fplIsWindowFullscreen()](Window-functions#gaf3f31d732c775978eaab0cf802ce2ab6) to determine if the window is in fullscreen mode or not.
 
 **Enable fullscreen example:**
 

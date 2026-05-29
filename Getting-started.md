@@ -26,7 +26,9 @@
 
 # <a name="section_usage_requirements"></a> Requirements
 
-FPL uses built-in operating system libraries and requires a **C99** or **C++11** compliant compiler. Depending on the compiler and platform - linking to one system library may be needed:
+FPL uses built-in operating system libraries and requires a **C99** or **C++11** compliant compiler.
+
+Depending on the compiler and platform - linking to one system library may be needed:
 
 ## <a name="usage_requirements_win32"></a> Win32
 
@@ -39,7 +41,9 @@ FPL uses built-in operating system libraries and requires a **C99** or **C++11**
 
 ## <a name="usage_requirements_crt"></a> C-Runtime optional
 
-By default, FPL uses the CRT (C-Runtime-Library) for functions such as vsnprintf(), but its usage is optional. To learn how to use FPL without the CRT, see the page [How to disable the use of the CRT in FPL](How-to-disable-the-use-of-the-CRT-in-FPL)
+By default, FPL uses the CRT (C-Runtime-Library) for functions such as vsnprintf(), but its usage is optional.
+
+To learn how to use FPL without the CRT, see the page [How to disable the use of the CRT in FPL](How-to-disable-the-use-of-the-CRT-in-FPL)
 
 # <a name="section_usage_howtouse"></a> How to use FPL?
 
@@ -85,7 +89,9 @@ To use FPL in multiple translation units, it is recommended to create a separate
 #include "final_platform_layer.h"
 ```
 
-This way FPL implementation is compiled once and can be used everywhere. In your main translation-unit, you just include the entry point only using the preprocessor define **FPL_ENTRYPOINT**.
+This way FPL implementation is compiled once and can be used everywhere.
+
+In your main translation-unit, you just include the entry point only using the preprocessor define **FPL_ENTRYPOINT**.
 
 **main.c**:
 
@@ -102,9 +108,13 @@ See [How to use FPL in multiple translation units?](#section_usage_multiple_tran
 
 # <a name="section_usage_codecomments"></a> How do I get the code-documentation to show up in the IDE?
 
-When FPL is compiled directly in your main translation-unit, some IDEs read the comments from the implementation bodies instead of from the header definitions. This is wrong, but we can't help it. Those editors just aren't designed for single-header-file libraries :-(
+When FPL is compiled directly in your main translation-unit, some IDEs read the comments from the implementation bodies instead of from the header definitions.
 
-But do not fear, you can get the comments to show up in your IDE properly, just compile the implementation into a separated translation-unit only. This way the IDE will parse the comments from the API declaration only. See [How to use FPL in multiple translation units?](#section_usage_multiple_translation_units) for more details.
+This is wrong, but we can't help it. Those editors just aren't designed for single-header-file libraries :-(
+
+But do not fear, you can get the comments to show up in your IDE properly, just compile the implementation into a separated translation-unit only.
+
+This way the IDE will parse the comments from the API declaration only. See [How to use FPL in multiple translation units?](#section_usage_multiple_translation_units) for more details.
 
 # <a name="section_usage_options"></a> Options
 

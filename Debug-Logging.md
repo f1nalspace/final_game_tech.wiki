@@ -14,11 +14,21 @@
 
 # <a name="section_category_logging_logging"></a> Logging
 
-FPL has an internal logging system built-in. By default this logging system is disabled, but you can enable it by defining the preprocessor definition **FPL_LOGGING** before including the FPL header file. You can change the maximum log-level using [fplSetMaxLogLevel()](Logging#ga2cf2cbb48d453ec7d30676eaef5942fb) . By default, this is set to [fplLogLevel_Critical](Logging#gga179c7abfe9998d9bc45f75feffeccd9fa850a98bc69d31ac92b3542072ec3e396) which means that only system-wide critical errors will be reported. When the logging system is enabled, you can get or change the configuration using [fplGetLogSettings()](Logging#ga62fb5f5ea7def014935cd32aff78baa2) / [fplSetLogSettings()](Logging#ga557e94874ec8b59041256323616a6394) respectively.
+FPL has an internal logging system built-in.
 
-This configuration has two modes: one shared writer used for every log level, or a separate writer for each log level. By default, it uses the first mode - one writer for all log levels. To change this behavior, you can set the preprocessor definition **FPL_LOG_MULTIPLE_WRITERS**. With this, you can change the logging in every detail.
+By default this logging system is disabled, but you can enable it by defining the preprocessor definition **FPL_LOGGING** before including the FPL header file.
 
-A log writer can be configured to log to multiple logging-targets. FPL supports up to 4 log targets:
+You can change the maximum log-level using [fplSetMaxLogLevel()](Logging#ga2cf2cbb48d453ec7d30676eaef5942fb) . By default, this is set to [fplLogLevel_Critical](Logging#gga179c7abfe9998d9bc45f75feffeccd9fa850a98bc69d31ac92b3542072ec3e396) which means that only system-wide critical errors will be reported.
+
+When the logging system is enabled, you can get or change the configuration using [fplGetLogSettings()](Logging#ga62fb5f5ea7def014935cd32aff78baa2) / [fplSetLogSettings()](Logging#ga557e94874ec8b59041256323616a6394) respectively.
+
+This configuration has two modes: one shared writer used for every log level, or a separate writer for each log level. By default, it uses the first mode - one writer for all log levels.
+
+To change this behavior, you can set the preprocessor definition **FPL_LOG_MULTIPLE_WRITERS**. With this, you can change the logging in every detail.
+
+A log writer can be configured to log to multiple logging-targets.
+
+FPL supports up to 4 log targets:
 
 - Console standard output
 - Console error output
@@ -67,7 +77,9 @@ logSettings.[0].. = MyLogFunction;
 
 ## <a name="subsection_category_logging_debug_break"></a> Forced Breakpoint
 
-You can force to stop on a specific line of code always by calling the function [fplDebugBreak()](Assertion-Debug#gab824a68efaf8cca5331f8b8979fd3a11) . It works exactly like a breakpoint, but it will always break until you remove the call to it.
+You can force to stop on a specific line of code always by calling the function [fplDebugBreak()](Assertion-Debug#gab824a68efaf8cca5331f8b8979fd3a11) .
+
+It works exactly like a breakpoint, but it will always break until you remove the call to it.
 
 Example:
 
@@ -99,7 +111,9 @@ FPL contains runtime and compile-time assertion macros, which you can use to ens
 
 ## <a name="subsection_category_assertions_runtime"></a> Runtime assertion
 
-You can use the macro function [fplAssert()](Assertion-Debug#ga966f7de1265d2a2114a2432f83ce7152) to trigger a runtime assertion in a debug-build. When the condition in your assertion is false, your application will crash immediately.
+You can use the macro function [fplAssert()](Assertion-Debug#ga966f7de1265d2a2114a2432f83ce7152) to trigger a runtime assertion in a debug-build.
+
+When the condition in your assertion is false, your application will crash immediately.
 
 Example:
 
@@ -143,6 +157,12 @@ Do not call any important functions inside an assertion statement, because it wi
 
 ## <a name="subsection_category_assertions_enabledisable"></a> Enable/Disable assertions
 
-In Debug-Mode assertions are enabled, unless you have specified **FPL_NO_ASSERTIONS**. In Release-Mode assertions are disabled, unless you have specified **FPL_FORCE_ASSERTIONS**. You can use **FPL_DEBUG** or **FPL_RELEASE** to force either a "Release" or "Debug" mode. See [Compiler Options](Compiler-Options) for more details.
+In Debug-Mode assertions are enabled, unless you have specified **FPL_NO_ASSERTIONS**.
+
+In Release-Mode assertions are disabled, unless you have specified **FPL_FORCE_ASSERTIONS**.
+
+You can use **FPL_DEBUG** or **FPL_RELEASE** to force either a "Release" or "Debug" mode.
+
+See [Compiler Options](Compiler-Options) for more details.
 
 > **Note:** I highly recommend never defining this in your code, but rather outside in your build-configuration.

@@ -5,7 +5,15 @@
 
 # <a name="section_overview"></a> Overview
 
-Final Platform Layer is a Single-Header-File cross-platform **C99**/**C++** development library, designed to abstract the underlying platform to a simple and easy-to-use API - providing low-level access to the operating system and hardware devices. The main focus is rapid game/media/simulation development, so the default settings will create a window, set up an OpenGL rendering context, and initialize audio playback on any platform. FPL supports the platforms **Windows**/**Linux**/**Unix** for the architectures **x86**/**x64**/**arm**. The only dependencies are built-in operating system libraries and a **C99** or **C++11** compliant compiler. It is released under the [MIT License](License). This license allows you to use FPL freely in any software, for private or commercial usages.
+Final Platform Layer is a Single-Header-File cross-platform **C99**/**C++** development library, designed to abstract the underlying platform to a simple and easy-to-use API - providing low-level access to the operating system and hardware devices.
+
+The main focus is rapid game/media/simulation development, so the default settings will create a window, set up an OpenGL rendering context, and initialize audio playback on any platform.
+
+FPL supports the platforms **Windows**/**Linux**/**Unix** for the architectures **x86**/**x64**/**arm**.
+
+The only dependencies are built-in operating system libraries and a **C99** or **C++11** compliant compiler.
+
+It is released under the [MIT License](License). This license allows you to use FPL freely in any software, for private or commercial usages.
 
 # <a name="section_using_this_documentation"></a> How to use this documentation?
 

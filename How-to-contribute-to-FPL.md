@@ -18,7 +18,9 @@ I have always welcomed users whose only contribution is simply using FPL, giving
 
 # <a name="section_contribute_donate"></a> Donate money
 
-If you don't have time to help but do find FPL useful, then please consider making a financial donation. This will help to pay the bills and motivate me to continue working on FPL. Thanks.
+If you don't have time to help but do find FPL useful, then please consider making a financial donation.
+
+This will help to pay the bills and motivate me to continue working on FPL. Thanks.
 
 ## <a name="subsection_contribute_donate_needs"></a> What are the financial needs of FPL?
 

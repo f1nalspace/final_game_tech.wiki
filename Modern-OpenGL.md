@@ -36,18 +36,26 @@ if ((, &settings)) {
 
 ## <a name="subsection_category_video_modern_opengl_usage_extensions"></a> Extensions loader
 
-To use modern OpenGL, you need some sort of an OpenGL extension loader which gives you access to the constants and functions like glCreateProgram(). You can either use a third-party C/C++ Library for doing that for you or use/write your own OpenGL loader. FPL should work in both ways. List of tested OpenGL loaders:
+To use modern OpenGL, you need some sort of an OpenGL extension loader which gives you access to the constants and functions like glCreateProgram().
+
+You can either use a third-party C/C++ Library for doing that for you or use/write your own OpenGL loader. FPL should work in both ways.
+
+List of tested OpenGL loaders:
 
 - [Final Dynamic OpenGL](https://github.com/f1nalspace/final_game_tech/blob/master/final_dynamic_opengl.h)
 - Glew
 
 ## <a name="subsection_category_video_modern_opengl_present"></a> Presenting your frame
 
-Call [fplVideoFlip()](Video-functions#ga19b956f108b9647b293a6366b0d8b63f) to present the frame to the screen. It is recommended to call this after each draw call of your frame at the end of the main-loop.
+Call [fplVideoFlip()](Video-functions#ga19b956f108b9647b293a6366b0d8b63f) to present the frame to the screen.
+
+It is recommended to call this after each draw call of your frame at the end of the main-loop.
 
 ## <a name="subsection_category_video_modern_opengl_multisampling"></a> Multisample anti-aliasing (MSAA)
 
-In a modern OpenGL context, you can activate multi-sampling-antialiasing (MSAA) to get smooth edges with few performance costs out-of-the-box. By default, multisampling is disabled. To enable it, you simply set your desired multi-sampling count in [fplOpenGLSettings::multiSamplingCount](fplOpenGLSettings-Struct-Reference#a6d19323c7d78d989f973110875754baf) .
+In a modern OpenGL context, you can activate multi-sampling-antialiasing (MSAA) to get smooth edges with few performance costs out-of-the-box.
+
+By default, multisampling is disabled. To enable it, you simply set your desired multi-sampling count in [fplOpenGLSettings::multiSamplingCount](fplOpenGLSettings-Struct-Reference#a6d19323c7d78d989f973110875754baf) .
 
 ```c
  settings;
@@ -70,4 +78,6 @@ if ((, &settings)) {
 
 # <a name="section_category_video_modern_opengl_notes"></a> Notes
 
-FPL does not provide any OpenGL types, prototypes, or functions - it's fully up to the caller how to handle this. Keep in mind that FPL does not work with platform abstraction libraries like GLFW or GLUT, but GLEW for example will work just fine.
+FPL does not provide any OpenGL types, prototypes, or functions - it's fully up to the caller how to handle this.
+
+Keep in mind that FPL does not work with platform abstraction libraries like GLFW or GLUT, but GLEW for example will work just fine.

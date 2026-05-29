@@ -51,7 +51,9 @@
 
 # <a name="section_compiler_options_detection"></a> Platform/Compiler detection
 
-Like every other C/C++ program, FPL uses compiler defines to detect the proper platform/architecture and used compiler. If you need this information for whatever reason you can simply compare the defines:
+Like every other C/C++ program, FPL uses compiler defines to detect the proper platform/architecture and used compiler.
+
+If you need this information for whatever reason you can simply compare the defines:
 
 - **FPL_PLATFORM_WIN32** or **FPL_PLATFORM_LINUX** or **FPL_PLATFORM_UNIX** ...
 - **FPL_ARCH_X64** or **FPL_ARCH_X86** or **FPL_ARCH_ARM64** ...
@@ -74,4 +76,8 @@ All these defines have no values set, they are just "defined" - always use defin
 
 # <a name="section_compiler_options_subplatform"></a> Sub-Platforms
 
-To prevent code duplication for platform combinations, FPL uses sub-platforms - which are no real platforms, but rather principles or standards the actual operating system is built-on. For example "Linux" is detected as **FPL_PLATFORM_LINUX** but uses POSIX as a sub-platform **FPL_SUBPLATFORM_POSIX**. Another example is "FreeBSD" which is a UNIX-based operating system that uses POSIX standards as well, so it uses the same POSIX sub-platform.
+To prevent code duplication for platform combinations, FPL uses sub-platforms - which are no real platforms, but rather principles or standards the actual operating system is built-on.
+
+For example "Linux" is detected as **FPL_PLATFORM_LINUX** but uses POSIX as a sub-platform **FPL_SUBPLATFORM_POSIX**.
+
+Another example is "FreeBSD" which is a UNIX-based operating system that uses POSIX standards as well, so it uses the same POSIX sub-platform.

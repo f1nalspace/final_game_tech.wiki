@@ -13,7 +13,11 @@
 
 # <a name="section_category_threading_threads_overview"></a> Overview
 
-In this section, you will learn the Basics about creating and handling of Threads. With Threads, you can run multiple pieces of code in parallel. Threads require the use of [Synchronization methods](Synchronization-methods) to prevent race conditions.
+In this section, you will learn the Basics about creating and handling of Threads.
+
+With Threads, you can run multiple pieces of code in parallel.
+
+Threads require the use of [Synchronization methods](Synchronization-methods) to prevent race conditions.
 
 # <a name="section_category_threading_threads_create"></a> Creating a Thread
 
@@ -154,7 +158,11 @@ It is safe to call this when a thread is already terminated.
 
 # <a name="section_category_threading_threads_states"></a> Query the Thread State
 
-Call [fplGetThreadState()](Threading-and-synchronizations-routines#ga589fe9d1e9a3987ec31ba824705cf8ab) with a pointer to [fplThreadHandle](fplThreadHandle-Struct-Reference) as an argument, to query the current state. If a thread is stopped or in the process of getting stopped, it will return [fplThreadState_Stopped](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a9632a623ffd80d45cfb0085e4af12aa6) or [fplThreadState_Stopping](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a5a0ed48a81cc288ffe3ed47792d93492) respectively. If a thread is started or in the process of getting started, it will return [fplThreadState_Running](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8aac5a9dff62688b384f9e6cf0b8706268) or [fplThreadState_Starting](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a06700d980f21a71f4a158a7596e40b36) respectively.
+Call [fplGetThreadState()](Threading-and-synchronizations-routines#ga589fe9d1e9a3987ec31ba824705cf8ab) with a pointer to [fplThreadHandle](fplThreadHandle-Struct-Reference) as an argument, to query the current state.
+
+If a thread is stopped or in the process of getting stopped, it will return [fplThreadState_Stopped](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a9632a623ffd80d45cfb0085e4af12aa6) or [fplThreadState_Stopping](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a5a0ed48a81cc288ffe3ed47792d93492) respectively.
+
+If a thread is started or in the process of getting started, it will return [fplThreadState_Running](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8aac5a9dff62688b384f9e6cf0b8706268) or [fplThreadState_Starting](Threading-and-synchronizations-routines#gga60081336f31437313a841e4f75f3fea8a06700d980f21a71f4a158a7596e40b36) respectively.
 
 # <a name="section_category_threading_threads_notes"></a> Notes
 

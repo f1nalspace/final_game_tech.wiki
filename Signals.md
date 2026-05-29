@@ -11,11 +11,25 @@
 
 # <a name="section_category_threading_signals_overview"></a> Overview
 
-This section explains how to create and manage Signals. A Signal is a Kernel-Level object used to notify one or multiple waiting Threads. It internally contains a Value which is either [fplSignalValue_Set](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519) or [fplSignalValue_Unset](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32). When this value gets changed, all Threads which wait on that Signal will wake up. They can be shared across process boundaries and may be used as standalone locks to shared data, but the number of Signals is limited by the OS that can be allocated at a time. See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
+This section explains how to create and manage Signals.
+
+A Signal is a Kernel-Level object used to notify one or multiple waiting Threads.
+
+It internally contains a Value which is either [fplSignalValue_Set](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519) or [fplSignalValue_Unset](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32).
+
+When this value gets changed, all Threads which wait on that Signal will wake up.
+
+They can be shared across process boundaries and may be used as standalone locks to shared data, but the number of Signals is limited by the OS that can be allocated at a time.
+
+See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
 
 # <a name="section_category_threading_signals_init"></a> Initialize a Signal
 
-Call [fplSignalInit()](Threading-and-synchronizations-routines#ga1d36c69ab1be3f1c48fedf42165e7e39) with a pointer to [fplSignalHandle](fplSignalHandle-Struct-Reference) as an argument, to initialize a Signal. Also, you need to specify if the Signal starts as [fplSignalValue_Set](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519) or [fplSignalValue_Unset](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32) as a second argument. When you are done with that Signal, you need to call [fplSignalDestroy()](Threading-and-synchronizations-routines#gad2c376a5973c31f51f7d079850dd349d) to release its internal resources.
+Call [fplSignalInit()](Threading-and-synchronizations-routines#ga1d36c69ab1be3f1c48fedf42165e7e39) with a pointer to [fplSignalHandle](fplSignalHandle-Struct-Reference) as an argument, to initialize a Signal.
+
+Also, you need to specify if the Signal starts as [fplSignalValue_Set](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519) or [fplSignalValue_Unset](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32) as a second argument.
+
+When you are done with that Signal, you need to call [fplSignalDestroy()](Threading-and-synchronizations-routines#gad2c376a5973c31f51f7d079850dd349d) to release its internal resources.
 
 ```c
  mutex;

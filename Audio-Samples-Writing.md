@@ -15,7 +15,9 @@ To write audio samples in the audio client callback, you have to know the follow
 - Number of audio frames required
 - If your sound device uses more than two channels, you have to call [fplGetAudioChannelMap()](Audio-functions#gac1e12ff6e2af667060455560e538dc9b) to get the channel mapping for each audio channel.
 
-All this information is provided by the [fpl_audio_client_read_callback](Settings-Configurations#ga28906cd41149ce74fbbffa31ab3ff2f2) callback function. The required format is stored as an argument to your call, see [fplAudioFormat](fplAudioFormat-Struct-Reference) or call [fplGetAudioHardwareFormat()](Audio-functions#gab642e09b9bb48ca5ca6875ab2df9deac) to get this information before the audio playback is started.
+All this information is provided by the [fpl_audio_client_read_callback](Settings-Configurations#ga28906cd41149ce74fbbffa31ab3ff2f2) callback function.
+
+The required format is stored as an argument to your call, see [fplAudioFormat](fplAudioFormat-Struct-Reference) or call [fplGetAudioHardwareFormat()](Audio-functions#gab642e09b9bb48ca5ca6875ab2df9deac) to get this information before the audio playback is started.
 
 # <a name="section_category_audio_writesamples_functions"></a> Useful functions
 

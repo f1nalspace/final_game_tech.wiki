@@ -16,7 +16,11 @@ Also setting the [fplInitFlags_Video](Settings-Configurations#gga293c13e9c1e86f8
 
 ## <a name="category_video_general_init_default"></a> Default video output
 
-If you don't specify any settings then the video backend is automatically detected, depending on your operating system and supported hardware and software. By default, this is most likely legacy OpenGL - which is supported on almost every video card on any OS. But this is not the recommended way to initialize video output, because you are responsible for handling any video output yourself.
+If you don't specify any settings then the video backend is automatically detected, depending on your operating system and supported hardware and software.
+
+By default, this is most likely legacy OpenGL - which is supported on almost every video card on any OS.
+
+But this is not the recommended way to initialize video output, because you are responsible for handling any video output yourself.
 
 ```c
 if (()) {
@@ -26,7 +30,9 @@ if (()) {
 
 ## <a name="category_video_general_init_setting_driver"></a> Setting the video backend
 
-It is recommended to set at least the video backend manually, to ensure that you get either initialized with that backend properly or an error when your configuration is not supported. You do that by simply setting the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) field in your [fplVideoSettings](fplVideoSettings-Struct-Reference) structure which is included in the [fplSettings](fplSettings-Struct-Reference) structure to the [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) call.
+It is recommended to set at least the video backend manually, to ensure that you get either initialized with that backend properly or an error when your configuration is not supported.
+
+You do that by simply setting the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) field in your [fplVideoSettings](fplVideoSettings-Struct-Reference) structure which is included in the [fplSettings](fplSettings-Struct-Reference) structure to the [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) call.
 
 ```c
  settings;
@@ -51,7 +57,9 @@ Software video output does not support vertical synchronization!
 
 # <a name="category_video_general_disable"></a> Disable unneeded video backends
 
-To compile out certain video backends, you simply specify the **FPL_NO_VIDEO_\[Name of the video backend\]** preprocessor directive. But the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) in question is never removed from the enumeration - keep that in mind!
+To compile out certain video backends, you simply specify the **FPL_NO_VIDEO_\[Name of the video backend\]** preprocessor directive.
+
+But the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) in question is never removed from the enumeration - keep that in mind!
 
 Example (Disable OpenGL video backend):
 
@@ -80,4 +88,8 @@ If you are writing a console application and don't want any video output whatsoe
 
 # <a name="category_video_general_notes"></a> Notes
 
-Backend types stored in the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) enumeration are not filtered away, even when you disable it by a preprocessor directive! Keep that in mind when you initialize the video backend. If needed you can use [fplSetDefaultVideoSettings()](Settings-Configurations#gaf5abead0c2d9f7859647fb36ae0bb5da) to fill in just the default video settings inside the [fplVideoSettings](fplVideoSettings-Struct-Reference) structure.
+Backend types stored in the [fplVideoBackendType](Settings-Configurations#gacb041e380f4f8521a249aa9f4ef3e927) enumeration are not filtered away, even when you disable it by a preprocessor directive!
+
+Keep that in mind when you initialize the video backend.
+
+If needed you can use [fplSetDefaultVideoSettings()](Settings-Configurations#gaf5abead0c2d9f7859647fb36ae0bb5da) to fill in just the default video settings inside the [fplVideoSettings](fplVideoSettings-Struct-Reference) structure.

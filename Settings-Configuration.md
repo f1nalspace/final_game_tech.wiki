@@ -5,7 +5,9 @@
 - [Per-subsystem default helpers](#section_category_settings_subdefaults)
 - [Querying the active settings](#section_category_settings_current)
 
-FPL is configured through a single [fplSettings](fplSettings-Struct-Reference) structure, which is passed to [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) . It groups all configuration into one container with a sub-structure for each subsystem:
+FPL is configured through a single [fplSettings](fplSettings-Struct-Reference) structure, which is passed to [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) .
+
+It groups all configuration into one container with a sub-structure for each subsystem:
 
 | Field | Type | Configures |
 |---|---|---|
@@ -18,7 +20,9 @@ FPL is configured through a single [fplSettings](fplSettings-Struct-Reference) s
 
 # <a name="section_category_settings_defaults"></a> Creating default settings
 
-You should never use an uninitialized [fplSettings](fplSettings-Struct-Reference) structure. FPL provides two ways to obtain a fully populated default configuration. Use [fplMakeDefaultSettings()](Settings-Configurations#ga2c7886820381ce83a5daab3084181747) to get a settings structure by value:
+You should never use an uninitialized [fplSettings](fplSettings-Struct-Reference) structure. FPL provides two ways to obtain a fully populated default configuration.
+
+Use [fplMakeDefaultSettings()](Settings-Configurations#ga2c7886820381ce83a5daab3084181747) to get a settings structure by value:
 
 ```c
  settings = ();
@@ -73,7 +77,9 @@ If you only want to reset a single subsystem, FPL provides dedicated helper func
 
 # <a name="section_category_settings_current"></a> Querying the active settings
 
-Once the platform is initialized, you can retrieve the currently active configuration by calling [fplGetCurrentSettings()](Settings-Configurations#ga9c6f276be6dc57dac7eadcf4807a6b4a) . It returns a read-only pointer to the [fplSettings](fplSettings-Struct-Reference) used by FPL.
+Once the platform is initialized, you can retrieve the currently active configuration by calling [fplGetCurrentSettings()](Settings-Configurations#ga9c6f276be6dc57dac7eadcf4807a6b4a) .
+
+It returns a read-only pointer to the [fplSettings](fplSettings-Struct-Reference) used by FPL.
 
 ```c
 const  *current = ();

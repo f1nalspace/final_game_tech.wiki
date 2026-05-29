@@ -24,11 +24,25 @@ Final Platform Layer is a Single-Header-File cross-platform **C99**/**C++** deve
 - Allocating Memory
 - Retrieve Hardware &amp; OS Information
 
-The main focus is game/media/simulation development, so the default settings will create a window, set up an OpenGL rendering context, and initialize audio playback on any platform. Final Platform Layer is released under the [MIT License](License). This license allows you to use FPL freely in any software.
+The main focus is game/media/simulation development, so the default settings will create a window, set up an OpenGL rendering context, and initialize audio playback on any platform.
+
+Final Platform Layer is released under the [MIT License](License). This license allows you to use FPL freely in any software.
 
 ## <a name="subsection_intro_whatissingleheaderfilelibrary"></a> What is a single-header-file library and why is FPL based on that?
 
-A single header file library (as the name implies) is a development library designed to be one file only. Such a file contains the header (API) and the body (Implementation) in one file but separated and controlled by compiler conditions. Due to the nature of a single-header-file library, all the sources come with it - so it is most likely licensed by a public domain license. Also, such libraries mostly do not require any dependencies at all, making them more friendly to the user. This makes it easy to use the library however you want (with source, Static-linked, As a DLL, Private use only). So, why then is FPL based on that? Because normal libraries typically have a lot of disadvantages:
+A single header file library (as the name implies) is a development library designed to be one file only.
+
+Such a file contains the header (API) and the body (Implementation) in one file but separated and controlled by compiler conditions.
+
+Due to the nature of a single-header-file library, all the sources come with it - so it is most likely licensed by a public domain license.
+
+Also, such libraries mostly do not require any dependencies at all, making them more friendly to the user.
+
+This makes it easy to use the library however you want (with source, Static-linked, As a DLL, Private use only).
+
+So, why then is FPL based on that?
+
+Because normal libraries typically have a lot of disadvantages:
 
 - Force you to link to it dynamically or statically
 - Force you to use build-systems just to compile it

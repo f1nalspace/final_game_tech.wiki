@@ -31,7 +31,11 @@ FPL provides a couple of path constants you can use, if needed:
 
 ## <a name="subsection_category_io_paths_utils_pathcombine"></a> Combining paths
 
-Use [fplPathCombine()](Path-functions#ga4ee3fdba466fc73d57500b4375ad13ef) to combine multiple parts of a path to build one single path from it. Unfortunately, this function requires you to pass the number of parts you want to combine :-( If you know how to get the count of the variadic arguments (va_list) in C99, please contact me or write a GitHub issue! Thanks.
+Use [fplPathCombine()](Path-functions#ga4ee3fdba466fc73d57500b4375ad13ef) to combine multiple parts of a path to build one single path from it.
+
+Unfortunately, this function requires you to pass the number of parts you want to combine :-(
+
+If you know how to get the count of the variadic arguments (va_list) in C99, please contact me or write a GitHub issue! Thanks.
 
 **Example:**
 
@@ -59,7 +63,11 @@ This function is designed to be compatible with .NET
 
 ## <a name="subsection_category_io_paths_utils_extractfilepath"></a> Extracting the file path
 
-Use [fplExtractFilePath()](Path-functions#gaa44f46271d45007708909a0789db78b8) to extract the directory from the given path. Using this on a path with a file will extract the path where the file is stored. Using this on a directory path will extract the path of the parent directory.
+Use [fplExtractFilePath()](Path-functions#gaa44f46271d45007708909a0789db78b8) to extract the directory from the given path.
+
+Using this on a path with a file will extract the path where the file is stored.
+
+Using this on a directory path will extract the path of the parent directory.
 
 **Example:**
 
@@ -102,7 +110,11 @@ The return value of
 
 ## <a name="subsection_category_io_paths_utils_extractfilename"></a> Extracting the file name
 
-Use [fplExtractFileName()](Path-functions#gad7997c86b02b97874fb70dc6e1c2e365) to extract the filename from any path. Using this on a full or relative file-path will extract the name of the file. Using this on a directory path will extract the name of the last directory in the path.
+Use [fplExtractFileName()](Path-functions#gad7997c86b02b97874fb70dc6e1c2e365) to extract the filename from any path.
+
+Using this on a full or relative file-path will extract the name of the file.
+
+Using this on a directory path will extract the name of the last directory in the path.
 
 **Example:**
 
@@ -144,7 +156,11 @@ The original path is not altered in any way, therefore the source argument is de
 
 ## <a name="subsection_category_io_paths_utils_extractfileext"></a> Extracting the file extension
 
-Use [fplExtractFileExtension()](Path-functions#ga6abff4fe3df581473cc20dfa114f0ff0) to extract the file extension from a path. This will return anything starting from the last found file extension separator [FPL_FILE_EXT_SEPARATOR](Constants#gac2e8536b0df903b52e382042dcf437f2) to the very end of the path - containing the starting dot. Using this on a path or filename will get you just the file extension if there is any.
+Use [fplExtractFileExtension()](Path-functions#ga6abff4fe3df581473cc20dfa114f0ff0) to extract the file extension from a path.
+
+This will return anything starting from the last found file extension separator [FPL_FILE_EXT_SEPARATOR](Constants#gac2e8536b0df903b52e382042dcf437f2) to the very end of the path - containing the starting dot.
+
+Using this on a path or filename will get you just the file extension if there is any.
 
 **Example:**
 
@@ -220,7 +236,11 @@ The original path is not altered in any way, therefore the source arguments are 
 
 ## <a name="subsection_category_io_paths_get_home"></a> Getting the home directory path
 
-Use [fplGetHomePath()](Path-functions#ga6d5a27cce9dd4aa6c186b6e8774a4eaf) to retrieve the home directory path for the current user. On a POSIX based system this will most likely return something like **"/usr/home/the_username_in_question"** On a Win32 based system this will most likely return something like **"c:\\Users\\TheUsernameInQuestion"**
+Use [fplGetHomePath()](Path-functions#ga6d5a27cce9dd4aa6c186b6e8774a4eaf) to retrieve the home directory path for the current user.
+
+On a POSIX based system this will most likely return something like **"/usr/home/the_username_in_question"**
+
+On a Win32 based system this will most likely return something like **"c:\\Users\\TheUsernameInQuestion"**
 
 **Example:**
 
@@ -251,7 +271,11 @@ char homePath[];
 
 ## <a name="subsection_category_io_paths_get_exepath"></a> Get executable file path
 
-Use [fplGetExecutableFilePath()](Path-functions#ga10887baaf939a0554a7cfb1572ea0873) to retrieve the full-path to your current executable. On a POSIX based system this will most likely return something like **"/some/path/../my_application"** On a Win32 based system this will most likely return something like **"c:\\Some\\Path\\..\\MyApplication.exe"**
+Use [fplGetExecutableFilePath()](Path-functions#ga10887baaf939a0554a7cfb1572ea0873) to retrieve the full-path to your current executable.
+
+On a POSIX based system this will most likely return something like **"/some/path/../my_application"**
+
+On a Win32 based system this will most likely return something like **"c:\\Some\\Path\\..\\MyApplication.exe"**
 
 **Example:**
 
@@ -294,7 +318,11 @@ FPL provides a powerful and easy directory traversal API, to find either files, 
 
 ## <a name="subsection_category_io_paths_traversing_findfiles"></a> Finding files by wildcard
 
-Use [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) to start finding files in a path. If this function succeeds, the result for the first match is written into the [fplFileEntry](fplFileEntry-Struct-Reference) structure. After this you repeatedly call [fplDirectoryListNext()](Files-IO-functions#ga279930bf3d4d549f6748304fde4e8c18), to get the next match into the [fplFileEntry](fplFileEntry-Struct-Reference) structure - until the function returns false.
+Use [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) to start finding files in a path.
+
+If this function succeeds, the result for the first match is written into the [fplFileEntry](fplFileEntry-Struct-Reference) structure.
+
+After this you repeatedly call [fplDirectoryListNext()](Files-IO-functions#ga279930bf3d4d549f6748304fde4e8c18), to get the next match into the [fplFileEntry](fplFileEntry-Struct-Reference) structure - until the function returns false.
 
 **Example:**
 
@@ -354,7 +382,11 @@ for(bool hasEntry = (sourcePath, "*.so", &entry); hasEntry; hasEntry = (&entry))
 
 ## <a name="subsection_category_io_paths_traversing_traversefiles"></a> Recursively get all files in a directory
 
-There is no recursion support built-in in FPL, but you can easily make one using [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) . Just iterate through the file entries, which are already explained here: [Finding files by wildcard](#subsection_category_io_paths_traversing_findfiles) You can check [fplFileEntry::type](fplFileEntry-Struct-Reference#a3fa7ba812f6968d018f4bd1568987b74) ,to check for either a [fplFileEntryType_Directory](Files-IO-functions#ggadba9ac7fcf14797bdcd438f4258c986ea9047947bb5eaae3ccf7663878b930ebb) or a [fplFileEntryType_File](Files-IO-functions#ggadba9ac7fcf14797bdcd438f4258c986eacc53c7120509f26fbafe54bd12825968) type to start a recursion or not.
+There is no recursion support built-in in FPL, but you can easily make one using [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) .
+
+Just iterate through the file entries, which are already explained here: [Finding files by wildcard](#subsection_category_io_paths_traversing_findfiles)
+
+You can check [fplFileEntry::type](fplFileEntry-Struct-Reference#a3fa7ba812f6968d018f4bd1568987b74) ,to check for either a [fplFileEntryType_Directory](Files-IO-functions#ggadba9ac7fcf14797bdcd438f4258c986ea9047947bb5eaae3ccf7663878b930ebb) or a [fplFileEntryType_File](Files-IO-functions#ggadba9ac7fcf14797bdcd438f4258c986eacc53c7120509f26fbafe54bd12825968) type to start a recursion or not.
 
 **Example:**
 

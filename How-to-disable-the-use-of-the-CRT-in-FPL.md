@@ -19,7 +19,9 @@ If you disable the CRT, you lose a lot of functionality which we today take for 
 - Limited floating point operations on some platforms
 - Limited stack size
 
-Some limitations can be corrected by setting up the compiler properly, such as stack size, security checks, etc. So if you are fine with that, the next section describes how to disable the CRT usage in FPL.
+Some limitations can be corrected by setting up the compiler properly, such as stack size, security checks, etc.
+
+So if you are fine with that, the next section describes how to disable the CRT usage in FPL.
 
 # <a name="section_nocrt_requirements"></a> Requirements for disabling the CRT in FPL
 
@@ -44,7 +46,11 @@ To disable the use of the C-Runtime Library, you need to set certain preprocesso
 
 # <a name="section_nocrt_provfunccrt"></a> Providing intrinsics (Mini-CRT)
 
-Some compilers such as MSVC require certain stuff to compile properly. You are responsible to provide that stuff if you get compile errors. A few errors you may get:
+Some compilers such as MSVC require certain stuff to compile properly.
+
+You are responsible to provide that stuff if you get compile errors.
+
+A few errors you may get:
 
 Runtime check:
 

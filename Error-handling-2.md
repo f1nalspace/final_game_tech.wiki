@@ -8,7 +8,9 @@
 
 # <a name="section_category_errorhandling_getplatformresult"></a> Check platform result
 
-Use [fplGetPlatformResult()](Platform-functions#gadbe280d36f4dc5495b041acb4c0bd027) to query the current platform result. This is useful to check if [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) was already called or not. Also, this is useful to see which system failed in [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) .
+Use [fplGetPlatformResult()](Platform-functions#gadbe280d36f4dc5495b041acb4c0bd027) to query the current platform result.
+
+This is useful to check if [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) was already called or not. Also, this is useful to see which system failed in [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) .
 
 Example:
 
@@ -34,7 +36,9 @@ switch (resultType) {
 
 # <a name="section_category_errorhandling_getlatest"></a> Get latest error
 
-In case something goes wrong you can always call [fplGetLastError()](Error-Handling#gab38a001e602177b8463df215bff5e779) - at any time, regardless if it is initialized or not. This either returns an empty string indicating everything is fine or a formatted string with a valid error message.
+In case something goes wrong you can always call [fplGetLastError()](Error-Handling#gab38a001e602177b8463df215bff5e779) - at any time, regardless if it is initialized or not.
+
+This either returns an empty string indicating everything is fine or a formatted string with a valid error message.
 
 Example:
 

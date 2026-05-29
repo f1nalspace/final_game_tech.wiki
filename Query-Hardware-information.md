@@ -21,7 +21,9 @@ size_t coreCount = ();
 
 # <a name="section_category_hardware_cpuarch"></a> Get CPU architecture
 
-You can query the CPU architecture type by calling [fplCPUGetArchitecture()](Hardware-Infos#gaa1a4bfbb5cc8f0572901e51fd7d32111) . This will return a [fplCPUArchType](Hardware-Infos#ga986a48c00ecc1b8364552e0655f4a53a) value, which you can use to test for different architecture types. Use [fplCPUGetArchName()](Hardware-Infos#ga48333cb72bc4761f77881fe0e9b69e54) to convert a [fplCPUArchType](Hardware-Infos#ga986a48c00ecc1b8364552e0655f4a53a) into a string.
+You can query the CPU architecture type by calling [fplCPUGetArchitecture()](Hardware-Infos#gaa1a4bfbb5cc8f0572901e51fd7d32111) . This will return a [fplCPUArchType](Hardware-Infos#ga986a48c00ecc1b8364552e0655f4a53a) value, which you can use to test for different architecture types.
+
+Use [fplCPUGetArchName()](Hardware-Infos#ga48333cb72bc4761f77881fe0e9b69e54) to convert a [fplCPUArchType](Hardware-Infos#ga986a48c00ecc1b8364552e0655f4a53a) into a string.
 
 ```c
  cpuArch = ();
@@ -47,7 +49,11 @@ char nameBuffer[1024];
 
 # <a name="section_category_hardware_memstate"></a> Query memory state
 
-With [fplMemoryGetUsage()](Memory-functions#ga6955f856bb168603e9ab8ab31266fbba) you can query the current memory state. This includes the size of the physical memory, the current memory usage, and more. See [fplMemoryInfos](fplMemoryInfos-Struct-Reference) for more details.
+With [fplMemoryGetUsage()](Memory-functions#ga6955f856bb168603e9ab8ab31266fbba) you can query the current memory state.
+
+This includes the size of the physical memory, the current memory usage, and more.
+
+See [fplMemoryInfos](fplMemoryInfos-Struct-Reference) for more details.
 
 ```c
  memInfos = ;

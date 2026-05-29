@@ -10,11 +10,19 @@
 
 # <a name="section_category_threading_semaphores_overview"></a> Overview
 
-This section explains how to create and manage semaphores. Semaphores are similar to [Mutexes](Mutexes) but have one major difference: Any Thread can release it! It internally uses an atomic counter which gets incremented and decremented. See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
+This section explains how to create and manage semaphores.
+
+Semaphores are similar to [Mutexes](Mutexes) but have one major difference: Any Thread can release it!
+
+It internally uses an atomic counter which gets incremented and decremented.
+
+See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
 
 # <a name="category_threading_semaphores_init"></a> Initialize a Semaphore
 
-Call [fplSemaphoreInit()](Threading-and-synchronizations-routines#gab4eea12176531f5a55469dfaa7251b73) to initialize a Semaphore with a [fplSemaphoreHandle](fplSemaphoreHandle-Struct-Reference) as an argument. Also, you need to specify the initial value for the Semaphore to start with. Call [fplSemaphoreDestroy()](Threading-and-synchronizations-routines#ga0b0bea4ed2d5efb21b93842694bb6354) when you are done with that Semaphore to let it release its internal resources.
+Call [fplSemaphoreInit()](Threading-and-synchronizations-routines#gab4eea12176531f5a55469dfaa7251b73) to initialize a Semaphore with a [fplSemaphoreHandle](fplSemaphoreHandle-Struct-Reference) as an argument. Also, you need to specify the initial value for the Semaphore to start with.
+
+Call [fplSemaphoreDestroy()](Threading-and-synchronizations-routines#ga0b0bea4ed2d5efb21b93842694bb6354) when you are done with that Semaphore to let it release its internal resources.
 
 ```c
  semaphore;
@@ -28,7 +36,13 @@ if (!(&semaphore, 1)) {
 
 # <a name="category_threading_semaphores_wait"></a> Waiting/Locking a Semaphore
 
-Call [fplSemaphoreWait()](Threading-and-synchronizations-routines#ga7193d24ad5f5973532514b20218ae4b3) to let a Thread wait and decrement the Semaphores value with a [fplSemaphoreHandle](fplSemaphoreHandle-Struct-Reference) as an argument. If the Semaphores value is greater than zero, then the decrement will happen and the function returns immediately. If the Semaphores value is zero then the Thread will wait until it is possible to decrement the value. Also, you need to specify the number of milliseconds you want the thread to wait. If FPL_TIMEOUT_INFINITE is passed, it will wait forever.
+Call [fplSemaphoreWait()](Threading-and-synchronizations-routines#ga7193d24ad5f5973532514b20218ae4b3) to let a Thread wait and decrement the Semaphores value with a [fplSemaphoreHandle](fplSemaphoreHandle-Struct-Reference) as an argument.
+
+If the Semaphores value is greater than zero, then the decrement will happen and the function returns immediately.
+
+If the Semaphores value is zero then the Thread will wait until it is possible to decrement the value.
+
+Also, you need to specify the number of milliseconds you want the thread to wait. If FPL_TIMEOUT_INFINITE is passed, it will wait forever.
 
 ```c
 // Wait until the Semaphores value is > 0

@@ -65,7 +65,9 @@ if (("myimage.jpg", &fileHandle)) {
 
 ## <a name="subsection_category_io_binaryfiles_write_create"></a> Creating a Binary File
 
-To create a binary file, simply declare a [fplFileHandle](fplFileHandle-Struct-Reference) somewhere and call [fplFileCreateBinary()](Files-IO-functions#ga2f68ddfa5929509f421b5dd37487c470) with a valid UTF-8 path to open it. If the file already exists, it will be overwritten automatically.
+To create a binary file, simply declare a [fplFileHandle](fplFileHandle-Struct-Reference) somewhere and call [fplFileCreateBinary()](Files-IO-functions#ga2f68ddfa5929509f421b5dd37487c470) with a valid UTF-8 path to open it.
+
+If the file already exists, it will be overwritten automatically.
 
 ```c
  fileHandle;

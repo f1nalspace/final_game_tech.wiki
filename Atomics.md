@@ -15,7 +15,17 @@
 
 # <a name="category_threading_atomics_overview"></a> Overview
 
-This section explains what atomics is and how they are used. For decades CPUs have had built-in hardware instructions for doing thread-safe math and compare operations. These instructions are available as built-in intrinsics in any modern C/C++ compiler. In FPL these are called Atomics and are wrapper functions around those intrinsics. Atomics functions generate memory barriers (or fences) to ensure that memory operations are completed in order. See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
+This section explains what atomics is and how they are used.
+
+For decades CPUs have had built-in hardware instructions for doing thread-safe math and compare operations.
+
+These instructions are available as built-in intrinsics in any modern C/C++ compiler.
+
+In FPL these are called Atomics and are wrapper functions around those intrinsics.
+
+Atomics functions generate memory barriers (or fences) to ensure that memory operations are completed in order.
+
+See [Synchronization methods](Synchronization-methods) for a comparison with the other synchronization primitives.
 
 # <a name="category_threading_atomics_add"></a> Fetch-And-Add (Add)
 
@@ -165,7 +175,9 @@ uint32_t value = (&storageValue);
 
 # <a name="category_threading_atomics_cas"></a> Compare-And-Swap
 
-With a Compare-And-Swap instruction, you can check a value against another and exchange them as an atomic operation. The previous/current value will always be returned regardless of the result.
+With a Compare-And-Swap instruction, you can check a value against another and exchange them as an atomic operation.
+
+The previous/current value will always be returned regardless of the result.
 
 Pseudo code:
 
@@ -210,7 +222,9 @@ if ((&storageValue, 0, 1337)) {
 
 # <a name="section_category_threading_atomics_barriers"></a> Memory Barriers
 
-With memory barriers you can prevent the compiler from reordering memory reads/writes. In FPL additional CPU fences may be added to ensure that the previous memory operations are completed before the future ones.
+With memory barriers you can prevent the compiler from reordering memory reads/writes.
+
+In FPL additional CPU fences may be added to ensure that the previous memory operations are completed before the future ones.
 
 ## <a name="subsection_category_threading_atomics_barriers_without"></a> Without fences
 
@@ -265,4 +279,6 @@ In some special cases you don't have to issue a full memory barrier like [fplAto
 
 ## <a name="subsection_category_threading_atomics_barriers_atomics"></a> Atomics vs Barriers?
 
-Atomic functions may include memory barriers to ensure that CPU memory read/write instructions are executed in order and to prevent the compiler from reordering memory read/writes. This means you don't have to use any kind of memory barriers around atomic functions ;-)
+Atomic functions may include memory barriers to ensure that CPU memory read/write instructions are executed in order and to prevent the compiler from reordering memory read/writes.
+
+This means you don't have to use any kind of memory barriers around atomic functions ;-)
