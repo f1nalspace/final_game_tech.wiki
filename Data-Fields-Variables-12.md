@@ -1,0 +1,26 @@
+Here is a list of all documented variables with links to the struct/union documentation for each field:
+
+### <a name="index_m"></a>- m -
+
+- m : [fplColor32](fplColor32-Union-Reference#ac672d57e9ee083d373f3d23bdef68981)
+- major : [fplVersionInfo](fplVersionInfo-Struct-Reference#a53808f4bc9197822741591b11e7f159b)
+- majorVersion : [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference#abb63768dc9abb753ef28e10681909533)
+- manualLoad : [fplAudioSettings](fplAudioSettings-Struct-Reference#a92b7de4c2ecb5149c5636458b345c921)
+- mappedKey : [fplKeyboardEvent](fplKeyboardEvent-Struct-Reference#a6ef0959d9e38c6614910877c97ecd851)
+- mappingResolver : [fplGamepadSettings](fplGamepadSettings-Struct-Reference#a1db4548f58cb5c377a0164b8c648d3be)
+- mappingResolverUserData : [fplGamepadSettings](fplGamepadSettings-Struct-Reference#ab6ed717ea3ee06db25467dbdf4a328c7)
+- maxLevel : [fplLogSettings](fplLogSettings-Struct-Reference#ae768dfd41ed261a7f4a34cff34fb6092)
+- memory : [fplSettings](fplSettings-Struct-Reference#abfdd95d11fad621afacf108194b33d8f)
+- millisecond : [fplDateTimeResult](fplDateTimeResult-Struct-Reference#acf3cbce969ff045440faec8b10e65366)
+- milliseconds : [fplDateTime](fplDateTime-Struct-Reference#acc81ee6290bfbabbbd2926dbca901dbb)
+- minor : [fplVersionInfo](fplVersionInfo-Struct-Reference#a838842b749ea8fedb95e627339736d1b)
+- minorVersion : [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference#a149c7a8da6e59acd5210a892065a8fc1)
+- minute : [fplDateTimeResult](fplDateTimeResult-Struct-Reference#a027563a919cb3891be9d143277620456)
+- mode : [fplAudioFormat](fplAudioFormat-Struct-Reference#a2bb1ddf0836560ff7c7a83595a9d7598), [fplMemoryAllocationSettings](fplMemoryAllocationSettings-Struct-Reference#ae948dd2e7f1500af93a16c9c30fa0f7c)
+- modifiers : [fplKeyboardEvent](fplKeyboardEvent-Struct-Reference#ab32f944aa62b71e85e3e2584460265fe), [fplKeyboardState](fplKeyboardState-Struct-Reference#ab3fe0da0939a82dfe1e98ca66efb9fd6)
+- month : [fplDateTimeResult](fplDateTimeResult-Struct-Reference#a8ded889eaf229d95dfe599887825bfc1)
+- mouse : [fplEvent](fplEvent-Struct-Reference#a0df1e54e5c13041401df25bccdd7ca3c)
+- mouseButton : [fplMouseEvent](fplMouseEvent-Struct-Reference#a4075c84490f50d5b4dc60244c80f1059)
+- mouseX : [fplMouseEvent](fplMouseEvent-Struct-Reference#a4113a1a9a06a493f562e9b5e596ef2f2)
+- mouseY : [fplMouseEvent](fplMouseEvent-Struct-Reference#a9643b20df47c44c02ad1dd10fbafc5ec)
+- multiSamplingCount : [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference#a6d19323c7d78d989f973110875754baf)
