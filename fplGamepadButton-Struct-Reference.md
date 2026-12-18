@@ -13,7 +13,7 @@ A structure containing properties for a gamepad button (IsDown, etc.). [More...]
 
 A structure containing properties for a gamepad button (IsDown, etc.).
 
-Definition at line [9183](final-platform-layer-h#l09183) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10325](final-platform-layer-h#l10325) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ fpl_b32 fplGamepadButton::isDown
 
 Is button down.
 
-Definition at line [9185](final-platform-layer-h#l09185) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10327](final-platform-layer-h#l10327) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -83,7 +83,7 @@ An enumeration of audio results.
 | <a name="ggad814735047565e65d0d719fa82bef55ea5ccdbe9202bf20778671ae9b9b94db4d"></a>fplAudioResultType_First | First audio result type. |
 | <a name="ggad814735047565e65d0d719fa82bef55ea585c13021fb0d223ee7c9c81785d48ad"></a>fplAudioResultType_Last | Last audio result type. |
 
-Definition at line [10437](final-platform-layer-h#l10437) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [12064](final-platform-layer-h#l12064) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

@@ -16,7 +16,7 @@ Stores data for working with an image source. [More...](#details)
 
 Stores data for working with an image source.
 
-Definition at line [6505](final-platform-layer-h#l06505) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7146](final-platform-layer-h#l07146) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ const uint8_t* fplImageSource::data
 
 Reference to the source data.
 
-Definition at line [6507](final-platform-layer-h#l06507) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7148](final-platform-layer-h#l07148) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a926fadda89bf91f10baf5b9e2fd364fa"></a>
 ## height
@@ -41,7 +41,7 @@ uint32_t fplImageSource::height
 
 Height in pixels.
 
-Definition at line [6511](final-platform-layer-h#l06511) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7152](final-platform-layer-h#l07152) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a80485a999b309e5c5c24e55f835c47ac"></a>
 ## type
@@ -52,7 +52,7 @@ fplImageType fplImageSource::type
 
 Image type.
 
-Definition at line [6513](final-platform-layer-h#l06513) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7154](final-platform-layer-h#l07154) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a5ed2e10e5c2040def643b3b66618cb28"></a>
 ## width
@@ -63,7 +63,7 @@ uint32_t fplImageSource::width
 
 Width in pixels.
 
-Definition at line [6509](final-platform-layer-h#l06509) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7150](final-platform-layer-h#l07150) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

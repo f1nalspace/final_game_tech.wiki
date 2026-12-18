@@ -14,7 +14,7 @@ Stores the condition variable structure. [More...](#details)
 
 Stores the condition variable structure.
 
-Definition at line [7564](final-platform-layer-h#l07564) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8680](final-platform-layer-h#l08680) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalConditionVariable fplConditionVariable::internalHandle
 
 The internal condition handle.
 
-Definition at line [7566](final-platform-layer-h#l07566) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8682](final-platform-layer-h#l08682) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9305835c1373d033e53afe3797d95233"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplConditionVariable::isValid
 
 Is it valid.
 
-Definition at line [7568](final-platform-layer-h#l07568) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8684](final-platform-layer-h#l08684) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

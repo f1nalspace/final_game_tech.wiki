@@ -17,7 +17,7 @@ A struct containing the full mouse state. [More...](#details)
 
 A struct containing the full mouse state.
 
-Definition at line [9141](final-platform-layer-h#l09141) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10282](final-platform-layer-h#l10282) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -31,7 +31,7 @@ fplButtonState fplMouseState::buttonStates[fplMouseButtonType_MaxCount]
 
 Mouse button states mapped to [fplMouseButtonType](Input-types-and-functions#gaa049d283866709b2444033d301d52adb).
 
-Definition at line [9143](final-platform-layer-h#l09143) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10284](final-platform-layer-h#l10284) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="adc2ff3032ad6736bffa5cd02d1da43c2"></a>
 ## wheelDeltaX
@@ -42,7 +42,7 @@ float fplMouseState::wheelDeltaX
 
 Accumulated horizontal wheel delta since last poll.
 
-Definition at line [9151](final-platform-layer-h#l09151) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10292](final-platform-layer-h#l10292) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a6466860d21fcad9c3763fd7801c4c6eb"></a>
 ## wheelDeltaY
@@ -53,7 +53,7 @@ float fplMouseState::wheelDeltaY
 
 Accumulated vertical wheel delta since last poll.
 
-Definition at line [9149](final-platform-layer-h#l09149) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10290](final-platform-layer-h#l10290) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a7c2b44a0f01d9a6d4b89463384683982"></a>
 ## x
@@ -64,7 +64,7 @@ int32_t fplMouseState::x
 
 X-Position in pixels.
 
-Definition at line [9145](final-platform-layer-h#l09145) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10286](final-platform-layer-h#l10286) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a2bc50ac76c9479e4809133aa44a9775c"></a>
 ## y
@@ -75,7 +75,7 @@ int32_t fplMouseState::y
 
 Y-Position in pixels.
 
-Definition at line [9147](final-platform-layer-h#l09147) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10288](final-platform-layer-h#l10288) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

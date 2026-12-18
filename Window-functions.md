@@ -1,39 +1,41 @@
 This category contains functions for handling the window. [More...](#details)
 
-### <a name="enum-members"></a> Enumerations
-
-| Type | Name |
-|---|---|
-| enum | [fplWindowState](#ga56b305a3a99364bd850709a443303ab5) { <br> [fplWindowState_Unknown](#gga56b305a3a99364bd850709a443303ab5a2d8524e4841abbde5f95d001e4840c2e) , [fplWindowState_Normal](#gga56b305a3a99364bd850709a443303ab5a89908396b191dec639b377f5d6fcaa31) , [fplWindowState_Iconify](#gga56b305a3a99364bd850709a443303ab5ad272fafc3da69ec51ae01122105d7936) , [fplWindowState_Maximize](#gga56b305a3a99364bd850709a443303ab5ac1173899ca4eef051c6d9b7779e28599) , <br> [fplWindowState_Fullscreen](#gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48) <br> }<br>An enumeration containing the states of a window. [More...](#ga56b305a3a99364bd850709a443303ab5) |
-| enum | [fplWindowVisibilityState](#gaf32d466296dea395f5822d43c732ec43) { [fplWindowVisibilityState_Unknown](#ggaf32d466296dea395f5822d43c732ec43a35a2880f24d1996e781a593951a63b60) , [fplWindowVisibilityState_Show](#ggaf32d466296dea395f5822d43c732ec43a76f341e39d8ed90513a613e5b750e7de) , [fplWindowVisibilityState_Hide](#ggaf32d466296dea395f5822d43c732ec43ae0e323992cfe6d93817cd1df9c42e7e4) }<br>An enumeration containing the visibility state of a window. [More...](#gaf32d466296dea395f5822d43c732ec43) |
-
 ### <a name="func-members"></a> Functions
 
 | Type | Name |
 |---|---|
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplDisableWindowFullscreen](#gad49d97c30a06d0aaf53759ee99aa3493) (void)<br>Switches the window back to window mode. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplEnableWindowFullscreen](#gaefd3cd826edb834a079a27871158d191) (void)<br>Enables fullscreen mode on the nearest display. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplGetWindowPosition](#ga1961b2f4baf8580f48894a496ea3a41f) ([fplWindowPosition](fplWindowPosition-Struct-Reference) \*outPos)<br>Retrieves the absolute window position. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplGetWindowSize](#ga78b0699f68b5467c4d73531f7dac5474) ([fplWindowSize](fplWindowSize-Struct-Reference) \*outSize)<br>Retrieves the inner window size. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) [fplWindowState](#ga56b305a3a99364bd850709a443303ab5) | [fplGetWindowState](#ga218d256f1927335e55ab9b4cc4879bdd) (void)<br>Gets the current window state. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplDisableWindowFullscreen](#ga079fd55f518bc1107478f09a4ef055c3) (void)<br>Switches the window back to window mode. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplEnableWindowFullscreen](#ga6e58033705de2284f1784fc51a317b1f) (void)<br>Enables fullscreen mode on the nearest display. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplGetWindowPosition](#gac6fe78abd4453e7649cf6c6cdde088f3) ([fplWindowPosition](fplWindowPosition-Struct-Reference) \*outPos)<br>Retrieves the absolute window position, the top-left corner of the frame on the screen. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplGetWindowSize](#ga94dce1f8388b1b69de23453b6e2f85d8) ([fplWindowSize](fplWindowSize-Struct-Reference) \*outSize)<br>Retrieves the inner window size. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) [fplWindowState](Settings-Configurations#ga56b305a3a99364bd850709a443303ab5) | [fplGetWindowState](#ga6929ccb28820aed9bd6dfc2ea236e899) (void)<br>Gets the current window state. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) size_t | [fplGetWindowTitle](#gadd6413872434e9d1a8cddf8bf5739c74) (char \*outTitle, const size_t maxOutTitleLength)<br>Retrieves the window title and writes it into the output string. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplIsWindowDecorated](#ga298318208aacc46eb58eb4fef0879f29) (void)<br>Gets the window decorated state as boolean. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplIsWindowFloating](#ga2b1ad4e0024377cbcaeb774913083fb5) (void)<br>Gets the window floating state as boolean. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplIsWindowFullscreen](#gaf3f31d732c775978eaab0cf802ce2ab6) (void)<br>Gets the window fullscreen state as boolean. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplIsWindowResizable](#ga5b0b4916968cd58b543b01efcc473256) (void)<br>Gets the window resizable state as boolean. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplIsWindowRunning](#ga76f2b0ad804d91af43b39d3b8146a2aa) (void)<br>Gets the window running state as a boolean. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) [fplWindowVisibilityState](Settings-Configurations#gaf32d466296dea395f5822d43c732ec43) | [fplGetWindowVisibility](#ga9877586583c22efd424bc90ec3c69ca5) (void)<br>Gets the current visibility of the window. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowDecorated](#gab6c84ffdfc7706c0cc62307ac5cdd198) (void)<br>Gets the window decorated state as boolean. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowFloating](#ga457196f737ead750544c32cadfc6b81f) (void)<br>Gets the window floating state as boolean. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowFullscreen](#ga7a72d292c49b355bc065c67ec6fd1c25) (void)<br>Gets the window fullscreen state as boolean. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowKeyboardGrabbed](#gab69537bc3af9d5c87b0c21031b09460a) (void)<br>Gets the requested keyboard grab. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowMouseGrabbed](#ga0ac18ea85c9a5ede259197d38bee211b) (void)<br>Gets the requested mouse grab. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowRelativeMouse](#gaaa90668b48fe0fbdf1807ae6e22692ce) (void)<br>Gets the requested relative mouse mode. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowResizable](#ga531689976618ac4d92a075fb634e99dd) (void)<br>Gets the window resizable state as boolean. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplIsWindowRunning](#ga2eb0e8f3ef2e649f3c094c9c667f5095) (void)<br>Gets the window running state as a boolean. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplQueryCursorPosition](#ga84e0a0dc589164396dce1a1638691797) (int32_t \*outX, int32_t \*outY)<br>Queries the cursor position in screen coordinates, relative to the root screen. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowCursorEnabled](#gac2d4811292d900c6cb3f6b56e78bb6ba) (const bool value)<br>Enables or disables the window cursor. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowDecorated](#ga396ce33c4134eb80ec04bc3123c75566) (const bool value)<br>Enables or disables the window decoration (Titlebar, Border, etc.). |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowFloating](#ga19df5c7d964a513e4ff52dcdd893a2a3) (const bool value)<br>Enables or disables the window floating (Top-most). |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSetWindowFullscreenRect](#ga1c13dc0085def72d17749128ef7307fa) (const bool value, const int32_t x, const int32_t y, const int32_t width, const int32_t height)<br>Enables or disables fullscreen mode based on the given rectangle. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSetWindowFullscreenSize](#ga8407f8d99693a530cc048d7f78bda811) (const bool value, const uint32_t fullscreenWidth, const uint32_t fullscreenHeight, const uint32_t refreshRate)<br>Enables or disables fullscreen mode based on the given size and the current display. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowCursorEnabled](#ga66bbb54ac480126587d32450a6593bc1) (const bool value)<br>Enables or disables the window cursor. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowDecorated](#ga54d1760fed11eedaacbd1da68ad6ffd3) (const bool value)<br>Enables or disables the window decoration (Titlebar, Border, etc.). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowFloating](#ga4e3a1e00084bc326b5a1177b73516d2c) (const bool value)<br>Enables or disables the window floating (Top-most). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowFullscreenRect](#gab3086e9ca9c1bbebb2ef460d44e2ea56) (const bool value, const int32_t x, const int32_t y, const int32_t width, const int32_t height)<br>Enables or disables fullscreen mode based on the given rectangle. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowFullscreenSize](#ga873459d22dbf4a753d2b81acbc653134) (const bool value, const uint32_t fullscreenWidth, const uint32_t fullscreenHeight, const uint32_t refreshRate)<br>Enables or disables fullscreen mode based on the given size and the current display. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowInputEvents](#gad07245acc264aa316a694d64d6d789ed) (const bool enabled)<br>Enables or disables the input events for the window entirely. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowPosition](#ga60bf027f9703abfd35d9956232e815f8) (const int32_t left, const int32_t top)<br>Changes the window absolute position to the given coordinates. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowResizeable](#ga3bad16c29203891c73407a99d2b75310) (const bool value)<br>Enables or disables the ability to resize the window. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowSize](#gab09d97edc9af2f681d7520923ccc3513) (const uint32_t width, const uint32_t height)<br>Resizes the window to fit the inner size based on the given size. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSetWindowState](#ga151b3527451508c434280d693a72c7ce) (const [fplWindowState](#ga56b305a3a99364bd850709a443303ab5) newState)<br>Changes the current window state. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSetWindowTitle](#ga749691670c017b3f4bb28bd24e566f8c) (const char \*title)<br>Changes the window title to the given string. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowKeyboardGrab](#ga232bf22b21e6d910be36162b53a5ec4e) (const bool enabled)<br>Grabs the keyboard, so system shortcuts like Alt+Tab, Super/Win, Alt+Esc, Ctrl+Esc and Alt+F4 go to the window instead of the window manager or the shell. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowMouseGrab](#ga60f8a5478e2b0b3b0f5c0c64d3f2d11d) (const bool enabled)<br>Keeps the cursor inside the client area of the window, or lets it move freely again. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowPosition](#ga3924b7af5ef9d165edf408a92dbdba80) (const int32_t left, const int32_t top)<br>Changes the window absolute position to the given coordinates. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowRelativeMouse](#ga5583a4d771bcc4c6fa117f093ac5e6d4) (const bool enabled)<br>Enables or disables the relative mouse mode: the cursor is hidden and locked, and the move events carry the raw unaccelerated device movement in [fplMouseEvent::deltaX](fplMouseEvent-Struct-Reference#a80faa4b6b562e70a6dc1f5cbeb9bd241) and [fplMouseEvent::deltaY](fplMouseEvent-Struct-Reference#ab5555fcd55d07ec2fe6fa0ead85b607d). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowResizeable](#ga674e4a092f00bafbd14d69d161f16d72) (const bool value)<br>Enables or disables the ability to resize the window. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowSize](#ga8feece36ac0a26f6aed88eda46ad7781) (const uint32_t width, const uint32_t height)<br>Resizes the window to fit the inner size based on the given size. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowState](#ga8a43a188d25783c3e8956cdf0a8dadce) (const [fplWindowState](Settings-Configurations#ga56b305a3a99364bd850709a443303ab5) newState)<br>Changes the current window state. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) void | [fplSetWindowTitle](#ga0324cd21d18f99d845ffc930bb0bb6be) (const char \*title)<br>Changes the window title to the given string. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplSetWindowVisibility](#ga9f395bf1464136b7d92fed4ef3ca6661) (const [fplWindowVisibilityState](Settings-Configurations#gaf32d466296dea395f5822d43c732ec43) newVisibility)<br>Shows or hides the window. |
+| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplWarpWindowCursor](#gad5bc6cc73de5cb8de249627e1a048b77) (const int32_t x, const int32_t y)<br>Moves the cursor to a position in window coordinates, the same coordinates the mouse events use. |
 | <a name="ga6d8b16dd7710ccae49469df3fa49cbc2"></a> [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | **fplWindowShutdown** (void)<br>Closes the window and stops the event loop. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplWindowUpdate](#ga34a1b00f8242ccf7359f7037353aecc6) (void)<br>Clears the internal event queue and updates input devices if needed. |
 
@@ -42,53 +44,14 @@ This category contains functions for handling the window. [More...](#details)
 
 This category contains functions for handling the window.
 
-<a name="doc-enum-members"></a>
-## Enumeration Type Documentation
-
-<a name="ga56b305a3a99364bd850709a443303ab5"></a>
-## fplWindowState
-
-```c
-enum fplWindowState
-```
-
-An enumeration containing the states of a window.
-
-| Name | Description |
-|---|---|
-| <a name="gga56b305a3a99364bd850709a443303ab5a2d8524e4841abbde5f95d001e4840c2e"></a>fplWindowState_Unknown | Unknown state. |
-| <a name="gga56b305a3a99364bd850709a443303ab5a89908396b191dec639b377f5d6fcaa31"></a>fplWindowState_Normal | Normal window state. |
-| <a name="gga56b305a3a99364bd850709a443303ab5ad272fafc3da69ec51ae01122105d7936"></a>fplWindowState_Iconify | Iconify/Minimize window state. |
-| <a name="gga56b305a3a99364bd850709a443303ab5ac1173899ca4eef051c6d9b7779e28599"></a>fplWindowState_Maximize | Maximize window state. |
-| <a name="gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48"></a>fplWindowState_Fullscreen | Fullscreen state. |
-
-Definition at line [9883](final-platform-layer-h#l09883) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="gaf32d466296dea395f5822d43c732ec43"></a>
-## fplWindowVisibilityState
-
-```c
-enum fplWindowVisibilityState
-```
-
-An enumeration containing the visibility state of a window.
-
-| Name | Description |
-|---|---|
-| <a name="ggaf32d466296dea395f5822d43c732ec43a35a2880f24d1996e781a593951a63b60"></a>fplWindowVisibilityState_Unknown | Unknown state. |
-| <a name="ggaf32d466296dea395f5822d43c732ec43a76f341e39d8ed90513a613e5b750e7de"></a>fplWindowVisibilityState_Show | Window is visible. |
-| <a name="ggaf32d466296dea395f5822d43c732ec43ae0e323992cfe6d93817cd1df9c42e7e4"></a>fplWindowVisibilityState_Hide | Window is hidden. |
-
-Definition at line [9900](final-platform-layer-h#l09900) of file [final_platform_layer.h](final-platform-layer-h).
-
 <a name="doc-func-members"></a>
 ## Function Documentation
 
-<a name="gad49d97c30a06d0aaf53759ee99aa3493"></a>
+<a name="ga079fd55f518bc1107478f09a4ef055c3"></a>
 ## fplDisableWindowFullscreen()
 
 ```c
-fpl_platform_api bool fplDisableWindowFullscreen ( void )
+fpl_common_api bool fplDisableWindowFullscreen ( void )
 ```
 
 Switches the window back to window mode.
@@ -97,11 +60,19 @@ Switches the window back to window mode.
 
 > **Attention:** This will not alter the display resolution or the refresh rate.
 
-<a name="gaefd3cd826edb834a079a27871158d191"></a>
+> **Note:** Fails while the window is hidden, use
+> 
+> [fplSetWindowState()](#ga8a43a188d25783c3e8956cdf0a8dadce)
+> with
+> 
+> [fplWindowState_Fullscreen](Settings-Configurations#gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48)
+> instead.
+
+<a name="ga6e58033705de2284f1784fc51a317b1f"></a>
 ## fplEnableWindowFullscreen()
 
 ```c
-fpl_platform_api bool fplEnableWindowFullscreen ( void )
+fpl_common_api bool fplEnableWindowFullscreen ( void )
 ```
 
 Enables fullscreen mode on the nearest display.
@@ -110,14 +81,22 @@ Enables fullscreen mode on the nearest display.
 
 > **Attention:** This will not alter the display resolution or the refresh rate.
 
-<a name="ga1961b2f4baf8580f48894a496ea3a41f"></a>
+> **Note:** Fails while the window is hidden, use
+> 
+> [fplSetWindowState()](#ga8a43a188d25783c3e8956cdf0a8dadce)
+> with
+> 
+> [fplWindowState_Fullscreen](Settings-Configurations#gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48)
+> instead.
+
+<a name="gac6fe78abd4453e7649cf6c6cdde088f3"></a>
 ## fplGetWindowPosition()
 
 ```c
-fpl_platform_api bool fplGetWindowPosition ( fplWindowPosition * outPos)
+fpl_common_api bool fplGetWindowPosition ( fplWindowPosition * outPos)
 ```
 
-Retrieves the absolute window position.
+Retrieves the absolute window position, the top-left corner of the frame on the screen.
 
 **Parameters**
 
@@ -127,11 +106,16 @@ Retrieves the absolute window position.
 
 > **Returns:** Returns true when we got the position, false otherwise.
 
-<a name="ga78b0699f68b5467c4d73531f7dac5474"></a>
+> **Note:** The client area starts below the title bar and inside the border of the frame,
+> 
+> [fplWindowGetClientPositionMulti()](Window-functions-for-a-given-window#gab4ceee28d4f5569e5bd43078d88005a8)
+> gives its position.
+
+<a name="ga94dce1f8388b1b69de23453b6e2f85d8"></a>
 ## fplGetWindowSize()
 
 ```c
-fpl_platform_api bool fplGetWindowSize ( fplWindowSize * outSize)
+fpl_common_api bool fplGetWindowSize ( fplWindowSize * outSize)
 ```
 
 Retrieves the inner window size.
@@ -144,16 +128,18 @@ Retrieves the inner window size.
 
 > **Returns:** Returns true when we got the inner size from the current window, false otherwise.
 
-<a name="ga218d256f1927335e55ab9b4cc4879bdd"></a>
+<a name="ga6929ccb28820aed9bd6dfc2ea236e899"></a>
 ## fplGetWindowState()
 
 ```c
-fpl_platform_api fplWindowState fplGetWindowState ( void )
+fpl_common_api fplWindowState fplGetWindowState ( void )
 ```
 
 Gets the current window state.
 
 > **Returns:** Returns the current window state.
+
+> **Note:** For a hidden window this is the state it gets when it is shown again.
 
 <a name="gadd6413872434e9d1a8cddf8bf5739c74"></a>
 ## fplGetWindowTitle()
@@ -173,55 +159,107 @@ Retrieves the window title and writes it into the output string.
 
 > **Returns:** Returns the total number of characters required (excluding NUL). Returns 0 on hard error or when the buffer is too small.
 
-<a name="ga298318208aacc46eb58eb4fef0879f29"></a>
+<a name="ga9877586583c22efd424bc90ec3c69ca5"></a>
+## fplGetWindowVisibility()
+
+```c
+fpl_common_api fplWindowVisibilityState fplGetWindowVisibility ( void )
+```
+
+Gets the current visibility of the window.
+
+> **Returns:** Returns
+> 
+> [fplWindowVisibilityState_Show](Settings-Configurations#ggaf32d466296dea395f5822d43c732ec43a76f341e39d8ed90513a613e5b750e7de)
+> when the window is shown,
+> 
+> [fplWindowVisibilityState_Hide](Settings-Configurations#ggaf32d466296dea395f5822d43c732ec43ae0e323992cfe6d93817cd1df9c42e7e4)
+> when it is hidden.
+
+> **Note:** A minimized window still counts as shown.
+
+<a name="gab6c84ffdfc7706c0cc62307ac5cdd198"></a>
 ## fplIsWindowDecorated()
 
 ```c
-fpl_platform_api bool fplIsWindowDecorated ( void )
+fpl_common_api bool fplIsWindowDecorated ( void )
 ```
 
 Gets the window decorated state as boolean.
 
 > **Returns:** Returns true when the window is decorated, false otherwise.
 
-<a name="ga2b1ad4e0024377cbcaeb774913083fb5"></a>
+<a name="ga457196f737ead750544c32cadfc6b81f"></a>
 ## fplIsWindowFloating()
 
 ```c
-fpl_platform_api bool fplIsWindowFloating ( void )
+fpl_common_api bool fplIsWindowFloating ( void )
 ```
 
 Gets the window floating state as boolean.
 
 > **Returns:** Returns true when the window is floating, false otherwise.
 
-<a name="gaf3f31d732c775978eaab0cf802ce2ab6"></a>
+<a name="ga7a72d292c49b355bc065c67ec6fd1c25"></a>
 ## fplIsWindowFullscreen()
 
 ```c
-fpl_platform_api bool fplIsWindowFullscreen ( void )
+fpl_common_api bool fplIsWindowFullscreen ( void )
 ```
 
 Gets the window fullscreen state as boolean.
 
 > **Returns:** Returns true when the window is in fullscreen mode, false otherwise.
 
-<a name="ga5b0b4916968cd58b543b01efcc473256"></a>
+<a name="gab69537bc3af9d5c87b0c21031b09460a"></a>
+## fplIsWindowKeyboardGrabbed()
+
+```c
+fpl_common_api bool fplIsWindowKeyboardGrabbed ( void )
+```
+
+Gets the requested keyboard grab.
+
+> **Returns:** Returns true when the keyboard grab is requested, even while it is not active because the window has no focus.
+
+<a name="ga0ac18ea85c9a5ede259197d38bee211b"></a>
+## fplIsWindowMouseGrabbed()
+
+```c
+fpl_common_api bool fplIsWindowMouseGrabbed ( void )
+```
+
+Gets the requested mouse grab.
+
+> **Returns:** Returns true when the mouse grab is requested, even while it is not active because the window has no focus.
+
+<a name="gaaa90668b48fe0fbdf1807ae6e22692ce"></a>
+## fplIsWindowRelativeMouse()
+
+```c
+fpl_common_api bool fplIsWindowRelativeMouse ( void )
+```
+
+Gets the requested relative mouse mode.
+
+> **Returns:** Returns true when the relative mouse mode is requested, even while it is not active because the window has no focus.
+
+<a name="ga531689976618ac4d92a075fb634e99dd"></a>
 ## fplIsWindowResizable()
 
 ```c
-fpl_platform_api bool fplIsWindowResizable ( void )
+fpl_common_api bool fplIsWindowResizable ( void )
 ```
 
 Gets the window resizable state as boolean.
 
 > **Returns:** Returns true when the window is resizable, false otherwise.
 
-<a name="ga76f2b0ad804d91af43b39d3b8146a2aa"></a>
+<a name="ga2eb0e8f3ef2e649f3c094c9c667f5095"></a>
 ## fplIsWindowRunning()
 
 ```c
-fpl_platform_api bool fplIsWindowRunning ( void )
+fpl_common_api bool fplIsWindowRunning ( void )
 ```
 
 Gets the window running state as a boolean.
@@ -244,11 +282,19 @@ Queries the cursor position in screen coordinates, relative to the root screen.
 | \[out\] | outX | Reference to the outgoing X position. |
 | \[out\] | outY | Reference to the outgoing Y position. |
 
-<a name="gac2d4811292d900c6cb3f6b56e78bb6ba"></a>
+> **Returns:** Returns true when the position was written, false when the system could not tell it, the platform is not initialized or
+> 
+> `outX`
+> or
+> 
+> `outY`
+> is fpl_null.
+
+<a name="ga66bbb54ac480126587d32450a6593bc1"></a>
 ## fplSetWindowCursorEnabled()
 
 ```c
-fpl_platform_api void fplSetWindowCursorEnabled ( const bool value)
+fpl_common_api void fplSetWindowCursorEnabled ( const bool value)
 ```
 
 Enables or disables the window cursor.
@@ -259,11 +305,11 @@ Enables or disables the window cursor.
 |---|---|---|
 | \[in\] | value | The new cursor visibility state. |
 
-<a name="ga396ce33c4134eb80ec04bc3123c75566"></a>
+<a name="ga54d1760fed11eedaacbd1da68ad6ffd3"></a>
 ## fplSetWindowDecorated()
 
 ```c
-fpl_platform_api void fplSetWindowDecorated ( const bool value)
+fpl_common_api void fplSetWindowDecorated ( const bool value)
 ```
 
 Enables or disables the window decoration (Titlebar, Border, etc.).
@@ -274,11 +320,11 @@ Enables or disables the window decoration (Titlebar, Border, etc.).
 |---|---|---|
 | \[in\] | value | The new decorated state. |
 
-<a name="ga19df5c7d964a513e4ff52dcdd893a2a3"></a>
+<a name="ga4e3a1e00084bc326b5a1177b73516d2c"></a>
 ## fplSetWindowFloating()
 
 ```c
-fpl_platform_api void fplSetWindowFloating ( const bool value)
+fpl_common_api void fplSetWindowFloating ( const bool value)
 ```
 
 Enables or disables the window floating (Top-most).
@@ -289,11 +335,11 @@ Enables or disables the window floating (Top-most).
 |---|---|---|
 | \[in\] | value | The new floating state. |
 
-<a name="ga1c13dc0085def72d17749128ef7307fa"></a>
+<a name="gab3086e9ca9c1bbebb2ef460d44e2ea56"></a>
 ## fplSetWindowFullscreenRect()
 
 ```c
-fpl_platform_api bool fplSetWindowFullscreenRect ( const bool value, const int32_t x, const int32_t y, const int32_t width, const int32_t height )
+fpl_common_api bool fplSetWindowFullscreenRect ( const bool value, const int32_t x, const int32_t y, const int32_t width, const int32_t height )
 ```
 
 Enables or disables fullscreen mode based on the given rectangle.
@@ -312,11 +358,19 @@ Enables or disables fullscreen mode based on the given rectangle.
 
 > **Attention:** This will not alter the display resolution or the refresh rate.
 
-<a name="ga8407f8d99693a530cc048d7f78bda811"></a>
+> **Note:** Fails while the window is hidden, use
+> 
+> [fplSetWindowState()](#ga8a43a188d25783c3e8956cdf0a8dadce)
+> with
+> 
+> [fplWindowState_Fullscreen](Settings-Configurations#gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48)
+> instead.
+
+<a name="ga873459d22dbf4a753d2b81acbc653134"></a>
 ## fplSetWindowFullscreenSize()
 
 ```c
-fpl_platform_api bool fplSetWindowFullscreenSize ( const bool value, const uint32_t fullscreenWidth, const uint32_t fullscreenHeight, const uint32_t refreshRate )
+fpl_common_api bool fplSetWindowFullscreenSize ( const bool value, const uint32_t fullscreenWidth, const uint32_t fullscreenHeight, const uint32_t refreshRate )
 ```
 
 Enables or disables fullscreen mode based on the given size and the current display.
@@ -333,6 +387,16 @@ Enables or disables fullscreen mode based on the given size and the current disp
 > **Returns:** Returns true when the window was changed to the desired fullscreen mode, false otherwise.
 
 > **Attention:** This may alter the display resolution or the refresh rate.
+
+> **Note:** Fails while the window is hidden, use
+> 
+> [fplSetWindowState()](#ga8a43a188d25783c3e8956cdf0a8dadce)
+> with
+> 
+> [fplWindowState_Fullscreen](Settings-Configurations#gga56b305a3a99364bd850709a443303ab5a578f2768e4a565ffffa09bd5b9f26d48)
+> instead.
+
+\[X11\] The size and the refresh rate are ignored, the display mode is never changed and the window goes fullscreen in the current display mode.
 
 <a name="gad07245acc264aa316a694d64d6d789ed"></a>
 ## fplSetWindowInputEvents()
@@ -351,11 +415,69 @@ Enables or disables the input events for the window entirely.
 
 > **Note:** The text input event is always handled, regardless of this setting.
 
-<a name="ga60bf027f9703abfd35d9956232e815f8"></a>
+<a name="ga232bf22b21e6d910be36162b53a5ec4e"></a>
+## fplSetWindowKeyboardGrab()
+
+```c
+fpl_common_api bool fplSetWindowKeyboardGrab ( const bool enabled)
+```
+
+Grabs the keyboard, so system shortcuts like Alt+Tab, Super/Win, Alt+Esc, Ctrl+Esc and Alt+F4 go to the window instead of the window manager or the shell.
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[in\] | enabled | Set to true to grab the keyboard. |
+
+> **Returns:** Returns true when the request was stored, false when it can not be fulfilled on this platform.
+
+> **Note:** Like the mouse grab it is only active while the window has the focus, is shown and is not minimized.
+
+Some key combinations can never be grabbed, for example Ctrl+Alt+Del on Win32 or the virtual terminal switch on X11.
+
+Alt+F4 does not close the window while the keyboard is grabbed, the application gets the keys and needs its own way to end the grab.
+
+> **See also:** [Grabbing the keyboard](Window-style-layout#section_category_window_style_keyboard_grab)
+
+[Capturing keyboard and mouse for a virtual machine](Window-style-layout#section_category_window_style_input_capture)
+
+<a name="ga60f8a5478e2b0b3b0f5c0c64d3f2d11d"></a>
+## fplSetWindowMouseGrab()
+
+```c
+fpl_common_api bool fplSetWindowMouseGrab ( const bool enabled)
+```
+
+Keeps the cursor inside the client area of the window, or lets it move freely again.
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[in\] | enabled | Set to true to keep the cursor inside the window. |
+
+> **Returns:** Returns true when the request was stored, false when it can not be fulfilled on this platform.
+
+> **Note:** The grab is only active while the window has the focus, is shown and is not minimized. FPL releases it when that ends and restores it when the window gets the focus back, the request stays.
+
+The relative mouse mode (
+> 
+> [fplSetWindowRelativeMouse()](#ga5583a4d771bcc4c6fa117f093ac5e6d4)
+> ) always locks the cursor, regardless of this setting.
+
+When another program holds the mouse, the grab is tried again while the events are pumped, see
+> 
+> [Grabbing the mouse](Window-style-layout#section_category_window_style_cursor_grab)
+> .
+
+> **See also:** [Capturing keyboard and mouse for a virtual machine](Window-style-layout#section_category_window_style_input_capture)
+
+<a name="ga3924b7af5ef9d165edf408a92dbdba80"></a>
 ## fplSetWindowPosition()
 
 ```c
-fpl_platform_api void fplSetWindowPosition ( const int32_t left, const int32_t top )
+fpl_common_api void fplSetWindowPosition ( const int32_t left, const int32_t top )
 ```
 
 Changes the window absolute position to the given coordinates.
@@ -367,11 +489,49 @@ Changes the window absolute position to the given coordinates.
 | \[in\] | left | The left position in screen units. |
 | \[in\] | top | The top position in screen units. |
 
-<a name="ga3bad16c29203891c73407a99d2b75310"></a>
+<a name="ga5583a4d771bcc4c6fa117f093ac5e6d4"></a>
+## fplSetWindowRelativeMouse()
+
+```c
+fpl_common_api bool fplSetWindowRelativeMouse ( const bool enabled)
+```
+
+Enables or disables the relative mouse mode: the cursor is hidden and locked, and the move events carry the raw unaccelerated device movement in [fplMouseEvent::deltaX](fplMouseEvent-Struct-Reference#a80faa4b6b562e70a6dc1f5cbeb9bd241) and [fplMouseEvent::deltaY](fplMouseEvent-Struct-Reference#ab5555fcd55d07ec2fe6fa0ead85b607d).
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[in\] | enabled | Set to true to enable the relative mouse mode. |
+
+> **Returns:** Returns true when the request was stored, false when it can not be fulfilled on this platform.
+
+> **Note:** Like the mouse grab it is only active while the window has the focus, is shown and is not minimized.
+
+While the mode is active, every mouse event carries the position where the mode started in
+> 
+> [fplMouseEvent::mouseX](fplMouseEvent-Struct-Reference#a4113a1a9a06a493f562e9b5e596ef2f2)
+> and
+> 
+> [fplMouseEvent::mouseY](fplMouseEvent-Struct-Reference#a9643b20df47c44c02ad1dd10fbafc5ec)
+> .
+> 
+> [fplWarpWindowCursor()](#gad5bc6cc73de5cb8de249627e1a048b77)
+> moves that position instead of the hidden cursor.
+
+When the relative mode ends, the cursor appears again at that position.
+
+\[X11\] The raw movement needs XInput2 (libXi). Without it, or with FPL_NO_X11_XINPUT2, FPL warps the cursor back to the window center and the deltas are accelerated like the cursor.
+
+> **See also:** [Relative mouse mode](Window-style-layout#section_category_window_style_cursor_relative)
+
+[Capturing keyboard and mouse for a virtual machine](Window-style-layout#section_category_window_style_input_capture)
+
+<a name="ga674e4a092f00bafbd14d69d161f16d72"></a>
 ## fplSetWindowResizeable()
 
 ```c
-fpl_platform_api void fplSetWindowResizeable ( const bool value)
+fpl_common_api void fplSetWindowResizeable ( const bool value)
 ```
 
 Enables or disables the ability to resize the window.
@@ -382,11 +542,11 @@ Enables or disables the ability to resize the window.
 |---|---|---|
 | \[in\] | value | The new resizable state. |
 
-<a name="gab09d97edc9af2f681d7520923ccc3513"></a>
+<a name="ga8feece36ac0a26f6aed88eda46ad7781"></a>
 ## fplSetWindowSize()
 
 ```c
-fpl_platform_api void fplSetWindowSize ( const uint32_t width, const uint32_t height )
+fpl_common_api void fplSetWindowSize ( const uint32_t width, const uint32_t height )
 ```
 
 Resizes the window to fit the inner size based on the given size.
@@ -398,11 +558,11 @@ Resizes the window to fit the inner size based on the given size.
 | \[in\] | width | The width in screen units. |
 | \[in\] | height | The height in screen units. |
 
-<a name="ga151b3527451508c434280d693a72c7ce"></a>
+<a name="ga8a43a188d25783c3e8956cdf0a8dadce"></a>
 ## fplSetWindowState()
 
 ```c
-fpl_platform_api bool fplSetWindowState ( const fplWindowState newState)
+fpl_common_api bool fplSetWindowState ( const fplWindowState newState)
 ```
 
 Changes the current window state.
@@ -415,11 +575,16 @@ Changes the current window state.
 
 > **Returns:** Returns true when the window state was changed, false otherwise.
 
-<a name="ga749691670c017b3f4bb28bd24e566f8c"></a>
+> **Note:** A hidden window only remembers the new state, it is applied when the window is shown with
+> 
+> [fplSetWindowVisibility()](#ga9f395bf1464136b7d92fed4ef3ca6661)
+> .
+
+<a name="ga0324cd21d18f99d845ffc930bb0bb6be"></a>
 ## fplSetWindowTitle()
 
 ```c
-fpl_platform_api void fplSetWindowTitle ( const char * title)
+fpl_common_api void fplSetWindowTitle ( const char * title)
 ```
 
 Changes the window title to the given string.
@@ -429,6 +594,73 @@ Changes the window title to the given string.
 | Direction | Parameter | Description |
 |---|---|---|
 | \[in\] | title | The title string. |
+
+<a name="ga9f395bf1464136b7d92fed4ef3ca6661"></a>
+## fplSetWindowVisibility()
+
+```c
+fpl_common_api bool fplSetWindowVisibility ( const fplWindowVisibilityState newVisibility)
+```
+
+Shows or hides the window.
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[in\] | newVisibility | The new visibility. |
+
+> **Returns:** Returns true when the window has the new visibility, false otherwise.
+
+> **Note:** A hidden window keeps its state and its video context. It is not managed by the window manager and has no taskbar entry. Showing it applies the state it had or was given while it was hidden.
+
+Showing a hidden window brings it to the foreground and gives it the focus, the system may refuse that (see
+> 
+> [fplWindowSettings::isFocusedOnStart](fplWindowSettings-Struct-Reference#ad3cc7f802ae9f22e93b94b3d87ae6824)
+> ). The first show of a window that started hidden is its start: it takes the focus only when
+> 
+> [fplWindowSettings::isFocusedOnStart](fplWindowSettings-Struct-Reference#ad3cc7f802ae9f22e93b94b3d87ae6824)
+> is set and it is not shown minimized. \[X11\] A window shown minimized never takes the focus.
+
+Pushes a
+> 
+> [fplWindowEventType_Shown](Window-events#gga0d4a534f85008142221408df6d0f7ffea5660db4a824736946bdd4f25803fbd9c)
+> or
+> 
+> [fplWindowEventType_Hidden](Window-events#gga0d4a534f85008142221408df6d0f7ffea9b44520de926c0408d31acb209ee1d2f)
+> event when the visibility changes.
+
+<a name="gad5bc6cc73de5cb8de249627e1a048b77"></a>
+## fplWarpWindowCursor()
+
+```c
+fpl_platform_api bool fplWarpWindowCursor ( const int32_t x, const int32_t y )
+```
+
+Moves the cursor to a position in window coordinates, the same coordinates the mouse events use.
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[in\] | x | The horizontal position in the client area, starting at the left edge. |
+| \[in\] | y | The vertical position in the client area, starting at the top edge. |
+
+> **Returns:** Returns true when the cursor was moved, false when there is no visible window.
+
+> **Note:** The move event that follows the warp has a delta of zero, so the warp itself never shows up as movement.
+
+Positions outside of the client area are allowed. While the mouse is grabbed (
+> 
+> [fplSetWindowMouseGrab()](#ga60f8a5478e2b0b3b0f5c0c64d3f2d11d)
+> ), the target is limited to the client area.
+
+In the relative mouse mode (
+> 
+> [fplSetWindowRelativeMouse()](#ga5583a4d771bcc4c6fa117f093ac5e6d4)
+> ) the hidden cursor stays where it is, the warp moves the position the mouse events carry and where the cursor appears when the mode ends.
+
+> **See also:** [Moving the cursor](Window-style-layout#section_category_window_style_cursor_warp)
 
 <a name="ga34a1b00f8242ccf7359f7037353aecc6"></a>
 ## fplWindowUpdate()

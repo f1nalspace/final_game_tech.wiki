@@ -14,7 +14,7 @@ Stores the mutex handle structure. [More...](#details)
 
 Stores the mutex handle structure.
 
-Definition at line [7481](final-platform-layer-h#l07481) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8597](final-platform-layer-h#l08597) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalMutexHandle fplMutexHandle::internalHandle
 
 The internal mutex handle.
 
-Definition at line [7485](final-platform-layer-h#l07485) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8601](final-platform-layer-h#l08601) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a6cbcdf6acebd40d89c501a4e0792dcc9"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplMutexHandle::isValid
 
 Is it valid.
 
-Definition at line [7483](final-platform-layer-h#l07483) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8599](final-platform-layer-h#l08599) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

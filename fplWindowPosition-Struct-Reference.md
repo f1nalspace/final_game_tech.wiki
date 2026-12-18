@@ -14,7 +14,7 @@ Stores the position of a window. [More...](#details)
 
 Stores the position of a window.
 
-Definition at line [6566](final-platform-layer-h#l06566) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7207](final-platform-layer-h#l07207) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ int32_t fplWindowPosition::left
 
 Left position in screen coordinates.
 
-Definition at line [6568](final-platform-layer-h#l06568) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7209](final-platform-layer-h#l07209) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a593c348f6aaaa10b70135eded590ed7f"></a>
 ## top
@@ -39,7 +39,7 @@ int32_t fplWindowPosition::top
 
 Top position in screen coordinates.
 
-Definition at line [6570](final-platform-layer-h#l06570) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7211](final-platform-layer-h#l07211) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

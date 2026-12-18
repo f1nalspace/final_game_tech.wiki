@@ -16,7 +16,7 @@ Stores the result of a date time creation. [More...](#details)
 
 Stores the result of a date time creation.
 
-Definition at line [4752](final-platform-layer-h#l04752) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5346](final-platform-layer-h#l05346) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ fplDateTime fplDateTimeCreationResult::dateTime
 
 The resulting date time.
 
-Definition at line [4754](final-platform-layer-h#l04754) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5348](final-platform-layer-h#l05348) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a3ae6a09cd70c803cb41fbfcb03ada8a3"></a>
 ## errors
@@ -41,7 +41,7 @@ fplDateTimeErrors fplDateTimeCreationResult::errors
 
 The creation error flags.
 
-Definition at line [4756](final-platform-layer-h#l04756) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5350](final-platform-layer-h#l05350) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ac33e7a9c26efdfb4eb4e22d0c9eff08b"></a>
 ## padding
@@ -52,7 +52,7 @@ uint8_t fplDateTimeCreationResult::padding[3]
 
 Alignment padding.
 
-Definition at line [4760](final-platform-layer-h#l04760) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5354](final-platform-layer-h#l05354) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a7ced8e6b9841146b814f4ee999e398b9"></a>
 ## success
@@ -63,7 +63,7 @@ bool fplDateTimeCreationResult::success
 
 A value indicating whether the creation was successful or not.
 
-Definition at line [4758](final-platform-layer-h#l04758) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5352](final-platform-layer-h#l05352) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

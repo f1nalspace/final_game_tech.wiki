@@ -19,7 +19,7 @@ A structure containing video backbuffer properties. [More...](#details)
 
 A structure containing video backbuffer properties.
 
-Definition at line [10234](final-platform-layer-h#l10234) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11795](final-platform-layer-h#l11795) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -33,7 +33,7 @@ uint32_t fplVideoBackBuffer::height
 
 The height of the backbuffer in pixels. Do not modify, it will be set automatically.
 
-Definition at line [10240](final-platform-layer-h#l10240) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11801](final-platform-layer-h#l11801) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a791659e290749dff8832e013f169388f"></a>
 ## lineWidth
@@ -44,7 +44,7 @@ size_t fplVideoBackBuffer::lineWidth
 
 The width of one line in bytes. Do not modify, it will be set automatically.
 
-Definition at line [10244](final-platform-layer-h#l10244) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11805](final-platform-layer-h#l11805) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a2cdfb547892b1922103ecc4badc177f8"></a>
 ## outputRect
@@ -55,7 +55,7 @@ fplVideoRect fplVideoBackBuffer::outputRect
 
 The output rectangle for displaying the backbuffer (Size may not match backbuffer size!).
 
-Definition at line [10246](final-platform-layer-h#l10246) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11807](final-platform-layer-h#l11807) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a0da0b36e81ef2f07b1bdb15d3db3d889"></a>
 ## pixels
@@ -66,7 +66,7 @@ uint32_t* fplVideoBackBuffer::pixels
 
 The 32-bit pixel top-down array, format: 0xAABBGGRR. Do not modify before WindowUpdate.
 
-Definition at line [10236](final-platform-layer-h#l10236) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11797](final-platform-layer-h#l11797) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a3056418e2d3496d1c0abe53036dfeba7"></a>
 ## pixelStride
@@ -77,7 +77,7 @@ size_t fplVideoBackBuffer::pixelStride
 
 The size of one entire pixel with all 4 components in bytes. Do not modify, it will be set automatically.
 
-Definition at line [10242](final-platform-layer-h#l10242) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11803](final-platform-layer-h#l11803) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ae6fbf7420942138ff72778d66200b025"></a>
 ## useOutputRect
@@ -88,7 +88,7 @@ fpl_b32 fplVideoBackBuffer::useOutputRect
 
 Set this to true to actually use the output rectangle.
 
-Definition at line [10248](final-platform-layer-h#l10248) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11809](final-platform-layer-h#l11809) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8d10621c80c1a115a951814eacadeb24"></a>
 ## width
@@ -99,7 +99,7 @@ uint32_t fplVideoBackBuffer::width
 
 The width of the backbuffer in pixels. Do not modify, it will be set automatically.
 
-Definition at line [10238](final-platform-layer-h#l10238) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11799](final-platform-layer-h#l11799) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

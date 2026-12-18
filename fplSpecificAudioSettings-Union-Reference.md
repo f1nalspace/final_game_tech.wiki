@@ -13,7 +13,7 @@ Stores backend-specific audio settings. [More...](#details)
 
 Stores backend-specific audio settings.
 
-Definition at line [6415](final-platform-layer-h#l06415) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7056](final-platform-layer-h#l07056) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ int fplSpecificAudioSettings::dummy
 
 Padding field that prevents the union from being empty.
 
-Definition at line [6433](final-platform-layer-h#l06433) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7074](final-platform-layer-h#l07074) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -13,7 +13,7 @@ Stores the ID of the underlying backend. [More...](#details)
 
 Stores the ID of the underlying backend.
 
-Definition at line [6309](final-platform-layer-h#l06309) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6950](final-platform-layer-h#l06950) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ uint8_t fplAudioDeviceID::dummy[256]
 
 Padding field that prevents the union from being empty when no audio backend is enabled.
 
-Definition at line [6335](final-platform-layer-h#l06335) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6976](final-platform-layer-h#l06976) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

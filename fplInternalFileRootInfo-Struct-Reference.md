@@ -14,7 +14,7 @@ A structure containing the internal root file information. [More...](#details)
 
 A structure containing the internal root file information.
 
-Definition at line [8226](final-platform-layer-h#l08226) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9354](final-platform-layer-h#l09354) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ char fplInternalFileRootInfo::filter[FPL_MAX_FILENAME_LENGTH]
 
 Saved filter wildcard.
 
-Definition at line [8230](final-platform-layer-h#l08230) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9358](final-platform-layer-h#l09358) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a5572ae207e3a66d83de28fab02c4ad50"></a>
 ## rootPath
@@ -39,7 +39,7 @@ char fplInternalFileRootInfo::rootPath[FPL_MAX_PATH_LENGTH]
 
 Saved root path.
 
-Definition at line [8228](final-platform-layer-h#l08228) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9356](final-platform-layer-h#l09356) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

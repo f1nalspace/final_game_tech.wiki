@@ -14,7 +14,7 @@ Stores properties that represents any block of memory. [More...](#details)
 
 Stores properties that represents any block of memory.
 
-Definition at line [5338](final-platform-layer-h#l05338) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5932](final-platform-layer-h#l05932) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ void* fplMemoryBlock::base
 
 The base reference.
 
-Definition at line [5340](final-platform-layer-h#l05340) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5934](final-platform-layer-h#l05934) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa24b30a870997fe1594b11531be39ccd"></a>
 ## size
@@ -39,7 +39,7 @@ size_t fplMemoryBlock::size
 
 The size of the allocated memory.
 
-Definition at line [5342](final-platform-layer-h#l05342) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5936](final-platform-layer-h#l05936) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

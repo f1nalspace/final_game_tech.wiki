@@ -1,5 +1,28 @@
 Here is a list of all documented variables with links to the struct/union documentation for each field:
 
+[A](Data-Fields-Variables#index_a)
+[B](Data-Fields-Variables-2#index_b)
+[C](Data-Fields-Variables-3#index_c)
+[D](Data-Fields-Variables-4#index_d)
+[E](Data-Fields-Variables-5#index_e)
+[F](Data-Fields-Variables-6#index_f)
+[G](Data-Fields-Variables-7#index_g)
+[H](Data-Fields-Variables-8#index_h)
+[I](Data-Fields-Variables-9#index_i)
+[K](Data-Fields-Variables-10#index_k)
+[L](Data-Fields-Variables-11#index_l)
+[M](Data-Fields-Variables-12#index_m)
+[N](Data-Fields-Variables-13#index_n)
+[O](Data-Fields-Variables-14#index_o)
+[P](Data-Fields-Variables-15#index_p)
+[R](Data-Fields-Variables-16#index_r)
+[S](Data-Fields-Variables-17#index_s)
+[T](Data-Fields-Variables-18#index_t)
+[U](Data-Fields-Variables-19#index_u)
+[V](Data-Fields-Variables-20#index_v)
+[W](Data-Fields-Variables-21#index_w)
+[X](Data-Fields-Variables-22#index_x)
+[Y](#index_y)
 ### <a name="index_y"></a>- y -
 
 - y : [fplMouseState](fplMouseState-Struct-Reference#a2bc50ac76c9479e4809133aa44a9775c), [fplVideoRect](fplVideoRect-Struct-Reference#ac685cdc7f6774dfeacb4fdc2b21025f2)

@@ -13,7 +13,7 @@ Stores a timestamp, used for delta measurements only. [More...](#details)
 
 Stores a timestamp, used for delta measurements only.
 
-Definition at line [4634](final-platform-layer-h#l04634) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5229](final-platform-layer-h#l05229) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ uint64_t fplTimestamp::unused
 
 Padding field that prevents the union from being empty when no platform branch matches.
 
-Definition at line [4653](final-platform-layer-h#l04653) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5246](final-platform-layer-h#l05246) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

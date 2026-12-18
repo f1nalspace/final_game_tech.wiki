@@ -13,7 +13,7 @@ Stores the internal condition variable for any platform. [More...](#details)
 
 Stores the internal condition variable for any platform.
 
-Definition at line [7548](final-platform-layer-h#l07548) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8664](final-platform-layer-h#l08664) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ int fplInternalConditionVariable::dummy
 
 Padding field that prevents the union from being empty.
 
-Definition at line [7557](final-platform-layer-h#l07557) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8673](final-platform-layer-h#l08673) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

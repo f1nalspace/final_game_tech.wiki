@@ -100,6 +100,8 @@ Extracts the directory path from the given file path.
 
 > **Returns:** Returns the number of required/written characters, excluding the null-terminator.
 
+> **Note:** A file name without any directory results in an empty path, a file in the root directory keeps the root separator (e.g. "/" or the drive root on Win32).
+
 > **See also:** [Extracting the file path](Working-with-Paths-Files#subsection_category_io_paths_utils_extractfilepath)
 
 <a name="ga10887baaf939a0554a7cfb1572ea0873"></a>
@@ -162,6 +164,8 @@ Combines all given paths by the platform's path separator for a fixed number of 
 
 > **Returns:** Returns the number of required/written characters, excluding the null-terminator.
 
+> **Note:** Empty or null paths are skipped, so no separator is put in front of the first non-empty path.
+
 > **See also:** [Combining paths](Working-with-Paths-Files#subsection_category_io_paths_utils_pathcombine)
 
 <a name="ga79a8168a87f7997894b7ee8386a486a3"></a>
@@ -182,3 +186,5 @@ Normalizes the specified source path into the dest path and len.
 | \[in\] | maxDestLen | The total number of characters available in the destination buffer. |
 
 > **Returns:** Returns the number of required/written characters, excluding the null-terminator.
+
+> **Note:** \[Win32\] The path has no length limit. \[POSIX\] The resolved path is limited to PATH_MAX, like every path the system accepts.

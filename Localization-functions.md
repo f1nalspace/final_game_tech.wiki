@@ -36,7 +36,7 @@ An enumeration of locale formats.
 | <a name="gga1718e8250860f1102172c2de816af8b8aabff0d69e8a2c77b6b74d605fd331756"></a>fplLocaleFormat_None | No locale format. |
 | <a name="gga1718e8250860f1102172c2de816af8b8a6607d77f1817e964460a761210fe2896"></a>fplLocaleFormat_ISO639 | ISO-639 format (de-DE, en-US, etc.). |
 
-Definition at line [10708](final-platform-layer-h#l10708) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [12335](final-platform-layer-h#l12335) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

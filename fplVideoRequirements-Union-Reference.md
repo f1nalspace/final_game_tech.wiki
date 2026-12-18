@@ -14,7 +14,7 @@ Stores the video requirements for the desired video backend. [More...](#details)
 
 Stores the video requirements for the desired video backend.
 
-Definition at line [10358](final-platform-layer-h#l10358) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11926](final-platform-layer-h#l11926) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ int fplVideoRequirements::dummy
 
 Padding field that prevents the union from being empty.
 
-Definition at line [10364](final-platform-layer-h#l10364) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11932](final-platform-layer-h#l11932) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a735e8d13e13beaac44816e65fb303980"></a>
 ## vulkan
@@ -39,7 +39,7 @@ fplVideoRequirementsVulkan fplVideoRequirements::vulkan
 
 The requirements for Vulkan backend.
 
-Definition at line [10361](final-platform-layer-h#l10361) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11929](final-platform-layer-h#l11929) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

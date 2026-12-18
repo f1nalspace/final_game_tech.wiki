@@ -16,7 +16,7 @@ Stores the window callbacks. [More...](#details)
 
 Stores the window callbacks.
 
-Definition at line [6540](final-platform-layer-h#l06540) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7181](final-platform-layer-h#l07181) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ fpl_window_event_callback* fplWindowCallbacks::eventCallback
 
 Event callback.
 
-Definition at line [6546](final-platform-layer-h#l06546) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7187](final-platform-layer-h#l07187) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a15b7795ad5aa94e9c0e8a637f940bf4e"></a>
 ## eventUserData
@@ -41,7 +41,7 @@ void* fplWindowCallbacks::eventUserData
 
 User data pointer for the event callback.
 
-Definition at line [6548](final-platform-layer-h#l06548) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7189](final-platform-layer-h#l07189) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="af6f8fc3d93e9b0618db99d78c7db2e5b"></a>
 ## exposedCallback
@@ -52,7 +52,7 @@ fpl_window_exposed_callback* fplWindowCallbacks::exposedCallback
 
 Expose callback.
 
-Definition at line [6542](final-platform-layer-h#l06542) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7183](final-platform-layer-h#l07183) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8cc7bb3de48dbf0550a7c52a4b84b435"></a>
 ## exposedUserData
@@ -63,7 +63,7 @@ void* fplWindowCallbacks::exposedUserData
 
 User data pointer for the expose callback.
 
-Definition at line [6544](final-platform-layer-h#l06544) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7185](final-platform-layer-h#l07185) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

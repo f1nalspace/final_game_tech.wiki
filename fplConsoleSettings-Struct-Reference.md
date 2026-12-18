@@ -13,7 +13,7 @@ Stores the title and options for the console. [More...](#details)
 
 Stores the title and options for the console.
 
-Definition at line [6650](final-platform-layer-h#l06650) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7333](final-platform-layer-h#l07333) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ char fplConsoleSettings::title[FPL_MAX_NAME_LENGTH]
 
 Console title.
 
-Definition at line [6652](final-platform-layer-h#l06652) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7335](final-platform-layer-h#l07335) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

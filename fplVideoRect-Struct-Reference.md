@@ -16,7 +16,7 @@ A structure defining a video rectangle's position and size. [More...](#details)
 
 A structure defining a video rectangle's position and size.
 
-Definition at line [10209](final-platform-layer-h#l10209) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11770](final-platform-layer-h#l11770) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ int32_t fplVideoRect::height
 
 Height in pixels.
 
-Definition at line [10217](final-platform-layer-h#l10217) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11778](final-platform-layer-h#l11778) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ade8f53a24a2b9507ac0f3714b47d539d"></a>
 ## width
@@ -41,7 +41,7 @@ int32_t fplVideoRect::width
 
 Width in pixels.
 
-Definition at line [10215](final-platform-layer-h#l10215) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11776](final-platform-layer-h#l11776) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a0f3ef18d80bf04b9dcae3375aee60c49"></a>
 ## x
@@ -52,7 +52,7 @@ int32_t fplVideoRect::x
 
 Left position in pixels.
 
-Definition at line [10211](final-platform-layer-h#l10211) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11772](final-platform-layer-h#l11772) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ac685cdc7f6774dfeacb4fdc2b21025f2"></a>
 ## y
@@ -63,7 +63,7 @@ int32_t fplVideoRect::y
 
 Top position in pixels.
 
-Definition at line [10213](final-platform-layer-h#l10213) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11774](final-platform-layer-h#l11774) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

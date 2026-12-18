@@ -100,6 +100,20 @@ In your main translation-unit, you just include the entry point only using the p
 #include "final_platform_layer.h"
 ```
 
+> **Note:** FPL itself needs no further define for multiple translation-units.
+> 
+> **FPL_MULTI_TRANSLATION_UNIT**
+> only matters for C code that uses the public macro
+> 
+> [fpl_extern_inline](Storage-class-identifiers#ga5924ec8f714e3c9b43ba22b33ee112ee)
+> , such as the helper headers in demos/additions: when such a header is included in more than one C translation-unit of the same program, define
+> 
+> **FPL_MULTI_TRANSLATION_UNIT**
+> in all of them, so fpl_extern_inline becomes "static inline" instead of "extern inline" and the linker reports no duplicate symbols. C++ builds never need it. See
+> 
+> [Compiler Options](Compiler-Options)
+> .
+
 # <a name="section_usage_static_library"></a> How to use FPL in a static library?
 
 To use FPL as a/in static library you do the same steps required for using FPL in multiple translation units.

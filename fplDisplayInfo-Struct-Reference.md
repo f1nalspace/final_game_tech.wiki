@@ -17,7 +17,7 @@ A struct containing information about a display. [More...](#details)
 
 A struct containing information about a display.
 
-Definition at line [10094](final-platform-layer-h#l10094) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11328](final-platform-layer-h#l11328) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -31,7 +31,7 @@ char fplDisplayInfo::id[FPL_MAX_NAME_LENGTH]
 
 ID of the display.
 
-Definition at line [10096](final-platform-layer-h#l10096) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11330](final-platform-layer-h#l11330) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a72c66cda5334f9e351b65165d5214732"></a>
 ## isPrimary
@@ -42,7 +42,7 @@ fpl_b32 fplDisplayInfo::isPrimary
 
 Is primary display.
 
-Definition at line [10104](final-platform-layer-h#l10104) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11338](final-platform-layer-h#l11338) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a7e5992be5830c4ab16df045227aae9ce"></a>
 ## physicalSize
@@ -53,7 +53,7 @@ fplWindowSize fplDisplayInfo::physicalSize
 
 Actual absolute size in screen coordinates.
 
-Definition at line [10102](final-platform-layer-h#l10102) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11336](final-platform-layer-h#l11336) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a74a2a49f44f148c0b26e9e9270dd10fc"></a>
 ## virtualPosition
@@ -64,7 +64,7 @@ fplWindowPosition fplDisplayInfo::virtualPosition
 
 Virtual position in screen coordinates.
 
-Definition at line [10100](final-platform-layer-h#l10100) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11334](final-platform-layer-h#l11334) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a6e1bb656ccab696a97c3e375254d744a"></a>
 ## virtualSize
@@ -75,7 +75,7 @@ fplWindowSize fplDisplayInfo::virtualSize
 
 Virtual size in screen coordinates.
 
-Definition at line [10098](final-platform-layer-h#l10098) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11332](final-platform-layer-h#l11332) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

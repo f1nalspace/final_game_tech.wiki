@@ -18,7 +18,7 @@ Container storing the capabilities of an ARM CPU. [More...](#details)
 
 Container storing the capabilities of an ARM CPU.
 
-Definition at line [5640](final-platform-layer-h#l05640) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6238](final-platform-layer-h#l06238) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -32,7 +32,7 @@ bool fplARMCPUCapabilities::hasAES
 
 Has AES support.
 
-Definition at line [5644](final-platform-layer-h#l05644) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6242](final-platform-layer-h#l06242) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ae05c24a94325d830ac4827ad4421669c"></a>
 ## hasCRC32
@@ -43,7 +43,7 @@ bool fplARMCPUCapabilities::hasCRC32
 
 Has CRC32 support.
 
-Definition at line [5650](final-platform-layer-h#l05650) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6248](final-platform-layer-h#l06248) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9382ffc9063f6f2de070ac69b75f9a7b"></a>
 ## hasNEON
@@ -54,7 +54,7 @@ bool fplARMCPUCapabilities::hasNEON
 
 Has NEON support.
 
-Definition at line [5642](final-platform-layer-h#l05642) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6240](final-platform-layer-h#l06240) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a6d3e67a6eb2a3df86e7bee88bc98c027"></a>
 ## hasPMULL
@@ -65,7 +65,7 @@ bool fplARMCPUCapabilities::hasPMULL
 
 Has PMULL support.
 
-Definition at line [5652](final-platform-layer-h#l05652) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6250](final-platform-layer-h#l06250) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="abbb1f8f154ec778958a48fa59757d591"></a>
 ## hasSHA1
@@ -76,7 +76,7 @@ bool fplARMCPUCapabilities::hasSHA1
 
 Has SHA1 support.
 
-Definition at line [5646](final-platform-layer-h#l05646) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6244](final-platform-layer-h#l06244) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a00f1afdf0ff7b9ee736596e68a4e977e"></a>
 ## hasSHA2
@@ -87,7 +87,7 @@ bool fplARMCPUCapabilities::hasSHA2
 
 Has SHA2 support.
 
-Definition at line [5648](final-platform-layer-h#l05648) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6246](final-platform-layer-h#l06246) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

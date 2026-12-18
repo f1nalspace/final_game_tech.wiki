@@ -16,7 +16,7 @@ Stores the settings for controlling how gamepads are handled. [More...](#details
 
 Stores the settings for controlling how gamepads are handled.
 
-Definition at line [6689](final-platform-layer-h#l06689) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7372](final-platform-layer-h#l07372) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ uint32_t fplGamepadSettings::detectionFrequency
 
 Frequency in ms for detecting new or removed gamepads (Default: 1000).
 
-Definition at line [6691](final-platform-layer-h#l06691) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7374](final-platform-layer-h#l07374) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a1db4548f58cb5c377a0164b8c648d3be"></a>
 ## mappingResolver
@@ -41,7 +41,7 @@ fpl_gamepad_mapping_resolver_callback* fplGamepadSettings::mappingResolver
 
 Optional resolver invoked once per raw-HID controller connect to install a custom mapping (Default: fpl_null).
 
-Definition at line [6695](final-platform-layer-h#l06695) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7378](final-platform-layer-h#l07378) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab6ed717ea3ee06db25467dbdf4a328c7"></a>
 ## mappingResolverUserData
@@ -52,7 +52,7 @@ void* fplGamepadSettings::mappingResolverUserData
 
 Opaque user pointer forwarded to [mappingResolver](#a1db4548f58cb5c377a0164b8c648d3be) (Default: fpl_null).
 
-Definition at line [6697](final-platform-layer-h#l06697) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7380](final-platform-layer-h#l07380) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a86af9655aa2b7a451a7364ca19298431"></a>
 ## updateFrequency
@@ -63,7 +63,7 @@ uint32_t fplGamepadSettings::updateFrequency
 
 Frequency in ms for updating states of connected gamepads (Default: 0, 0 = As fast as possible).
 
-Definition at line [6693](final-platform-layer-h#l06693) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7376](final-platform-layer-h#l07376) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

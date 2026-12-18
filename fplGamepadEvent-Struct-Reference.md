@@ -16,7 +16,7 @@ A structure containing gamepad event data (Type, Device, State, etc.). [More...]
 
 A structure containing gamepad event data (Type, Device, State, etc.).
 
-Definition at line [9329](final-platform-layer-h#l09329) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10471](final-platform-layer-h#l10471) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ uint32_t fplGamepadEvent::deviceIndex
 
 Gamepad device index.
 
-Definition at line [9337](final-platform-layer-h#l09337) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10479](final-platform-layer-h#l10479) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a25532a579dede5ec0079eb4e466cae85"></a>
 ## deviceName
@@ -41,7 +41,7 @@ const char* fplGamepadEvent::deviceName
 
 Device name of the controller.
 
-Definition at line [9333](final-platform-layer-h#l09333) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10475](final-platform-layer-h#l10475) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aae77efecfab7cb2f5b4370a6210e676e"></a>
 ## state
@@ -52,7 +52,7 @@ fplGamepadState fplGamepadEvent::state
 
 Full gamepad state.
 
-Definition at line [9331](final-platform-layer-h#l09331) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10473](final-platform-layer-h#l10473) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a900a7963948922f50a1da14ff514bb59"></a>
 ## type
@@ -63,7 +63,7 @@ fplGamepadEventType fplGamepadEvent::type
 
 Gamepad event type.
 
-Definition at line [9335](final-platform-layer-h#l09335) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10477](final-platform-layer-h#l10477) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

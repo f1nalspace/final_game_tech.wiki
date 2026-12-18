@@ -13,7 +13,7 @@ Stores the video window handles. [More...](#details)
 
 Stores the video window handles.
 
-Definition at line [10309](final-platform-layer-h#l10309) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11877](final-platform-layer-h#l11877) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ int fplVideoWindow::dummy
 
 Padding field that prevents the union from being empty.
 
-Definition at line [10316](final-platform-layer-h#l10316) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11884](final-platform-layer-h#l11884) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

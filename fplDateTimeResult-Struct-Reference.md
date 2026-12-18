@@ -20,7 +20,7 @@ Stores the components for a date and time, that may be computed from a date time
 
 Stores the components for a date and time, that may be computed from a date time stamp.
 
-Definition at line [4782](final-platform-layer-h#l04782) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5376](final-platform-layer-h#l05376) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -34,7 +34,7 @@ uint8_t fplDateTimeResult::day
 
 Day in range of 1-31.
 
-Definition at line [4790](final-platform-layer-h#l04790) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5384](final-platform-layer-h#l05384) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab90b09aaba8535e65dd961ba8853554c"></a>
 ## hour
@@ -45,7 +45,7 @@ uint8_t fplDateTimeResult::hour
 
 Hour in range of 0-23.
 
-Definition at line [4792](final-platform-layer-h#l04792) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5386](final-platform-layer-h#l05386) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="acf3cbce969ff045440faec8b10e65366"></a>
 ## millisecond
@@ -56,7 +56,7 @@ uint16_t fplDateTimeResult::millisecond
 
 Millisecond in range of 0-999.
 
-Definition at line [4786](final-platform-layer-h#l04786) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5380](final-platform-layer-h#l05380) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a027563a919cb3891be9d143277620456"></a>
 ## minute
@@ -67,7 +67,7 @@ uint8_t fplDateTimeResult::minute
 
 Minute in range of 0-59.
 
-Definition at line [4794](final-platform-layer-h#l04794) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5388](final-platform-layer-h#l05388) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8ded889eaf229d95dfe599887825bfc1"></a>
 ## month
@@ -78,7 +78,7 @@ uint8_t fplDateTimeResult::month
 
 Month in range of 1-12.
 
-Definition at line [4788](final-platform-layer-h#l04788) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5382](final-platform-layer-h#l05382) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aca0394e33a9d8a9e74f1f2daa7c94fff"></a>
 ## padding
@@ -89,7 +89,7 @@ uint8_t fplDateTimeResult::padding[7]
 
 Padding to align to 16-bytes.
 
-Definition at line [4798](final-platform-layer-h#l04798) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5392](final-platform-layer-h#l05392) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa40b01cace23e14cfc3859d979819e4e"></a>
 ## second
@@ -100,7 +100,7 @@ uint8_t fplDateTimeResult::second
 
 Second in range of 0-59.
 
-Definition at line [4796](final-platform-layer-h#l04796) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5390](final-platform-layer-h#l05390) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a876efed25b084d4072b0da071d16f7a0"></a>
 ## year
@@ -111,7 +111,7 @@ uint16_t fplDateTimeResult::year
 
 Year in range of 0-9999.
 
-Definition at line [4784](final-platform-layer-h#l04784) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5378](final-platform-layer-h#l05378) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -16,7 +16,7 @@ Stores the surface properties for the active video backend. [More...](#details)
 
 Stores the surface properties for the active video backend.
 
-Definition at line [10323](final-platform-layer-h#l10323) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11891](final-platform-layer-h#l11891) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ int fplVideoSurface::dummy
 
 Padding field that prevents the union from being empty.
 
-Definition at line [10338](final-platform-layer-h#l10338) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11906](final-platform-layer-h#l11906) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="afb0fd97ba7e18cebe281b2cfebdb1ce6"></a>
 ## opengl
@@ -41,7 +41,7 @@ fplVideoSurfaceOpenGL fplVideoSurface::opengl
 
 The OpenGL surface properties.
 
-Definition at line [10334](final-platform-layer-h#l10334) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11902](final-platform-layer-h#l11902) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa141ecae36b450e7a261b20580950439"></a>
 ## vulkan
@@ -52,7 +52,7 @@ fplVideoSurfaceVulkan fplVideoSurface::vulkan
 
 The Vulkan surface properties.
 
-Definition at line [10329](final-platform-layer-h#l10329) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11897](final-platform-layer-h#l11897) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a90b0f398e05d538c2ba4cb7d5fe4c497"></a>
 ## window
@@ -63,7 +63,7 @@ fplVideoWindow fplVideoSurface::window
 
 The video window.
 
-Definition at line [10325](final-platform-layer-h#l10325) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11893](final-platform-layer-h#l11893) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

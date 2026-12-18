@@ -9,7 +9,7 @@ FileAttributeFlags operator overloads for C++.
 
 A union containing the internal file handle for any platform.
 
-Definition at line [8212](final-platform-layer-h#l08212) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9340](final-platform-layer-h#l09340) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

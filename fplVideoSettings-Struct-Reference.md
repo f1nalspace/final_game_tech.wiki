@@ -16,7 +16,7 @@ Stores video settings such as backend, v-sync, API-settings, etc. [More...](#det
 
 Stores video settings such as backend, v-sync, API-settings, etc.
 
-Definition at line [6002](final-platform-layer-h#l06002) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6643](final-platform-layer-h#l06643) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ fplVideoBackendType fplVideoSettings::backend
 
 Video backend type.
 
-Definition at line [6006](final-platform-layer-h#l06006) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6647](final-platform-layer-h#l06647) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ae77b3c5ed576381ed58bf5f34a1f09b8"></a>
 ## graphics
@@ -41,7 +41,7 @@ fplGraphicsApiSettings fplVideoSettings::graphics
 
 Graphics API settings.
 
-Definition at line [6004](final-platform-layer-h#l06004) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6645](final-platform-layer-h#l06645) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aca6ae78da02fcfa22211f4d99f7cd28a"></a>
 ## isAutoSize
@@ -52,7 +52,7 @@ fpl_b32 fplVideoSettings::isAutoSize
 
 Is backbuffer automatically resized. Usable only for software rendering!
 
-Definition at line [6010](final-platform-layer-h#l06010) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6651](final-platform-layer-h#l06651) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="acad8f18965664f22a462a3f4b2e836e7"></a>
 ## isVSync
@@ -63,7 +63,7 @@ fpl_b32 fplVideoSettings::isVSync
 
 Is vertical synchronization enabled. Usable only for hardware rendering!
 
-Definition at line [6008](final-platform-layer-h#l06008) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6649](final-platform-layer-h#l06649) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -15,7 +15,7 @@ Stores graphics API settings. [More...](#details)
 
 Stores graphics API settings.
 
-Definition at line [5985](final-platform-layer-h#l05985) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6626](final-platform-layer-h#l06626) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ int fplGraphicsApiSettings::dummy
 
 Padding field that prevents the struct from being empty when no graphics backends are enabled.
 
-Definition at line [5995](final-platform-layer-h#l05995) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6636](final-platform-layer-h#l06636) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a06b656ab5c577e834460b6ba71adfbea"></a>
 ## opengl
@@ -40,7 +40,7 @@ fplOpenGLSettings fplGraphicsApiSettings::opengl
 
 OpenGL settings.
 
-Definition at line [5988](final-platform-layer-h#l05988) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6629](final-platform-layer-h#l06629) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa058e729c389317f8839f718e1c03543"></a>
 ## vulkan
@@ -51,7 +51,7 @@ fplVulkanSettings fplGraphicsApiSettings::vulkan
 
 Vulkan settings.
 
-Definition at line [5992](final-platform-layer-h#l05992) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6633](final-platform-layer-h#l06633) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

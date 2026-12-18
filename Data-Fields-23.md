@@ -1,5 +1,28 @@
 Here is a list of all documented struct and union fields with links to the struct/union documentation for each field:
 
+[A](Data-Fields#index_a)
+[B](Data-Fields-2#index_b)
+[C](Data-Fields-3#index_c)
+[D](Data-Fields-4#index_d)
+[E](Data-Fields-5#index_e)
+[F](Data-Fields-6#index_f)
+[G](Data-Fields-7#index_g)
+[H](Data-Fields-8#index_h)
+[I](Data-Fields-9#index_i)
+[K](Data-Fields-10#index_k)
+[L](Data-Fields-11#index_l)
+[M](Data-Fields-12#index_m)
+[N](Data-Fields-13#index_n)
+[O](Data-Fields-14#index_o)
+[P](Data-Fields-15#index_p)
+[R](Data-Fields-16#index_r)
+[S](Data-Fields-17#index_s)
+[T](Data-Fields-18#index_t)
+[U](Data-Fields-19#index_u)
+[V](Data-Fields-20#index_v)
+[W](Data-Fields-21#index_w)
+[X](Data-Fields-22#index_x)
+[Y](#index_y)
 ### <a name="index_y"></a>- y -
 
 - y : [fplMouseState](fplMouseState-Struct-Reference#a2bc50ac76c9479e4809133aa44a9775c), [fplVideoRect](fplVideoRect-Struct-Reference#ac685cdc7f6774dfeacb4fdc2b21025f2)

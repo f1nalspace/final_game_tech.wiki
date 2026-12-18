@@ -20,7 +20,7 @@ A structure containing the information for a file or directory (name, type, attr
 
 A structure containing the information for a file or directory (name, type, attributes, etc.).
 
-Definition at line [8253](final-platform-layer-h#l08253) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9381](final-platform-layer-h#l09381) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -34,7 +34,7 @@ fplFileAttributeFlags fplFileEntry::attributes
 
 Attributes.
 
-Definition at line [8267](final-platform-layer-h#l08267) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9395](final-platform-layer-h#l09395) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab436ed166e6138f8a3c4b51bd99e03b6"></a>
 ## internalHandle
@@ -45,7 +45,7 @@ fplInternalFileEntryHandle fplFileEntry::internalHandle
 
 Internal file handle.
 
-Definition at line [8257](final-platform-layer-h#l08257) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9385](final-platform-layer-h#l09385) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a23d15c7b4dcd3ceb6aee30da7f74df16"></a>
 ## internalRoot
@@ -56,7 +56,7 @@ fplInternalFileRootInfo fplFileEntry::internalRoot
 
 Internal root info.
 
-Definition at line [8259](final-platform-layer-h#l08259) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9387](final-platform-layer-h#l09387) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ad2c029d1e421f4560cf7940415a1ab84"></a>
 ## name
@@ -67,7 +67,7 @@ char fplFileEntry::name[FPL_MAX_FILENAME_LENGTH]
 
 Name.
 
-Definition at line [8255](final-platform-layer-h#l08255) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9383](final-platform-layer-h#l09383) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a64d6c397380b582f344d838c5a50ac15"></a>
 ## permissions
@@ -78,7 +78,7 @@ fplFilePermissions fplFileEntry::permissions
 
 Permissions.
 
-Definition at line [8263](final-platform-layer-h#l08263) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9391](final-platform-layer-h#l09391) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8234a4c00394dad6caeb41e96e4f439d"></a>
 ## size
@@ -89,7 +89,7 @@ size_t fplFileEntry::size
 
 Size (Zero when not a file).
 
-Definition at line [8269](final-platform-layer-h#l08269) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9397](final-platform-layer-h#l09397) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="adfc051c1f6b9d3a373d6fff249174a7e"></a>
 ## timeStamps
@@ -100,7 +100,7 @@ fplFileTimeStamps fplFileEntry::timeStamps
 
 Time stamps.
 
-Definition at line [8261](final-platform-layer-h#l08261) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9389](final-platform-layer-h#l09389) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a3fa7ba812f6968d018f4bd1568987b74"></a>
 ## type
@@ -111,7 +111,7 @@ fplFileEntryType fplFileEntry::type
 
 Entry type.
 
-Definition at line [8265](final-platform-layer-h#l08265) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9393](final-platform-layer-h#l09393) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

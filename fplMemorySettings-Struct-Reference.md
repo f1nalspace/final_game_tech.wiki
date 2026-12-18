@@ -14,7 +14,7 @@ Stores memory settings for dynamic and temporary allocations. [More...](#details
 
 Stores memory settings for dynamic and temporary allocations.
 
-Definition at line [6859](final-platform-layer-h#l06859) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7543](final-platform-layer-h#l07543) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplMemoryAllocationSettings fplMemorySettings::dynamic
 
 Dynamic memory allocation settings.
 
-Definition at line [6861](final-platform-layer-h#l06861) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7545](final-platform-layer-h#l07545) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="abb193f235b35f2cd27b7fd5b76c7eb50"></a>
 ## temporary
@@ -39,7 +39,7 @@ fplMemoryAllocationSettings fplMemorySettings::temporary
 
 Temporary memory allocation settings.
 
-Definition at line [6863](final-platform-layer-h#l06863) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7547](final-platform-layer-h#l07547) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

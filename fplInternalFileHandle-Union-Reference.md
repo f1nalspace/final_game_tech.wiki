@@ -7,7 +7,7 @@ A union containing the internal file handle for any platform. [More...](#details
 
 A union containing the internal file handle for any platform.
 
-Definition at line [8089](final-platform-layer-h#l08089) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9217](final-platform-layer-h#l09217) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

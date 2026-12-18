@@ -15,7 +15,7 @@ Log writer flags enumeration operators.
 
 Stores console logging properties.
 
-Definition at line [7035](final-platform-layer-h#l07035) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7731](final-platform-layer-h#l07731) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ int fplLogWriterConsole::dummy
 
 Padding field that prevents the struct from being empty.
 
-Definition at line [7037](final-platform-layer-h#l07037) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7733](final-platform-layer-h#l07733) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

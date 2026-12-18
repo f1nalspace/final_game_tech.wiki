@@ -1,11 +1,14 @@
 Here is a list of all documented typedefs with links to the documentation:
 
+[F](#index_f)
 - fpl_audio_client_read_callback : [final_platform_layer.h](Settings-Configurations#ga28906cd41149ce74fbbffa31ab3ff2f2)
 - fpl_b32 : [final_platform_layer.h](final-platform-layer-h-File-Reference#a0cdfe24405fe47870db0f97407ba7f69)
 - fpl_gamepad_mapping_resolver_callback : [final_platform_layer.h](Settings-Configurations#ga48f84bbce02ab3aa1e3f9d9a6a8db571)
 - fpl_log_func_callback : [final_platform_layer.h](Logging#gaa4063fedfcfa761b44f3d56c0eb3dbc4)
 - fpl_memory_allocate_callback : [final_platform_layer.h](Settings-Configurations#ga96104e051a5b0214b64104163dcf5894)
 - fpl_memory_release_callback : [final_platform_layer.h](Settings-Configurations#ga517f19ef3e432b7e2b7758c77548053d)
+- fpl_process_input_callback : [final_platform_layer.h](Process-functions#ga91efb56dcb49f883bcdd60c7c4599e5a)
+- fpl_process_output_callback : [final_platform_layer.h](Process-functions#ga23759dcdecd8b6c96955a50853c90304)
 - fpl_run_thread_callback : [final_platform_layer.h](Threading-and-synchronizations-routines#gaa54962df65b03ccfcc0b243787136068)
 - fpl_window_event_callback : [final_platform_layer.h](Settings-Configurations#ga6dd4b37ffd052f5dd932294b74f7271f)
 - fpl_window_exposed_callback : [final_platform_layer.h](Settings-Configurations#ga73956e87bf84101af6641038448ab53a)

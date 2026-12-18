@@ -8,6 +8,8 @@
 - [Timings](#section_category_timings)
 - [Localization](#section_category_localization)
 - [Dynamic Library Loading](#section_category_dll)
+- [Processes](#section_category_process)
+- [Network](#section_category_network)
 - [File IO](#section_category_io)
 - [Multithreading](#section_category_threading)
 - [Video](#section_category_video)
@@ -32,6 +34,8 @@
 [Window events](Window-events-2)
 
 [Window style &amp; layout](Window-style-layout)
+
+[Multiple windows](Multiple-windows)
 
 # <a name="section_category_input"></a> Input
 
@@ -64,6 +68,32 @@
 # <a name="section_category_dll"></a> Dynamic Library Loading
 
 [Using Dynamic Libraries](Using-Dynamic-Libraries)
+
+# <a name="section_category_process"></a> Processes
+
+[Starting Processes](Starting-Processes)
+
+[Capturing &amp; Redirecting](Capturing-Redirecting)
+
+[Running Scripts &amp; Shell Commands](Running-Scripts-Shell-Commands)
+
+# <a name="section_category_network"></a> Network
+
+[Network Basics](Network-Basics-2)
+
+[Addresses, Endpoints &amp; Name Resolution](Addresses-Endpoints-Name-Resolution)
+
+[TCP &amp; Local Stream Sockets](TCP-Local-Stream-Sockets)
+
+[UDP](UDP)
+
+[Polling Many Sockets](Polling-Many-Sockets)
+
+[Ping](Ping)
+
+[Example: Fetching a Web Page](Example-Fetching-a-Web-Page)
+
+[Example: QEMU Machine Protocol](Example-QEMU-Machine-Protocol)
 
 # <a name="section_category_io"></a> File IO
 

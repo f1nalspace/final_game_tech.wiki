@@ -15,7 +15,7 @@ Stores the name and the ID of the audio device. [More...](#details)
 
 Stores the name and the ID of the audio device.
 
-Definition at line [6348](final-platform-layer-h#l06348) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6989](final-platform-layer-h#l06989) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ fplAudioDeviceID fplAudioDeviceInfo::id
 
 Device ID.
 
-Definition at line [6354](final-platform-layer-h#l06354) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6995](final-platform-layer-h#l06995) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a0597e0842d09c98c589e64140658a3b7"></a>
 ## isDefault
@@ -40,7 +40,7 @@ bool fplAudioDeviceInfo::isDefault
 
 A value indicating whether this is a default device or not.
 
-Definition at line [6352](final-platform-layer-h#l06352) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6993](final-platform-layer-h#l06993) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aef73e9030337ae9abc7c3657974cc0f5"></a>
 ## name
@@ -51,7 +51,7 @@ char fplAudioDeviceInfo::name[FPL_MAX_NAME_LENGTH - 1]
 
 Device name.
 
-Definition at line [6350](final-platform-layer-h#l06350) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6991](final-platform-layer-h#l06991) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

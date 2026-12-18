@@ -58,7 +58,7 @@ This category contains functions for time comparisons.
 
 Infinite timeout constant.
 
-Definition at line [4666](final-platform-layer-h#l04666) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5259](final-platform-layer-h#l05259) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-typedef-members"></a>
 ## Typedef Documentation
@@ -72,7 +72,7 @@ typedef uint64_t fplMilliseconds
 
 A type definition for milliseconds (64-bit).
 
-Definition at line [4678](final-platform-layer-h#l04678) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5271](final-platform-layer-h#l05271) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga76067a9f854de0457f170d60004253ce"></a>
 ## fplSeconds
@@ -83,7 +83,7 @@ typedef double fplSeconds
 
 A type definition for seconds (64-bit).
 
-Definition at line [4672](final-platform-layer-h#l04672) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5265](final-platform-layer-h#l05265) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gad91f3d82ba0b84047164730bb7ae7ebd"></a>
 ## fplTimeoutValue
@@ -94,7 +94,7 @@ typedef uint32_t fplTimeoutValue
 
 A type definition for a timeout value in milliseconds.
 
-Definition at line [4660](final-platform-layer-h#l04660) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5253](final-platform-layer-h#l05253) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -118,7 +118,7 @@ Defines the date time error flags.
 | <a name="ggac4fcb2442ccecf56701ce972c62c5ab7adfec8696de14e66df2b83afebf326a27"></a>fplDateTimeErrors_InvalidMinute | Invalid minute, expected range is 0-59. |
 | <a name="ggac4fcb2442ccecf56701ce972c62c5ab7a3d9873bdfea86a813d8924d07f521668"></a>fplDateTimeErrors_InvalidSecond | Invalid second, expected range is 0-59. |
 
-Definition at line [4730](final-platform-layer-h#l04730) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5324](final-platform-layer-h#l05324) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gafa14df57b3b3f4048874c78b7ccafff1"></a>
 ## fplDateTimeType
@@ -134,7 +134,7 @@ Defines the date time types.
 | <a name="ggafa14df57b3b3f4048874c78b7ccafff1a2335c413ae0422f1ef3cf26bc036a533"></a>fplDateTimeType_UTC | UTC type (+0). |
 | <a name="ggafa14df57b3b3f4048874c78b7ccafff1a015d69e3e48a5d65a10c1d8339563bef"></a>fplDateTimeType_Local | Local type (+/- offset). |
 
-Definition at line [4705](final-platform-layer-h#l04705) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5299](final-platform-layer-h#l05299) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation
@@ -242,7 +242,7 @@ Gets the delta value from two [fplTimestamp](fplTimestamp-Union-Reference) value
 > **Returns:** Returns the resulting elapsed time in seconds as
 > 
 > [fplSeconds](#ga76067a9f854de0457f170d60004253ce)
-> .
+> , negative when finish was taken before start.
 
 <a name="ga64870823edd4254e619653c8873b43fe"></a>
 ## fplTimestampQuery()
@@ -262,3 +262,8 @@ Gets the current [fplTimestamp](fplTimestamp-Union-Reference) with most precisio
 > 
 > [fplTimestampElapsed()](#ga9964f0320cfe60f005ce3bc1b82e3f3b)
 > to get the elapsed time.
+
+Works without
+> 
+> [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383)
+> too, so a timestamp taken before it can be compared with one taken after it.

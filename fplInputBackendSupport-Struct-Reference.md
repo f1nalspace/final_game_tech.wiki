@@ -19,7 +19,7 @@ Describes the capabilities of a single input backend. [More...](#details)
 
 Describes the capabilities of a single input backend.
 
-Definition at line [9612](final-platform-layer-h#l09612) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10758](final-platform-layer-h#l10758) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -33,7 +33,7 @@ const char* fplInputBackendSupport::name
 
 Human-readable backend name.
 
-Definition at line [9614](final-platform-layer-h#l09614) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10760](final-platform-layer-h#l10760) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ad28d37dfee6affb21a8f8deabbc331a6"></a>
 ## padding
@@ -44,7 +44,7 @@ uint8_t fplInputBackendSupport::padding[4]
 
 Padding to align to 32-bytes.
 
-Definition at line [9626](final-platform-layer-h#l09626) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10772](final-platform-layer-h#l10772) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa18f2c62d9a5b958e9fa98b6063d6eb7"></a>
 ## supportedSources
@@ -55,7 +55,7 @@ fplInputSourceType fplInputBackendSupport::supportedSources
 
 Bitmask of input sources this backend can serve.
 
-Definition at line [9618](final-platform-layer-h#l09618) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10764](final-platform-layer-h#l10764) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a3ddf779a0eb7fc6bfee222969285be16"></a>
 ## supportsEvents
@@ -66,7 +66,7 @@ fpl_b32 fplInputBackendSupport::supportsEvents
 
 True when the backend can deliver events.
 
-Definition at line [9620](final-platform-layer-h#l09620) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10766](final-platform-layer-h#l10766) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab7327290935008e9997560efdf41f276"></a>
 ## supportsHotplug
@@ -77,7 +77,7 @@ fpl_b32 fplInputBackendSupport::supportsHotplug
 
 True when the backend supports hotplug notifications.
 
-Definition at line [9624](final-platform-layer-h#l09624) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10770](final-platform-layer-h#l10770) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a188a7b6715a2391757ecdee29ff8009e"></a>
 ## supportsPolling
@@ -88,7 +88,7 @@ fpl_b32 fplInputBackendSupport::supportsPolling
 
 True when the backend can be polled for state.
 
-Definition at line [9622](final-platform-layer-h#l09622) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10768](final-platform-layer-h#l10768) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8654586895e6b760e86b3d20d18ca888"></a>
 ## type
@@ -99,7 +99,7 @@ fplInputBackendType fplInputBackendSupport::type
 
 Backend type identifier.
 
-Definition at line [9616](final-platform-layer-h#l09616) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10762](final-platform-layer-h#l10762) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

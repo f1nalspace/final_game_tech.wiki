@@ -35,6 +35,11 @@ FPL supports up to 4 log targets:
 - Debug console output
 - Custom callback
 
+> **Note:** Only Windows has a real debug console (OutputDebugString). On every other platform
+> 
+> [fplDebugOut()](Assertion-Debug#ga04670a3054e1d837a3130da0b888899d)
+> writes into the standard-console, so the default writers there do not use that target at all - otherwise every log line would show up twice.
+
 See [fplLogWriterFlags](Logging#gada7be80d5fbd8f53c95d6263a6cf5f9e) and [fplLogSettings](fplLogSettings-Struct-Reference) for more details.
 
 ## <a name="subsection_category_logging_logging_example_console_only"></a> Example: Log everything to the standard console only

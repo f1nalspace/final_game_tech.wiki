@@ -7,7 +7,7 @@ Stores the thread handle for any platform. [More...](#details)
 
 Stores the thread handle for any platform.
 
-Definition at line [7380](final-platform-layer-h#l07380) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8494](final-platform-layer-h#l08494) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

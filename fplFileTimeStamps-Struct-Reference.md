@@ -15,7 +15,7 @@ A structure containing timestamps for creation/access/modify date. [More...](#de
 
 A structure containing timestamps for creation/access/modify date.
 
-Definition at line [8240](final-platform-layer-h#l08240) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9368](final-platform-layer-h#l09368) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ fplFileTimeStamp fplFileTimeStamps::creationTime
 
 Creation timestamp.
 
-Definition at line [8242](final-platform-layer-h#l08242) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9370](final-platform-layer-h#l09370) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ac80241e59de6626a2796368e44da932c"></a>
 ## lastAccessTime
@@ -40,7 +40,7 @@ fplFileTimeStamp fplFileTimeStamps::lastAccessTime
 
 Last access timestamp.
 
-Definition at line [8244](final-platform-layer-h#l08244) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9372](final-platform-layer-h#l09372) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="af130ebfd165227a33a77765af8b0dcf8"></a>
 ## lastModifyTime
@@ -51,7 +51,7 @@ fplFileTimeStamp fplFileTimeStamps::lastModifyTime
 
 Last modify timestamp.
 
-Definition at line [8246](final-platform-layer-h#l08246) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9374](final-platform-layer-h#l09374) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

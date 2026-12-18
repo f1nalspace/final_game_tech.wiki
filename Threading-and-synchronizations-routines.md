@@ -45,6 +45,7 @@ This category contains functions/types for dealing with concurrent programming, 
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) const [fplThreadHandle](fplThreadHandle-Struct-Reference) \* | [fplGetMainThread](#gadaec227db7f944db4a98d050d526c9c4) (void)<br>Gets the thread handle for the main thread. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) [fplThreadPriority](#ga60afb1c87d3ea788b4b7d000155a9ce6) | [fplGetThreadPriority](#ga4c882783f1f8bf06faf75fd93ce6026e) ([fplThreadHandle](fplThreadHandle-Struct-Reference) \*thread)<br>Retrieves the current thread priority from the OS for the given thread handle. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) [fplThreadState](#ga037f3ad678a072746a681e9775340b5e) | [fplGetThreadState](#ga589fe9d1e9a3987ec31ba824705cf8ab) ([fplThreadHandle](fplThreadHandle-Struct-Reference) \*thread)<br>Gets the current thread state for the given thread. |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) size_t | [fplGetTotalThreadCount](#ga67d2bc4aa01c321af800b3ecae60e699) (void)<br>Gets the total number of thread slots currently managed by the library. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) size_t | [fplGetUsedThreadCount](#gabc4633b07dc579f78dae2a2afb977835) (void)<br>Gets the number of used/active threads. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplMutexDestroy](#gaa2152a35e53a025956eee1dd78b45834) ([fplMutexHandle](fplMutexHandle-Struct-Reference) \*mutex)<br>Releases the given mutex and clears the structure to zero. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplMutexInit](#ga0be67159864673302b9f25f187785338) ([fplMutexHandle](fplMutexHandle-Struct-Reference) \*mutex)<br>Initializes the given mutex. |
@@ -61,10 +62,10 @@ This category contains functions/types for dealing with concurrent programming, 
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplSignalDestroy](#gad2c376a5973c31f51f7d079850dd349d) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal)<br>Releases the given signal and clears the structure to zero. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalInit](#ga1d36c69ab1be3f1c48fedf42165e7e39) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal, const [fplSignalValue](#ga158b7a27a364ecfb865eb4bdaef92a61) initialValue)<br>Initializes the given signal. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalReset](#gad70e591d7158acda48efcf45cd70f109) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal)<br>Resets the signal. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalSet](#ga3bc44f4f9fb1aa352d529d9e1473bc89) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal)<br>Sets the signal and wakes up the given signal. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForAll](#ga7dd57f2fc70e48202ff4a90f289dc4ad) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*\*signals, const size_t count, const size_t stride, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until all the given signals are woken up. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForAny](#ga0d96703a49294d244e0949c9b0dc61b3) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*\*signals, const size_t count, const size_t stride, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until any of the given signals wakes up or the timeout has been reached. |
-| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForOne](#gabf5bddfb4718a0debda2e00b43e85341) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until the given signal is woken up. |
+| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalSet](#ga3bc44f4f9fb1aa352d529d9e1473bc89) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal)<br>Sets the signal, which releases one waiting thread. |
+| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForAll](#ga7dd57f2fc70e48202ff4a90f289dc4ad) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*\*signals, const size_t count, const size_t stride, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until all the given signals are set. |
+| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForAny](#ga0d96703a49294d244e0949c9b0dc61b3) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*\*signals, const size_t count, const size_t stride, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until any of the given signals is set or the timeout has been reached. |
+| [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplSignalWaitForOne](#gabf5bddfb4718a0debda2e00b43e85341) ([fplSignalHandle](fplSignalHandle-Struct-Reference) \*signal, const [fplTimeoutValue](Timing-functions#gad91f3d82ba0b84047164730bb7ae7ebd) timeout)<br>Waits until the given signal is set. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) [fplThreadHandle](fplThreadHandle-Struct-Reference) \* | [fplThreadCreate](#ga983dbbdf5c5fa3a731402d7b7573690d) ([fpl_run_thread_callback](#gaa54962df65b03ccfcc0b243787136068) \*runFunc, void \*data)<br>Creates and starts a thread and returns the handle to it. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) [fplThreadHandle](fplThreadHandle-Struct-Reference) \* | [fplThreadCreateWithParameters](#ga02f4f0c966644f8fc5d503b8ad7e6421) ([fplThreadParameters](fplThreadParameters-Struct-Reference) \*parameters)<br>Creates and starts a thread from the specified parameters and returns the handle to it. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) void | [fplThreadSleep](#ga1746ea04c368567e99f16eb9e2f5a158) (const uint32_t milliseconds)<br>Lets the current thread sleep for the given amount of milliseconds. |
@@ -98,7 +99,7 @@ A function definition for a callback to execute user code inside another thread.
 | \[in\] | thread | Reference to the thread handle [fplThreadHandle](fplThreadHandle-Struct-Reference). |
 | \[in\] | data | Reference to the user data pointer. |
 
-Definition at line [7374](final-platform-layer-h#l07374) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8488](final-platform-layer-h#l08488) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga037f3ad678a072746a681e9775340b5e"></a>
 ## fplThreadState
@@ -109,7 +110,7 @@ typedef uint32_t fplThreadState
 
 A type definition that maps [fplThreadStates](#ga60081336f31437313a841e4f75f3fea8) into a 32-bit integer for atomic storage.
 
-Definition at line [7334](final-platform-layer-h#l07334) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8448](final-platform-layer-h#l08448) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -128,7 +129,7 @@ An enumeration of signal values.
 | <a name="gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32"></a>fplSignalValue_Unset | Value is unset. |
 | <a name="gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519"></a>fplSignalValue_Set | Value is set. |
 
-Definition at line [7537](final-platform-layer-h#l07537) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8653](final-platform-layer-h#l08653) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga60afb1c87d3ea788b4b7d000155a9ce6"></a>
 ## fplThreadPriority
@@ -152,7 +153,7 @@ Defines all possible thread priorities.
 | <a name="gga60afb1c87d3ea788b4b7d000155a9ce6a156f19d4dd786dacc9543ed218b373e8"></a>fplThreadPriority_First | First [fplThreadPriority](#ga60afb1c87d3ea788b4b7d000155a9ce6). |
 | <a name="gga60afb1c87d3ea788b4b7d000155a9ce6ad5065e96db67f02fbe5c9169b2c1f262"></a>fplThreadPriority_Last | Last [fplThreadPriority](#ga60afb1c87d3ea788b4b7d000155a9ce6). |
 
-Definition at line [7340](final-platform-layer-h#l07340) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8454](final-platform-layer-h#l08454) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga60081336f31437313a841e4f75f3fea8"></a>
 ## fplThreadStates
@@ -170,7 +171,7 @@ An enumeration of thread states.
 | <a name="gga60081336f31437313a841e4f75f3fea8aac5a9dff62688b384f9e6cf0b8706268"></a>fplThreadState_Running | Thread is still running. |
 | <a name="gga60081336f31437313a841e4f75f3fea8a5a0ed48a81cc288ffe3ed47792d93492"></a>fplThreadState_Stopping | Thread is being stopped. |
 
-Definition at line [7319](final-platform-layer-h#l07319) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8433](final-platform-layer-h#l08433) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation
@@ -286,6 +287,8 @@ Gets the number of available threads.
 
 > **Returns:** Returns the number of available threads.
 
+> **Note:** With dynamic thread storage this only reflects free slots in already-allocated buckets, more can always be created.
+
 <a name="gadb509491e64382f8b98af1fcdd0eb3c8"></a>
 ## fplGetCurrentThreadId()
 
@@ -343,6 +346,19 @@ Gets the current thread state for the given thread.
 > **Returns:** Returns the current thread state for the given thread.
 
 > **See also:** [Query the Thread State](Threads#section_category_threading_threads_states)
+
+<a name="ga67d2bc4aa01c321af800b3ecae60e699"></a>
+## fplGetTotalThreadCount()
+
+```c
+fpl_common_api size_t fplGetTotalThreadCount ( void )
+```
+
+Gets the total number of thread slots currently managed by the library.
+
+> **Returns:** Returns the number of thread slots allocated across all internal buckets.
+
+> **Note:** This grows on demand as threads are created and is not a hard limit.
 
 <a name="gabc4633b07dc579f78dae2a2afb977835"></a>
 ## fplGetUsedThreadCount()
@@ -659,7 +675,7 @@ Resets the signal.
 fpl_platform_api bool fplSignalSet ( fplSignalHandle * signal)
 ```
 
-Sets the signal and wakes up the given signal.
+Sets the signal, which releases one waiting thread.
 
 **Parameters**
 
@@ -667,7 +683,9 @@ Sets the signal and wakes up the given signal.
 |---|---|---|
 | \[in,out\] | signal | Reference to the signal handle structure [fplSignalHandle](fplSignalHandle-Struct-Reference). |
 
-> **Returns:** Returns true when the signal was set and broadcasted, false otherwise.
+> **Returns:** Returns true when the signal was set, false otherwise.
+
+> **Note:** Setting a signal that is set already changes nothing, it still releases only one wait.
 
 > **See also:** [Setting a Signal](Signals#section_category_threading_signals_set)
 
@@ -678,18 +696,20 @@ Sets the signal and wakes up the given signal.
 fpl_platform_api bool fplSignalWaitForAll ( fplSignalHandle ** signals, const size_t count, const size_t stride, const fplTimeoutValue timeout )
 ```
 
-Waits until all the given signals are woken up.
+Waits until all the given signals are set.
 
 **Parameters**
 
 | Direction | Parameter | Description |
 |---|---|---|
 | \[in,out\] | signals | Reference to the first signal handle structure [fplSignalHandle](fplSignalHandle-Struct-Reference). |
-| \[in\] | count | The number of signals. |
+| \[in\] | count | The number of signals, at least one and at most FPL_MAX_SIGNAL_WAIT_COUNT (64 on Windows). |
 | \[in\] | stride | The size in bytes to the next signal handle. When this is set to zero, the array default is used. |
 | \[in\] | timeout | The number of milliseconds to wait. When this is set to [FPL_TIMEOUT_INFINITE](Timing-functions#gaf236050575a2727d21fbf32e37329c90), it will wait indefinitely. |
 
-> **Returns:** Returns true when all signals woke up or the timeout has been reached, false otherwise.
+> **Returns:** Returns true when all signals were set, false when the timeout has been reached or on an error.
+
+> **Note:** The signals are reset only when all of them are set, a signal must not appear twice.
 
 > **See also:** [Wait for all Signals to be set](Signals#subsection_category_threading_signals_wait_all)
 
@@ -700,18 +720,20 @@ Waits until all the given signals are woken up.
 fpl_platform_api bool fplSignalWaitForAny ( fplSignalHandle ** signals, const size_t count, const size_t stride, const fplTimeoutValue timeout )
 ```
 
-Waits until any of the given signals wakes up or the timeout has been reached.
+Waits until any of the given signals is set or the timeout has been reached.
 
 **Parameters**
 
 | Direction | Parameter | Description |
 |---|---|---|
 | \[in,out\] | signals | Reference to the first signal handle structure [fplSignalHandle](fplSignalHandle-Struct-Reference). |
-| \[in\] | count | The number of signals. |
+| \[in\] | count | The number of signals, at least one and at most FPL_MAX_SIGNAL_WAIT_COUNT (64 on Windows). |
 | \[in\] | stride | The size in bytes to the next signal handle. When this is set to zero, the array default is used. |
 | \[in\] | timeout | The number of milliseconds to wait. When this is set to [FPL_TIMEOUT_INFINITE](Timing-functions#gaf236050575a2727d21fbf32e37329c90), it will wait indefinitely. |
 
-> **Returns:** Returns true when any of the signals woke up or the timeout has been reached, false otherwise.
+> **Returns:** Returns true when one of the signals was set, false when the timeout has been reached or on an error.
+
+> **Note:** Only the set signal with the lowest index is reset, a signal must not appear twice.
 
 > **See also:** [Wait for any Signal to be set](Signals#subsection_category_threading_signals_wait_any)
 
@@ -722,7 +744,7 @@ Waits until any of the given signals wakes up or the timeout has been reached.
 fpl_platform_api bool fplSignalWaitForOne ( fplSignalHandle * signal, const fplTimeoutValue timeout )
 ```
 
-Waits until the given signal is woken up.
+Waits until the given signal is set.
 
 **Parameters**
 
@@ -731,7 +753,12 @@ Waits until the given signal is woken up.
 | \[in,out\] | signal | Reference to the signal handle structure [fplSignalHandle](fplSignalHandle-Struct-Reference). |
 | \[in\] | timeout | The number of milliseconds to wait. When this is set to [FPL_TIMEOUT_INFINITE](Timing-functions#gaf236050575a2727d21fbf32e37329c90), it will wait indefinitely. |
 
-> **Returns:** Returns true when the signal woke up or the timeout has been reached, false otherwise.
+> **Returns:** Returns true when the signal was set, false when the timeout has been reached or on an error.
+
+> **Note:** The wait resets the signal, so one
+> 
+> [fplSignalSet()](#ga3bc44f4f9fb1aa352d529d9e1473bc89)
+> releases one waiting thread.
 
 > **See also:** [Wait for a single Signal to be set](Signals#subsection_category_threading_signals_wait_single)
 

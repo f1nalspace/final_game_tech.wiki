@@ -24,7 +24,7 @@ Stores Vulkan video settings. [More...](#details)
 
 Stores Vulkan video settings.
 
-Definition at line [5953](final-platform-layer-h#l05953) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6594](final-platform-layer-h#l06594) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -38,7 +38,7 @@ const void* fplVulkanSettings::allocator
 
 The Vulkan allocator (VkAllocationCallbacks).
 
-Definition at line [5969](final-platform-layer-h#l05969) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6610](final-platform-layer-h#l06610) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a283b7a15fc28e5278a9993304b493e0b"></a>
 ## apiVersion
@@ -49,7 +49,7 @@ fplVersionInfo fplVulkanSettings::apiVersion
 
 The preferred Vulkan API version (only required if [fplVulkanSettings::instanceHandle](#a708f1c04a3683b747a9bf8f427dda1d3) is null).
 
-Definition at line [5959](final-platform-layer-h#l05959) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6600](final-platform-layer-h#l06600) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a6312154b5229cef431126fa80bd7c44d"></a>
 ## appName
@@ -60,7 +60,7 @@ const char* fplVulkanSettings::appName
 
 The application name (only required if [fplVulkanSettings::instanceHandle](#a708f1c04a3683b747a9bf8f427dda1d3) is null).
 
-Definition at line [5963](final-platform-layer-h#l05963) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6604](final-platform-layer-h#l06604) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a7954ca2e25ca400b1b59df7974cc47bd"></a>
 ## appVersion
@@ -71,7 +71,7 @@ fplVersionInfo fplVulkanSettings::appVersion
 
 The application version (only required if [fplVulkanSettings::instanceHandle](#a708f1c04a3683b747a9bf8f427dda1d3) is null).
 
-Definition at line [5955](final-platform-layer-h#l05955) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6596](final-platform-layer-h#l06596) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a83827a7c6202bd9f86c5a955d76ade01"></a>
 ## engineName
@@ -82,7 +82,7 @@ const char* fplVulkanSettings::engineName
 
 The engine name (only required if [fplVulkanSettings::instanceHandle](#a708f1c04a3683b747a9bf8f427dda1d3) is null).
 
-Definition at line [5965](final-platform-layer-h#l05965) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6606](final-platform-layer-h#l06606) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a024279e65de25c8d9a18da4d9eb0d7df"></a>
 ## engineVersion
@@ -93,7 +93,7 @@ fplVersionInfo fplVulkanSettings::engineVersion
 
 The engine version (only required if [fplVulkanSettings::instanceHandle](#a708f1c04a3683b747a9bf8f427dda1d3) is null).
 
-Definition at line [5957](final-platform-layer-h#l05957) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6598](final-platform-layer-h#l06598) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a708f1c04a3683b747a9bf8f427dda1d3"></a>
 ## instanceHandle
@@ -104,7 +104,7 @@ void* fplVulkanSettings::instanceHandle
 
 The Vulkan instance (VkInstance), when null it will be automatically created.
 
-Definition at line [5967](final-platform-layer-h#l05967) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6608](final-platform-layer-h#l06608) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8a8dcbff0f7f68f9052740eada023918"></a>
 ## libraryFile
@@ -115,7 +115,7 @@ const char* fplVulkanSettings::libraryFile
 
 Custom Vulkan driver library file name/path (null = Default Vulkan library).
 
-Definition at line [5961](final-platform-layer-h#l05961) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6602](final-platform-layer-h#l06602) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a637ad645db8d43bd73f7ed81bc45779f"></a>
 ## userData
@@ -126,7 +126,7 @@ void* fplVulkanSettings::userData
 
 Opaque user data that is passed to any validation layer callbacks.
 
-Definition at line [5973](final-platform-layer-h#l05973) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6614](final-platform-layer-h#l06614) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab716e6f51f4595901a88030e52557bd4"></a>
 ## validationLayerCallback
@@ -137,7 +137,7 @@ fplVulkanValidationLayerCallback* fplVulkanSettings::validationLayerCallback
 
 The validation layer callback [fplVulkanValidationLayerCallback](Settings-Configurations#gaaaff3c004b73d132c266955770b191a2).
 
-Definition at line [5971](final-platform-layer-h#l05971) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6612](final-platform-layer-h#l06612) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a46399b53c1e0f5136faaaa9186ae38bb"></a>
 ## validationLayerMode
@@ -148,7 +148,7 @@ fplVulkanValidationLayerMode fplVulkanSettings::validationLayerMode
 
 The validation layer mode [fplVulkanValidationLayerMode](Settings-Configurations#ga412ee2e3f118841596a96a64199b37dc).
 
-Definition at line [5975](final-platform-layer-h#l05975) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6616](final-platform-layer-h#l06616) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9e2f8e32d8a8983811ea403f969ce774"></a>
 ## validationSeverity
@@ -159,7 +159,7 @@ fplVulkanValidationSeverity fplVulkanSettings::validationSeverity
 
 The validation severity [fplVulkanValidationSeverity](Settings-Configurations#gaf9255114ec4223d135b4f90963d89410).
 
-Definition at line [5977](final-platform-layer-h#l05977) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6618](final-platform-layer-h#l06618) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

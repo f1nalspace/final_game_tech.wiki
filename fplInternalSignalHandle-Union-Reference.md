@@ -7,7 +7,7 @@ Stores the internal signal handle for any platform. [More...](#details)
 
 Stores the internal signal handle for any platform.
 
-Definition at line [7509](final-platform-layer-h#l07509) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8625](final-platform-layer-h#l08625) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

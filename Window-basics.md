@@ -45,7 +45,7 @@ See [Window events](Window-events-2) for more details.
 
 Simply call [fplWindowShutdown](Window-functions#ga6d8b16dd7710ccae49469df3fa49cbc2) to shut down the window while it is still running.
 
-You can also query the running state of the window by calling [fplIsWindowRunning()](Window-functions#ga76f2b0ad804d91af43b39d3b8146a2aa) .
+You can also query the running state of the window by calling [fplIsWindowRunning()](Window-functions#ga2eb0e8f3ef2e649f3c094c9c667f5095) .
 
 > **Note:** The window is not immediately shut-down, one tick of window/input events may still be executed after that.
 > 

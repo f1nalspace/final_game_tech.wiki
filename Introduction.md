@@ -14,12 +14,14 @@
 
 Final Platform Layer is a Single-Header-File cross-platform **C99**/**C++** development library designed to abstract the underlying platform to a very simple and easy-to-use API - providing low level access to:
 
-- Single Window creation and handling
+- Window creation and handling, a main window and additional windows
 - Graphics Software or Hardware Rendering initialization.
 - Asynchronous Playback of Audio Samples
 - Accessing Input Devices (Keyboard, Mouse, Gamepad)
 - IO handling (Files, Directories, Paths)
 - Multithreading (Threads, Mutexes, Signals, Conditions)
+- Processes (Starting and controlling child processes and scripts)
+- Networking (TCP and UDP sockets over IPv4 and IPv6, local sockets, name resolution, ping)
 - String conversions UTF8 &lt;-&gt; WideString
 - Allocating Memory
 - Retrieve Hardware &amp; OS Information
@@ -53,15 +55,21 @@ Because normal libraries typically have a lot of disadvantages:
 
 ## <a name="subsection_intro_supported_platforms"></a> Which platforms are supported by FPL?
 
-- Windows (x86/x64)
+- Windows XP SP3 or higher (x86/x64), functions of Windows Vista or higher are loaded at runtime
 - Linux (x86/x64/arm)
 - Unix/BSD (x86/x64)
+
+> **Warning:** x86 needs an i586 or higher, i386/i486 are not supported!
+
+> **Note:** Local network sockets need Windows 10 version 1803 or newer on Windows.
 
 For more details see the page: [Support/Platform Status](Support-Platform-Status)
 
 ## <a name="subsection_intro_supported_compilers"></a> Which compilers are supported by FPL?
 
-FPL should compile on any **C99** or **C++11** compliant compiler, such as **MSVC**, **GCC**, **Clang**, etc.
+FPL should compile on any **C99** or **C++11** compliant compiler, such as **MSVC**, **GCC**, **Clang**, **MinGW-w64**, etc.
+
+For the tested compilers and the Windows XP builds see the page [Support/Platform Status](Support-Platform-Status).
 
 ## <a name="section_intro_features"></a> What can FPL do?
 
@@ -73,11 +81,15 @@ Read below a detailed feature overview of FPL:
   - OS detection
   - Runtime/Static Linking Support
 - Window
-  - Create and handle a Single Window
+  - Create and handle the main window and additional windows
   - Fullscreen toggling
   - Event handling
   - Clipboard string reading and writing
   - Monitor-Info Iteration
+  - Display modes and the current display mode, with the exact refresh rate in millihertz where the platform reports it
+  - Keyboard grab and mouse grab
+  - Relative mouse mode with raw deltas (Win32 raw input, X11 XInput2)
+  - Cursor warp
 - Input (Event-based or by Polling)
   - Text input (Event-based only)
   - Keyboard
@@ -164,6 +176,17 @@ Read below a detailed feature overview of FPL:
   - Signals
   - Condition-Variables
   - Semaphores
+- Processes
+  - Starting programs and scripts, with an argument array or an argument line
+  - Waiting with a timeout, polling, graceful and forceful stopping
+  - Capturing or redirecting the standard-output/error, merged or separated
+  - Feeding the standard-input from a text, a callback or the caller itself
+  - Running command lines through the default shell or a named interpreter
+- Network
+  - TCP and UDP sockets over IPv4 and IPv6, local stream sockets (AF_UNIX)
+  - Blocking and non-blocking, polling of any number of sockets
+  - Byte order conversion, parsing and formatting of addresses and endpoints
+  - Name resolution and ping
 
 ## <a name="section_intro_getstarted"></a> Getting started with FPL
 

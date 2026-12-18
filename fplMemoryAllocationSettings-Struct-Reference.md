@@ -16,7 +16,7 @@ Stores settings for memory allocation usage. [More...](#details)
 
 Stores settings for memory allocation usage.
 
-Definition at line [6844](final-platform-layer-h#l06844) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7528](final-platform-layer-h#l07528) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ fpl_memory_allocate_callback* fplMemoryAllocationSettings::allocateCallback
 
 Callback for allocating memory.
 
-Definition at line [6848](final-platform-layer-h#l06848) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7532](final-platform-layer-h#l07532) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ae948dd2e7f1500af93a16c9c30fa0f7c"></a>
 ## mode
@@ -41,7 +41,7 @@ fplMemoryAllocationMode fplMemoryAllocationSettings::mode
 
 Memory allocation mode.
 
-Definition at line [6846](final-platform-layer-h#l06846) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7530](final-platform-layer-h#l07530) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a0752b64103bfccb549ee8eae50edfe16"></a>
 ## releaseCallback
@@ -52,7 +52,7 @@ fpl_memory_release_callback* fplMemoryAllocationSettings::releaseCallback
 
 Callback for releasing memory.
 
-Definition at line [6850](final-platform-layer-h#l06850) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7534](final-platform-layer-h#l07534) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a695239792955fa116b579b256d06f44a"></a>
 ## userData
@@ -63,7 +63,7 @@ void* fplMemoryAllocationSettings::userData
 
 User data passed through callbacks.
 
-Definition at line [6852](final-platform-layer-h#l06852) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7536](final-platform-layer-h#l07536) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

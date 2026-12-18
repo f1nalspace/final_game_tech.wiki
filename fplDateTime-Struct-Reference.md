@@ -26,7 +26,7 @@ Stores a date and time with milliseconds, including the UTC offset.
 > year &lt; 1970
 > .
 
-Definition at line [4717](final-platform-layer-h#l04717) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5311](final-platform-layer-h#l05311) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -40,7 +40,7 @@ uint64_t fplDateTime::epoch
 
 Unix epoch in seconds since 1970-01-01 00:00:00. Unsigned because pre-1970 dates are not supported.
 
-Definition at line [4719](final-platform-layer-h#l04719) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5313](final-platform-layer-h#l05313) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="acc81ee6290bfbabbbd2926dbca901dbb"></a>
 ## milliseconds
@@ -51,7 +51,7 @@ uint32_t fplDateTime::milliseconds
 
 Milliseconds that are added after the epoch.
 
-Definition at line [4721](final-platform-layer-h#l04721) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5315](final-platform-layer-h#l05315) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a1772e0a81d59462567d2432b386bb4d4"></a>
 ## utcOffset
@@ -62,7 +62,7 @@ int32_t fplDateTime::utcOffset
 
 UTC offset in minutes, to convert back into UTC format. This is zero when the date time is UTC or +0.
 
-Definition at line [4723](final-platform-layer-h#l04723) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [5317](final-platform-layer-h#l05317) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

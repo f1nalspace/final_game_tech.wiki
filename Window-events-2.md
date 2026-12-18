@@ -35,28 +35,28 @@ while ((&currentEvent)) {
         case :
         {
             // A window event, like resize, lost/got focus, etc.
-            switch (currentEvent..) {
+            switch (currentEvent.window.) {
                 // ...
             }
         } break;
         case :
         {
             // A keyboard event, like key down/up, pressed, etc.
-            switch (currentEvent..) {
+            switch (currentEvent.keyboard.) {
                 // ...
             }
         } break;
         case :
         {
             // A mouse event, like mouse button down/up, mouse move, etc.
-            switch (currentEvent..) {
+            switch (currentEvent.mouse.) {
                 // ...
             }
         } break;
         case :
         {
             // A gamepad event, like connected/disconnected, state-updated etc.
-            switch (currentEvent..) {
+            switch (currentEvent.gamepad.) {
                 // ...
             }
         } break;
@@ -91,11 +91,11 @@ Mouse event data are stored in the [fplMouseEvent](fplMouseEvent-Struct-Referenc
 A mouse event contains either a single button click/release or a mouse wheel change or a position change.
 
 ```c
-switch (currentEvent..) {
+switch (currentEvent.mouse.) {
     case :
     {
-         button = currentEvent..button;
-         state = currentEvent..;
+         button = currentEvent.mouse.button;
+         state = currentEvent.mouse.buttonState;
         bool buttonDown = state >= ;
         switch (button) {
             case :
@@ -115,7 +115,7 @@ switch (currentEvent..) {
 
     case :
     {
-        float wheelDelta = currentEvent..;
+        float wheelDelta = currentEvent.mouse.wheelDelta;
         if (wheelDelta < 0.0f) {
             // Mouse-wheel down
         } else if (wheelDelta > 0.0f) {
@@ -125,14 +125,73 @@ switch (currentEvent..) {
 
     case :
     {
-        int mouseX = currentEvent..;
-        int mouseY = currentEvent..;
+        float wheelDelta = currentEvent.mouse.wheelDelta;
+        if (wheelDelta < 0.0f) {
+            // Mouse-wheel left
+        } else if (wheelDelta > 0.0f) {
+            // Mouse-wheel right
+        }
+    } break;
+
+    case :
+    {
+        // The cursor came into the client area, at mouseX and mouseY
+    } break;
+
+    case :
+    {
+        // The cursor left the client area
+    } break;
+
+    case :
+    {
+        int mouseX = currentEvent.mouse.mouseX;
+        int mouseY = currentEvent.mouse.mouseY;
         // ... do something with the mouse position
+        int movedX = currentEvent.mouse.deltaX;
+        int movedY = currentEvent.mouse.deltaY;
+        // ... or with the movement since the previous move event
     } break;
 }
 ```
 
 > **Note:** Any mouse button event contains the position of the click as well.
+
+The side buttons of a mouse (back and forward) are
+> 
+> [fplMouseButtonType_X1](Input-types-and-functions#ggaa049d283866709b2444033d301d52adbacc3631aa8b4d6b059a7aa6ecd8f99233)
+> and
+> 
+> [fplMouseButtonType_X2](Input-types-and-functions#ggaa049d283866709b2444033d301d52adba61bf1c1e2ec79166a265311b718a5a66)
+> .
+
+The horizontal wheel (a tilted wheel or a touchpad) has its own event type, so a handler for
+> 
+> [fplMouseEventType_Wheel](Window-events#gga825990da2e7f0093ff60bf3ca1bcf457a8c1bfd673adf0c4ae2666808137737b9)
+> only ever sees the vertical wheel. Several wheel events can come in one frame, add their deltas up. \[X11\] reports whole steps of one, \[Win32\] fractions for smooth wheels.
+
+The enter and leave events come once per crossing of the client area edge and always take turns. The mouse grab and the relative mouse mode keep the cursor inside, the only crossing then is the enter when they pull the cursor in. \[Win32\] has no message for the cursor coming in, the enter event comes with the first move inside the client area.
+
+The delta of a move event is the difference to the previous move event. It is zero for the first move after the cursor entered the window, after the window got the focus back and after
+> 
+> [fplWarpWindowCursor()](Window-functions#gad5bc6cc73de5cb8de249627e1a048b77)
+> , so none of these ever shows up as movement.
+
+When the window loses the focus, every key and mouse button that it still holds as pressed gets a release event before the
+> 
+> [fplWindowEventType_LostFocus](Window-events#gga0d4a534f85008142221408df6d0f7ffea35d91fb1669de46ac92f83b71b7061a1)
+> event. The real release goes to another window, so without it the key would stay pressed and come back as a repeat.
+
+The cursor can be moved (
+> 
+> [Moving the cursor](Window-style-layout#section_category_window_style_cursor_warp)
+> ), kept inside the window (
+> 
+> [Grabbing the mouse](Window-style-layout#section_category_window_style_cursor_grab)
+> ) or hidden and locked for raw movement (
+> 
+> [Relative mouse mode](Window-style-layout#section_category_window_style_cursor_relative)
+> ). In the relative mouse mode the delta is the raw movement of the device, and every mouse event carries the position where the mode started.
 
 ## <a name="subsection_category_window_events_handle_event_type_keyboard"></a> Keyboard events
 
@@ -140,15 +199,19 @@ Keyboard event data are stored in the [fplKeyboardEvent](fplKeyboardEvent-Struct
 
 You can either check for the original [fplKeyboardEvent::keyCode](fplKeyboardEvent-Struct-Reference#a3068faa09d1d669da0957e6e2c9c43c8) or use the [fplKeyboardEvent.mappedKey](fplKeyboardEvent-Struct-Reference#a6ef0959d9e38c6614910877c97ecd851) field - which is much easier and less error-prone.
 
+Every button event also has the physical key in [fplKeyboardEvent::scanCode](fplKeyboardEvent-Struct-Reference#a851b6e96e66b48eceb89405ba3efd01f), as PC scan code set 1. It does not depend on the keyboard layout and is the same on every platform: the key right of Tab is 0x10, which is Q on a US keyboard and A on a French one.
+
+Extended keys have the prefix 0xE0, like the right Ctrl (0xE01D) and the keypad Enter (0xE01C), and Pause is 0xE11D. Use it for everything that belongs to a place on the keyboard, like WASD movement or passing the keys on to a virtual machine.
+
 ```c
-switch (currentEvent..) {
-    case fplKeyboardEventType_KeyButton:
+switch (currentEvent.keyboard.) {
+    case :
     {
-         state = currentEvent..;
+         state = currentEvent.keyboard.buttonState;
 
         // ... Handle the key code
-        uint64_t keyCode = currentEvent..;
-        if (state >= fplButtonState_Pressed) {
+        uint64_t keyCode = currentEvent.keyboard.keyCode;
+        if (state >= ) {
             if (keyCode == 65 || keyCode == 97) {
                 // Letter A is held down
             }
@@ -157,29 +220,58 @@ switch (currentEvent..) {
         // or
 
         // ... handle the mapped key
-         mappedKey = currentEvent..;
-        if (state == fplButtonState_Released) {
+         mappedKey = currentEvent.keyboard.mappedKey;
+        if (state == ) {
             if (mappedKey == ) {
                 // F1 key pressed
             }
         }
     } break;
 
-    case fplKeyboardEventType_CharInput:
+    case :
     {
-        if(currentEvent.. > 0 && event.keyboard.keyCode < 0x10000) {
+        if(currentEvent.keyboard.keyCode > 0 && currentEvent.keyboard.keyCode < 0x10000) {
             // Handle character input
         }
     } break;
 }
 ```
 
+> **Note:** A key without a scan code (some multimedia keys, a key a program sent without one) reports zero. Alt+Print and Ctrl+Pause report the codes of Print (0xE037) and Pause, the keyboard sends its own codes for them, but it is the same key.
+
+\[X11\] The scan code comes from the Linux evdev key code, which the X server reports plus 8.
+
+Media and volume keys (
+> 
+> [fplKey_MediaPlayPause](Input-types-and-functions#gga9185f280678f06dd64a5d6d675a35a73a2b11b910712cbcd1f03cdbc8b3c0b50c)
+> ,
+> 
+> [fplKey_MediaNextTrack](Input-types-and-functions#gga9185f280678f06dd64a5d6d675a35a73a806edd78d27c228603408be5260f040c)
+> ,
+> 
+> [fplKey_VolumeUp](Input-types-and-functions#gga9185f280678f06dd64a5d6d675a35a73a605fc1155bb03d0e3df19aa56763091c)
+> , ...) only reach the window that has the focus. The desktop acts on them as well, a media player in the background may pause too.
+
+\[X11\] Desktops like KDE Plasma and GNOME grab the media and volume keys as global shortcuts, so the window never gets them as normal key events. FPL reads them from XInput2 raw key events while the window has the focus, they arrive anyway then. Without XInput2 2.1 or with FPL_NO_X11_XINPUT2 they only arrive when the desktop does not grab them.
+
+Every physical key has its own pressed state, even when it shares the key code with another one (like the left and right Shift or Enter and the keypad Enter on Win32). Holding both gives two presses and two releases, each with its own scan code.
+
+\[X11\] A dead key and the key that ends its composition (like ^ and then 1 on a German keyboard) give their button events like any other key, the composed text comes as one character input event.
+
+System shortcuts like Alt+Tab or the Super/Win key reach the window only while the keyboard is grabbed (
+> 
+> [Grabbing the keyboard](Window-style-layout#section_category_window_style_keyboard_grab)
+> ). Passing the keys on to a virtual machine is shown in
+> 
+> [Capturing keyboard and mouse for a virtual machine](Window-style-layout#section_category_window_style_input_capture)
+> .
+
 ## <a name="subsection_category_window_events_handle_event_type_gamepad"></a> Gamepad events
 
 Gamepad event data are stored in the [fplGamepadEvent](fplGamepadEvent-Struct-Reference) structure.
 
 ```c
-switch (currentEvent..) {
+switch (currentEvent.gamepad.) {
     case :
     {
         // New gamepad device connected
@@ -193,10 +285,10 @@ switch (currentEvent..) {
     case :
     {
         // State of one controller updated (Buttons, Movement, etc.)
-        if (absf(currentEvent..leftStickX) > 0) {
+        if (absf(currentEvent.gamepad.leftStickX) > 0) {
             // ... Handle horizontal movement on left stick
         }
-        if (currentEvent..actionX.isDown) {
+        if (currentEvent.gamepad.actionX.isDown) {
             // ... X-Button is held down
         }
     } break;
@@ -208,11 +300,11 @@ switch (currentEvent..) {
 Window event data are stored in the [fplWindowEvent](fplWindowEvent-Struct-Reference) structure.
 
 ```c
-switch (currentEvent..) {
+switch (currentEvent.window.) {
     case :
     {
-        uint32_t newWidth = currentEvent..width;
-        uint32_t newHeight = currentEvent..height;
+        uint32_t newWidth = currentEvent.window.width;
+        uint32_t newHeight = currentEvent.window.height;
         // ... Window was resized, handle it properly
     } break;
 
@@ -227,10 +319,13 @@ switch (currentEvent..) {
         // ... Do something when window was exposed
     } break;
 
-    case fplWindowEventType_DropSingleFile:
+    case :
     {
-        const char *filePath = ev.window.dropFiles.single.filePath;
-        // ... Do something when window got a single file dropped into it
+        // The paths are valid until the next fplWindowUpdate() or fplPollEvents(), copy them to keep them longer
+        for (size_t fileIndex = 0; fileIndex < currentEvent.window.dropFiles.fileCount; ++fileIndex) {
+            const char *filePath = currentEvent.window.dropFiles.files[fileIndex];
+            // ... Do something with a file that was dropped into the window
+        }
     } break;
 
     case :

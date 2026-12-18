@@ -59,7 +59,7 @@ A function definition for a callback for printing a log message.
 
 > **See also:** [Example: Log all errors to a custom logging function](Debug-Logging#subsection_category_logging_logging_example_custom)
 
-Definition at line [7010](final-platform-layer-h#l07010) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7706](final-platform-layer-h#l07706) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -86,7 +86,7 @@ An enumeration of log levels.
 | <a name="gga179c7abfe9998d9bc45f75feffeccd9fac4e88a33ed60c299ba19ae0ac6ccb23a"></a>fplLogLevel_First | First [fplLogLevel](#ga179c7abfe9998d9bc45f75feffeccd9f). |
 | <a name="gga179c7abfe9998d9bc45f75feffeccd9fa16f2f427bbd72ec5af76911c74a31db0"></a>fplLogLevel_Last | Last [fplLogLevel](#ga179c7abfe9998d9bc45f75feffeccd9f). |
 
-Definition at line [6976](final-platform-layer-h#l06976) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7672](final-platform-layer-h#l07672) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gada7be80d5fbd8f53c95d6263a6cf5f9e"></a>
 ## fplLogWriterFlags
@@ -102,10 +102,10 @@ An enumeration of log writer flags.
 | <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9ea9ad7b89e18cf24045b2f280336c59320"></a>fplLogWriterFlags_None | No appender flags. |
 | <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9eab35670eeedc9a2d680342fbeb71ebdc5"></a>fplLogWriterFlags_StandardConsole | Standard-Console output. |
 | <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9ea061be175f0c4493cb0858a7278f692e3"></a>fplLogWriterFlags_ErrorConsole | Error-Console output. |
-| <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9ea0872785bc8ff6c411d5319a5c5ad77a9"></a>fplLogWriterFlags_DebugOut | Debug output. |
+| <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9ea0872785bc8ff6c411d5319a5c5ad77a9"></a>fplLogWriterFlags_DebugOut | Debug output. Only Windows has a real one (OutputDebugString), on any other platform [fplDebugOut()](Assertion-Debug#ga04670a3054e1d837a3130da0b888899d) writes into the standard-console instead. |
 | <a name="ggada7be80d5fbd8f53c95d6263a6cf5f9ea5084cf4adda51a9f23d96df2213e5acf"></a>fplLogWriterFlags_Custom | Custom output. |
 
-Definition at line [7016](final-platform-layer-h#l07016) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7712](final-platform-layer-h#l07712) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

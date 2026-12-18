@@ -110,7 +110,7 @@ if ((, &settings)) {
     (surface != );
 
     // Get the VkInstance and VkSurfaceKHR
-    VkInstance instanceHandle = (VkInstance)surface->.instanceHandle;
+    VkInstance instanceHandle = (VkInstance)surface->.;
     VkSurfaceKHR surfaceHandle = (VkSurfaceKHR)surface->vulkan.surfaceKHR;
     (instanceHandle != VK_NULL_HANDLE);
     (surfaceHandle != VK_NULL_HANDLE);

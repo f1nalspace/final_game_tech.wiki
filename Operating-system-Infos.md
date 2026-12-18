@@ -6,6 +6,8 @@ This category contains functions for retrieving several operating system informa
 |---|---|
 | struct | [fplOSVersionInfos](fplOSVersionInfos-Struct-Reference)<br>Stores the version information for the operating system. [More...](fplOSVersionInfos-Struct-Reference#details) |
 | struct | [fplVersionInfo](fplVersionInfo-Struct-Reference)<br>Stores version information. [More...](fplVersionInfo-Struct-Reference#details) |
+| struct | [fplVersionInfo::\[struct\].version.parts](fplVersionInfo-struct-version-parts-Struct-Reference) |
+| union | [fplVersionInfo::\[union\].version](fplVersionInfo-union-version-Union-Reference) |
 
 ### <a name="define-members"></a> Macros
 
@@ -42,7 +44,7 @@ This category contains functions for retrieving several operating system informa
 
 Maximum number of digits in a single version-number part (excluding NUL).
 
-Definition at line [5456](final-platform-layer-h#l05456) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6050](final-platform-layer-h#l06050) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-typedef-members"></a>
 ## Typedef Documentation
@@ -56,7 +58,7 @@ typedef char fplVersionNumberPart[FPL_MAX_VERSION_PART_LENGTH+1]
 
 A type definition for mapping a part of a version number.
 
-Definition at line [5462](final-platform-layer-h#l05462) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6056](final-platform-layer-h#l06056) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

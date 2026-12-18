@@ -2,60 +2,29 @@ A structure containing event data for all event types (Window, Keyboard, Mouse, 
 
 `#include <final_platform_layer.h>`
 
+### <a name="nested-classes"></a> Data Structures
+
+| Type | Name |
+|---|---|
+| union | [\[union\].__unnamed0__](fplEvent-union-unnamed0-Union-Reference) |
+
 ### <a name="pub-attribs"></a> Data Fields
 
 | Type | Name |
 |---|---|
-| <a name="a13e66ae8ebda50adb2d9e70641b51496"></a> union { |  |
-| [fplGamepadEvent](fplGamepadEvent-Struct-Reference) [gamepad](#a8bbf3047cecd0a335c0f09386315fc55) | <br>Gamepad event data. [More...](#a8bbf3047cecd0a335c0f09386315fc55) |
-| [fplKeyboardEvent](fplKeyboardEvent-Struct-Reference) [keyboard](#a29d23ed09af5c0bce1d830da57fbdd35) | <br>Keyboard event data. [More...](#a29d23ed09af5c0bce1d830da57fbdd35) |
-| [fplMouseEvent](fplMouseEvent-Struct-Reference) [mouse](#a0df1e54e5c13041401df25bccdd7ca3c) | <br>Mouse event data. [More...](#a0df1e54e5c13041401df25bccdd7ca3c) |
-| [fplWindowEvent](fplWindowEvent-Struct-Reference) [window](#a41dd5959e93deb482abef5ba876bd81c) | <br>Window event data. [More...](#a41dd5959e93deb482abef5ba876bd81c) |
-| }; |  |
+| <a name="a13e66ae8ebda50adb2d9e70641b51496"></a> [union](fplEvent-union-unnamed0-Union-Reference) |  |
 | [fplEventType](Window-events#gacec7e6de96579b8bfcd84f8fecc1fb56) | [type](#a8d88ff7cfdc3f94204f388712da202d7)<br>Event type. |
+| [fplWindowHandle](fplWindowHandle-Struct-Reference) \* | [windowHandle](#acd0e2467912bd54a1c2f913a8e2fde18)<br>The window the event belongs to (see [fplWindowGetMain()](Window-functions-for-a-given-window#gae5f27cf23aa579f5525e4536b534d098)), null for events without a window like the gamepad events. Only compare it, it may belong to a window that does not exist anymore. |
 
 <a name="details"></a>
 ## Detailed Description
 
 A structure containing event data for all event types (Window, Keyboard, Mouse, etc.).
 
-Definition at line [9839](final-platform-layer-h#l09839) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11009](final-platform-layer-h#l11009) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
-
-<a name="a8bbf3047cecd0a335c0f09386315fc55"></a>
-## gamepad
-
-```c
-fplGamepadEvent fplEvent::gamepad
-```
-
-Gamepad event data.
-
-Definition at line [9850](final-platform-layer-h#l09850) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="a29d23ed09af5c0bce1d830da57fbdd35"></a>
-## keyboard
-
-```c
-fplKeyboardEvent fplEvent::keyboard
-```
-
-Keyboard event data.
-
-Definition at line [9846](final-platform-layer-h#l09846) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="a0df1e54e5c13041401df25bccdd7ca3c"></a>
-## mouse
-
-```c
-fplMouseEvent fplEvent::mouse
-```
-
-Mouse event data.
-
-Definition at line [9848](final-platform-layer-h#l09848) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a8d88ff7cfdc3f94204f388712da202d7"></a>
 ## type
@@ -66,18 +35,18 @@ fplEventType fplEvent::type
 
 Event type.
 
-Definition at line [9841](final-platform-layer-h#l09841) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11011](final-platform-layer-h#l11011) of file [final_platform_layer.h](final-platform-layer-h).
 
-<a name="a41dd5959e93deb482abef5ba876bd81c"></a>
-## window
+<a name="acd0e2467912bd54a1c2f913a8e2fde18"></a>
+## windowHandle
 
 ```c
-fplWindowEvent fplEvent::window
+fplWindowHandle* fplEvent::windowHandle
 ```
 
-Window event data.
+The window the event belongs to (see [fplWindowGetMain()](Window-functions-for-a-given-window#gae5f27cf23aa579f5525e4536b534d098)), null for events without a window like the gamepad events. Only compare it, it may belong to a window that does not exist anymore.
 
-Definition at line [9844](final-platform-layer-h#l09844) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11023](final-platform-layer-h#l11023) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

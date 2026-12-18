@@ -191,9 +191,9 @@ Matches the given string by the given wildcard and returns a boolean indicating 
 | Direction | Parameter | Description |
 |---|---|---|
 | \[in\] | source | The source string. |
-| \[in\] | wildcard | The wildcard string. |
+| \[in\] | wildcard | The wildcard string, \* matches zero or more characters and ? exactly one. |
 
-> **Returns:** Returns true when the source string matches the wildcard, false otherwise.
+> **Returns:** Returns true when the whole source string matches the wildcard, false otherwise.
 
 <a name="ga71b4568af27dff774e9ee403b691f713"></a>
 ## fplS32ToString()

@@ -19,9 +19,20 @@ Here is a list of all topics with brief descriptions:
 | [Logging](Logging) | This category contains functions and types for controlling logging output |
 | [Memory Macros](Memory-Macros) | This category contains memory configurations |
 | [Memory functions](Memory-functions) | This category contains functions for allocating/manipulating memory |
+| [Network ICMP (ping)](Network-ICMP-ping) | This category contains the ICMP echo request (ping) |
+| [Network IPv4](Network-IPv4) | This category contains the IPv4 address type and its functions |
+| [Network IPv6](Network-IPv6) | This category contains the IPv6 address type and its functions |
+| [Network TCP (stream sockets)](Network-TCP-stream-sockets) | This category contains the functions for connection-oriented stream sockets: TCP over IPv4/IPv6 and local stream sockets |
+| [Network UDP (datagram sockets)](Network-UDP-datagram-sockets) | This category contains the functions for connectionless datagram sockets: UDP over IPv4/IPv6 and local datagram sockets (POSIX only) |
+| [Network basics](Network-basics) | This category contains the result codes, address families and socket types that every other network category builds on |
+| [Network byte order conversion](Network-byte-order-conversion) | This category contains functions for converting values between the host byte order and the network byte order (big-endian) |
+| [Network endpoints and name resolution](Network-endpoints-and-name-resolution) | This category contains the endpoint type (an address with a port or the path of a local socket) and the name resolution |
+| [Network polling](Network-polling) | This category contains the function that waits for several sockets at once |
+| [Network sockets](Network-sockets) | This category contains the socket handle and the functions all socket types share: create, close, blocking mode, bind, options, endpoints, errors and shutdown |
 | [Operating system Infos](Operating-system-Infos) | This category contains functions for retrieving several operating system information such as version, name, etc |
 | [Path functions](Path-functions) | This category contains functions for retrieving and building paths |
 | [Platform functions](Platform-functions) | This category contains structures, enumerations and functions for initializing/releasing the platform |
+| [Process functions](Process-functions) | This category contains functions for starting and controlling child processes |
 | [Session Infos](Session-Infos) | This category contains functions for retrieving current session information, such as username, etc |
 | [Settings &amp; Configurations](Settings-Configurations) | This category contains global settings structures/enumerations and functions to initialize/set them |
 | [Storage class identifiers](Storage-class-identifiers) | This category contains storage class identifiers, such as static, extern, inline, etc |
@@ -31,3 +42,4 @@ Here is a list of all topics with brief descriptions:
 | [Video functions](Video-functions) | This category contains functions for retrieving or resizing the video buffer |
 | [Window events](Window-events) | This category contains types/functions for handling window events |
 | [Window functions](Window-functions) | This category contains functions for handling the window |
+| [Window functions for a given window](Window-functions-for-a-given-window) | This category contains the Multi variants of the window functions, they take the [fplWindowHandle](fplWindowHandle-Struct-Reference) of the window to work on |

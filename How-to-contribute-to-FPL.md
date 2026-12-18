@@ -24,7 +24,6 @@ This will help to pay the bills and motivate me to continue working on FPL. Than
 
 ## <a name="subsection_contribute_donate_needs"></a> What are the financial needs of FPL?
 
-- Maintaining the official webpage ([https://libfpl.org](https://libfpl.org))
 - Extending the Jetbrains CLion license
 - Buying hardware for developing and testing purposes (Computers, Soundcards, etc.)
 

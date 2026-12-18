@@ -2,6 +2,12 @@ Describes a single input device exposed by some backend. [More...](#details)
 
 `#include <final_platform_layer.h>`
 
+### <a name="nested-classes"></a> Data Structures
+
+| Type | Name |
+|---|---|
+| union | [\[union\].state](fplInputDevice-union-state-Union-Reference) |
+
 ### <a name="pub-attribs"></a> Data Fields
 
 | Type | Name |
@@ -13,18 +19,14 @@ Describes a single input device exposed by some backend. [More...](#details)
 | uint32_t | [index](#ad9a0c6e8fb84111f8001cc031bf9cae8)<br>Backend-local device index. |
 | char | [name](#a518baa7b8600db66bde9c7db9408979d) \[[FPL_MAX_INPUT_DEVICE_NAME](Input-types-and-functions#ga077c2d438fb8e27166383f209855f01c)\]<br>Display name of the device. |
 | [fplInputSourceType](Settings-Configurations#ga21669fd84cb010b7a08385106ca6d2d0) | [sourceType](#a800d3fb14dfab92a6685c2f8668803d4)<br>Source kind of the device (exactly one bit set). |
-| <a name="ac69d0f74a2320e1bdd6ee2f908dce0f4"></a> union { |  |
-| [fplGamepadState](fplGamepadState-Struct-Reference) [gamepad](#ad3560445d48ca1ae8162737ba92f06da) |  |
-| [fplKeyboardState](fplKeyboardState-Struct-Reference) [keyboard](#a051f42030e3ac9d46ddd3c33c14a3b2f) |  |
-| [fplMouseState](fplMouseState-Struct-Reference) [mouse](#a79a54dcbf00288f01229b34efd87ee00) |  |
-| } | **state**<br>Optional cached state, valid based on [sourceType](#a800d3fb14dfab92a6685c2f8668803d4). |
+| <a name="ac69d0f74a2320e1bdd6ee2f908dce0f4"></a> [union](fplInputDevice-union-state-Union-Reference) | **state**<br>Optional cached state, valid based on [sourceType](#a800d3fb14dfab92a6685c2f8668803d4). Only the DirectInput and Linux joystick backends fill it (gamepad), it is cleared otherwise. |
 
 <a name="details"></a>
 ## Detailed Description
 
 Describes a single input device exposed by some backend.
 
-Definition at line [9585](final-platform-layer-h#l09585) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10729](final-platform-layer-h#l10729) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -38,7 +40,7 @@ fplInputBackendType fplInputDevice::backend
 
 Backend that owns the device.
 
-Definition at line [9595](final-platform-layer-h#l09595) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10739](final-platform-layer-h#l10739) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a578e5849d5df2dbb943c93eb82b4f446"></a>
 ## connection
@@ -49,7 +51,7 @@ fplInputConnectionState fplInputDevice::connection
 
 Last known connection state.
 
-Definition at line [9599](final-platform-layer-h#l09599) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10743](final-platform-layer-h#l10743) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a36af2b88def9bd552da96400e7c2e607"></a>
 ## featureFlags
@@ -60,16 +62,7 @@ fplInputDeviceFeatureFlags fplInputDevice::featureFlags
 
 Capability flags of the device.
 
-Definition at line [9597](final-platform-layer-h#l09597) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="ad3560445d48ca1ae8162737ba92f06da"></a>
-## gamepad
-
-```c
-fplGamepadState fplInputDevice::gamepad
-```
-
-Definition at line [9604](final-platform-layer-h#l09604) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10741](final-platform-layer-h#l10741) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a3adba616964a1cb8b3d02aa9cc5eae98"></a>
 ## guid
@@ -80,7 +73,7 @@ fplInputDeviceGuid fplInputDevice::guid
 
 Stable globally unique identifier for the device.
 
-Definition at line [9587](final-platform-layer-h#l09587) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10731](final-platform-layer-h#l10731) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ad9a0c6e8fb84111f8001cc031bf9cae8"></a>
 ## index
@@ -91,25 +84,7 @@ uint32_t fplInputDevice::index
 
 Backend-local device index.
 
-Definition at line [9591](final-platform-layer-h#l09591) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="a051f42030e3ac9d46ddd3c33c14a3b2f"></a>
-## keyboard
-
-```c
-fplKeyboardState fplInputDevice::keyboard
-```
-
-Definition at line [9602](final-platform-layer-h#l09602) of file [final_platform_layer.h](final-platform-layer-h).
-
-<a name="a79a54dcbf00288f01229b34efd87ee00"></a>
-## mouse
-
-```c
-fplMouseState fplInputDevice::mouse
-```
-
-Definition at line [9603](final-platform-layer-h#l09603) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10735](final-platform-layer-h#l10735) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a518baa7b8600db66bde9c7db9408979d"></a>
 ## name
@@ -120,7 +95,7 @@ char fplInputDevice::name[FPL_MAX_INPUT_DEVICE_NAME]
 
 Display name of the device.
 
-Definition at line [9589](final-platform-layer-h#l09589) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10733](final-platform-layer-h#l10733) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a800d3fb14dfab92a6685c2f8668803d4"></a>
 ## sourceType
@@ -131,7 +106,7 @@ fplInputSourceType fplInputDevice::sourceType
 
 Source kind of the device (exactly one bit set).
 
-Definition at line [9593](final-platform-layer-h#l09593) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10737](final-platform-layer-h#l10737) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

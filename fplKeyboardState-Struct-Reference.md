@@ -15,7 +15,7 @@ A struct containing the full keyboard state. [More...](#details)
 
 A struct containing the full keyboard state.
 
-Definition at line [9100](final-platform-layer-h#l09100) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10240](final-platform-layer-h#l10240) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ fplButtonState fplKeyboardState::buttonStatesMapped[FPL_MAX_KEYBOARD_STATE_COUNT
 
 Mapped button states.
 
-Definition at line [9106](final-platform-layer-h#l09106) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10246](final-platform-layer-h#l10246) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ac2bbc5ece25a52d157877bd42c8911f8"></a>
 ## keyStatesRaw
@@ -40,7 +40,7 @@ fpl_b32 fplKeyboardState::keyStatesRaw[FPL_MAX_KEYBOARD_STATE_COUNT]
 
 Key states.
 
-Definition at line [9104](final-platform-layer-h#l09104) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10244](final-platform-layer-h#l10244) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab3fe0da0939a82dfe1e98ca66efb9fd6"></a>
 ## modifiers
@@ -51,7 +51,7 @@ fplKeyboardModifierFlags fplKeyboardState::modifiers
 
 Modifier flags.
 
-Definition at line [9102](final-platform-layer-h#l09102) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10242](final-platform-layer-h#l10242) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

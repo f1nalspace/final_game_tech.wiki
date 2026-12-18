@@ -14,7 +14,7 @@ Stores the requirements for the Vulkan video backend. [More...](#details)
 
 Stores the requirements for the Vulkan video backend.
 
-Definition at line [10346](final-platform-layer-h#l10346) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11914](final-platform-layer-h#l11914) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ uint32_t fplVideoRequirementsVulkan::instanceExtensionCount
 
 The number of required instance extensions.
 
-Definition at line [10350](final-platform-layer-h#l10350) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11918](final-platform-layer-h#l11918) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a67ca9f796afa4a586942a0dc46c45669"></a>
 ## instanceExtensions
@@ -39,7 +39,7 @@ const char* fplVideoRequirementsVulkan::instanceExtensions[2]
 
 The required instance extensions.
 
-Definition at line [10348](final-platform-layer-h#l10348) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [11916](final-platform-layer-h#l11916) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

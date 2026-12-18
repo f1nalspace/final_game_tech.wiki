@@ -13,7 +13,7 @@ A struct containing the full state for all gamepad devices. [More...](#details)
 
 A struct containing the full state for all gamepad devices.
 
-Definition at line [9350](final-platform-layer-h#l09350) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10492](final-platform-layer-h#l10492) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ fplGamepadState fplGamepadStates::deviceStates[FPL_MAX_GAMEPAD_STATE_COUNT]
 
 Device states.
 
-Definition at line [9352](final-platform-layer-h#l09352) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10494](final-platform-layer-h#l10494) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

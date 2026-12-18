@@ -14,7 +14,7 @@ Stores the semaphore handle structure. [More...](#details)
 
 Stores the semaphore handle structure.
 
-Definition at line [7456](final-platform-layer-h#l07456) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8572](final-platform-layer-h#l08572) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalSemaphoreHandle fplSemaphoreHandle::internalHandle
 
 The internal semaphore handle.
 
-Definition at line [7458](final-platform-layer-h#l07458) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8574](final-platform-layer-h#l08574) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aa7c92f35ae0f6ce9d4fba1c8ada7655b"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplSemaphoreHandle::isValid
 
 Is it valid.
 
-Definition at line [7460](final-platform-layer-h#l07460) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8576](final-platform-layer-h#l08576) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

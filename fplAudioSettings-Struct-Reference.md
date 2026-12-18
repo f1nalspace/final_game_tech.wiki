@@ -30,7 +30,7 @@ The [targetFormat](#a680d8f4252ee1cfd57c7b433f24313d0) field describes the desir
 5. Full fallback: rate, channels and type all relaxed.
 6. Backend-native: every backend is offered a blank format and may pick whatever its own internal default is (e.g. OSS uses /dev/dsp's reported capabilities). This is the very-last resort when no tier above produced a match.
 
-Definition at line [6461](final-platform-layer-h#l06461) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7102](final-platform-layer-h#l07102) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -44,7 +44,7 @@ fplAudioBackendType fplAudioSettings::backend
 
 The targeted backend.
 
-Definition at line [6473](final-platform-layer-h#l06473) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7114](final-platform-layer-h#l07114) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a90466243b315f6d9ea43b7bf2f23034a"></a>
 ## clientReadCallback
@@ -55,7 +55,7 @@ fpl_audio_client_read_callback* fplAudioSettings::clientReadCallback
 
 The callback for retrieving audio data from the client.
 
-Definition at line [6469](final-platform-layer-h#l06469) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7110](final-platform-layer-h#l07110) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a0ede19fdcd52a80d55865ca098f93d62"></a>
 ## clientUserData
@@ -66,7 +66,7 @@ void* fplAudioSettings::clientUserData
 
 User data pointer for client read callback.
 
-Definition at line [6471](final-platform-layer-h#l06471) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7112](final-platform-layer-h#l07112) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a92b7de4c2ecb5149c5636458b345c921"></a>
 ## manualLoad
@@ -77,7 +77,7 @@ fpl_b32 fplAudioSettings::manualLoad
 
 Manual loading the audio system by [fplAudioInit()](Audio-functions#ga1d4338cd2acf0927914a44279d51a830) and unload using [fplAudioRelease()](Audio-functions#ga72dd4eb3df0a0ce2a1028c75813b28c6).
 
-Definition at line [6479](final-platform-layer-h#l06479) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7120](final-platform-layer-h#l07120) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="af4adcd46dd33ff411656bdb7bd26300b"></a>
 ## specific
@@ -88,7 +88,7 @@ fplSpecificAudioSettings fplAudioSettings::specific
 
 Specific settings.
 
-Definition at line [6467](final-platform-layer-h#l06467) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7108](final-platform-layer-h#l07108) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a5a2ee5890f2da43b7477ac0aa45671a1"></a>
 ## startAuto
@@ -99,7 +99,7 @@ fpl_b32 fplAudioSettings::startAuto
 
 Start playing of audio samples after platform initialization automatically.
 
-Definition at line [6475](final-platform-layer-h#l06475) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7116](final-platform-layer-h#l07116) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9efc8059b1474ac169ab8d4b4d7ef774"></a>
 ## stopAuto
@@ -110,7 +110,7 @@ fpl_b32 fplAudioSettings::stopAuto
 
 Stop playing of audio samples before platform release automatically.
 
-Definition at line [6477](final-platform-layer-h#l06477) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7118](final-platform-layer-h#l07118) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a02c7bf8a5c8e455dbbb49f60a87a3c51"></a>
 ## targetDevice
@@ -121,7 +121,7 @@ fplAudioDeviceInfo fplAudioSettings::targetDevice
 
 The target device.
 
-Definition at line [6465](final-platform-layer-h#l06465) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7106](final-platform-layer-h#l07106) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a680d8f4252ee1cfd57c7b433f24313d0"></a>
 ## targetFormat
@@ -132,7 +132,7 @@ fplAudioFormat fplAudioSettings::targetFormat
 
 The target format.
 
-Definition at line [6463](final-platform-layer-h#l06463) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7104](final-platform-layer-h#l07104) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

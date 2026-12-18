@@ -69,7 +69,7 @@ This state contains the state of all the buttons (Left, Right, Middle) and the p
 if ((&mouseState)) {
     int mousePosX = mouseState.;
     int mousePosY = mouseState.;
-    if (mouseState.[] >= fplButtonState_Pressed) {
+    if (mouseState.[] >= ) {
         // Left mouse button down
     }
 }

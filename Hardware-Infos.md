@@ -6,7 +6,9 @@ This category contains functions for retrieving hardware information such as mem
 |---|---|
 | struct | [fplARMCPUCapabilities](fplARMCPUCapabilities-Struct-Reference)<br>Container storing the capabilities of an ARM CPU. [More...](fplARMCPUCapabilities-Struct-Reference#details) |
 | struct | [fplCPUCapabilities](fplCPUCapabilities-Struct-Reference)<br>Container storing the capabilities of a CPU. [More...](fplCPUCapabilities-Struct-Reference#details) |
+| union | [fplCPUCapabilities::\[union\].__unnamed0__](fplCPUCapabilities-union-unnamed0-Union-Reference) |
 | union | [fplCPUIDLeaf](fplCPUIDLeaf-Union-Reference)<br>Container representing the 4-registers for a CPU-Leaf (EAX, EBX, ECX, EDX). [More...](fplCPUIDLeaf-Union-Reference#details) |
+| struct | [fplCPUIDLeaf::\[struct\].__unnamed0__](fplCPUIDLeaf-struct-unnamed0-Struct-Reference) |
 | struct | [fplX86CPUCapabilities](fplX86CPUCapabilities-Struct-Reference)<br>Container storing the capabilities of an x86 CPU. [More...](fplX86CPUCapabilities-Struct-Reference#details) |
 
 ### <a name="enum-members"></a> Enumerations
@@ -58,7 +60,7 @@ An enumeration of architecture types.
 | <a name="gga986a48c00ecc1b8364552e0655f4a53aa76c04930953c2e1a8b7746e4b2e20ddd"></a>fplCPUArchType_First | First [fplCPUArchType](#ga986a48c00ecc1b8364552e0655f4a53a). |
 | <a name="gga986a48c00ecc1b8364552e0655f4a53aac1f9613f31c0e898cd836cd079eb736a"></a>fplCPUArchType_Last | Last [fplCPUArchType](#ga986a48c00ecc1b8364552e0655f4a53a). |
 
-Definition at line [5547](final-platform-layer-h#l05547) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6139](final-platform-layer-h#l06139) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gad4710b74944b08a2ee221a3496e8349a"></a>
 ## fplCPUCapabilitiesType
@@ -77,7 +79,7 @@ An enumeration of CPU types.
 | <a name="ggad4710b74944b08a2ee221a3496e8349aab0ec2467c459fef0854bcd5ef0f0d9f3"></a>fplCPUCapabilitiesType_First | First [fplCPUCapabilitiesType](#gad4710b74944b08a2ee221a3496e8349a). |
 | <a name="ggad4710b74944b08a2ee221a3496e8349aa29bee15011d859316e7281d5a8d46256"></a>fplCPUCapabilitiesType_Last | Last [fplCPUCapabilitiesType](#gad4710b74944b08a2ee221a3496e8349a). |
 
-Definition at line [5571](final-platform-layer-h#l05571) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6163](final-platform-layer-h#l06163) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

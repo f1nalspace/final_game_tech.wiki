@@ -93,10 +93,12 @@ Convenience wrappers [fplGetKeyboardDevices](Input-types-and-functions#gaf70109b
 
 # <a name="section_category_input_config_no_window"></a> Using input without a window
 
-When [fplInitFlags_Window](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da7879628f0f9baec9366b3cda11d7e16b) is not set (or [fplInputSettings::detachFromWindow](fplInputSettings-Struct-Reference#a02d0e3777d438d2f6d9c6db7fbc79035) is enabled), the keyboard and mouse backends initialize in detached mode:
+When [fplInitFlags_Window](Settings-Configurations#gga293c13e9c1e86f845da8815f01cc254da7879628f0f9baec9366b3cda11d7e16b) is not set (or [fplInputSettings::detachFromWindow](fplInputSettings-Struct-Reference#a02d0e3777d438d2f6d9c6db7fbc79035) is enabled), the keyboard and mouse backends initialize in detached mode and poll the global input state:
 
-- On Windows the Win32 backend creates a hidden HWND_MESSAGE window for raw input.
-- On Linux the X11 backend opens its own Display connection.
+- On Windows the Win32 backend polls the keys with GetAsyncKeyState() and the cursor with GetCursorPos() in screen coordinates. No raw input is registered. Only the raw key states ([fplKeyboardState::keyStatesRaw](fplKeyboardState-Struct-Reference#ac2bbc5ece25a52d157877bd42c8911f8)) and the modifiers are filled, the mapped button states stay released.
+- On Linux the X11 backend opens its own Display connection and polls the keys with XQueryKeymap() and the cursor relative to the root window with XQueryPointer().
+
+Without a window, keyboard and mouse are available by polling only ([fplPollKeyboardState](Input-types-and-functions#ga851f0ff6e1d610720448215ab8214415), [fplPollMouseState](Input-types-and-functions#ga40c1f514d32cd8738da11c44e77f4710)), there are no keyboard or mouse events. Events come from the gamepads only.
 
 The application is responsible for driving the subsystem each frame, since there is no window event loop. Either of the following works:
 
@@ -115,7 +117,7 @@ while (running) {
 }
 ```
 
-See the `FPL_ConsoleGamepad` demo for a complete `FPL_NO_WINDOW` example.
+See the `FPL_ConsoleInput` demo for a complete `FPL_NO_WINDOW` example.
 
 # <a name="section_category_input_config_param_gamepad_detection_frequency"></a> Controller detection frequency
 

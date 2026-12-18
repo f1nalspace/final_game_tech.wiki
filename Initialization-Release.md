@@ -73,6 +73,10 @@ Call [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383) 
 
 Call [fplPlatformRelease()](Platform-functions#gab7c4dbe38171030081703f71f777f9bd) when you are done. This will release all internal resources.
 
+All threads you created with [fplThreadCreate()](Threading-and-synchronizations-routines#ga983dbbdf5c5fa3a731402d7b7573690d) must have ended before, e.g. by [fplThreadWaitForAll()](Threading-and-synchronizations-routines#ga98b948cb3c83fdd50a89b76634bba3c1).
+
+Threads that still run are waited for up to one second, after that their thread slots are kept and not freed, and a warning is logged.
+
 ```c
 ();
 ```

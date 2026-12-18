@@ -10,7 +10,7 @@ This category contains several useful macro functions. [More...](#details)
 
 | Type | Name |
 |---|---|
-| #define | [FPL_NOT_IMPLEMENTED](#ga4d53ab9cdf56d440de4cb631dc5682ce)<br>Crashes the application via a null-pointer write. |
+| #define | [FPL_NOT_IMPLEMENTED](#ga4d53ab9cdf56d440de4cb631dc5682ce)<br>Stops the debugger and crashes the application. |
 | #define | [fplArrayCount](#gaae82828a7fd130efea547f92918d09a5)(arr)<br>Returns the element count from a static array. |
 | #define | [fplClearStruct](#gae341d91e1bf53d4c3f8161d3f9f63b1d)(ptr)<br>Clears the given struct pointer to zero. |
 | #define | [fplCopyStruct](#gaa746a22e1fdc6666968fc4869f882d7a)(src, dst)<br>Copies the given source struct into the destination struct. |
@@ -57,11 +57,11 @@ This category contains several useful macro functions.
 #define FPL_NOT_IMPLEMENTED
 ```
 
-Crashes the application via a null-pointer write.
+Stops the debugger and crashes the application.
 
 Marks code paths that are not implemented.
 
-Definition at line [3293](final-platform-layer-h#l03293) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3658](final-platform-layer-h#l03658) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaae82828a7fd130efea547f92918d09a5"></a>
 ## fplArrayCount
@@ -82,7 +82,7 @@ This should ideally produce a compile error when passing a pointer to it.
 
 > **Returns:** Element count.
 
-Definition at line [3513](final-platform-layer-h#l03513) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3878](final-platform-layer-h#l03878) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gae341d91e1bf53d4c3f8161d3f9f63b1d"></a>
 ## fplClearStruct
@@ -99,7 +99,7 @@ Clears the given struct pointer to zero.
 |---|---|---|
 | \[in\] | ptr | Pointer to the struct. |
 
-Definition at line [3486](final-platform-layer-h#l03486) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3851](final-platform-layer-h#l03851) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa746a22e1fdc6666968fc4869f882d7a"></a>
 ## fplCopyStruct
@@ -117,7 +117,7 @@ Copies the given source struct into the destination struct.
 | \[in\] | src | Source struct pointer. |
 | \[out\] | dst | Destination struct pointer. |
 
-Definition at line [3494](final-platform-layer-h#l03494) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3859](final-platform-layer-h#l03859) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga866a76b3d7512413b318b82e6b1ae7e6"></a>
 ## fplGetAlignedSize
@@ -137,7 +137,7 @@ Returns the given size, extended to satisfy the given alignment boundary.
 
 > **Returns:** Aligned size.
 
-Definition at line [3358](final-platform-layer-h#l03358) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3723](final-platform-layer-h#l03723) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gacb2e59506608484407d4595af4502ed4"></a>
 ## fplGetAlignmentOffset
@@ -157,7 +157,7 @@ Returns the offset for the value to satisfy the given alignment boundary.
 
 > **Returns:** Offset to satisfy the alignment boundary.
 
-Definition at line [3349](final-platform-layer-h#l03349) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3714](final-platform-layer-h#l03714) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga9c830376f54aff6b43de8186046a5723"></a>
 ## fplGetEndianess32
@@ -170,7 +170,7 @@ Returns the unsigned 32-bit integer value that represents the current platform e
 
 > **Returns:** Unsigned 32-bit integer endianness probe value.
 
-Definition at line [3479](final-platform-layer-h#l03479) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3844](final-platform-layer-h#l03844) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga0d963ecb71e89828502c0c61ccf13973"></a>
 ## fplGigaBytes
@@ -189,7 +189,7 @@ Returns the number of bytes for the given gigabytes.
 
 > **Returns:** Number of bytes.
 
-Definition at line [3408](final-platform-layer-h#l03408) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3773](final-platform-layer-h#l03773) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga6e987be8ed176e55bf75e8daf72ec960"></a>
 ## fplIsAligned
@@ -209,7 +209,7 @@ Returns true when the given pointer address is aligned to the given alignment.
 
 > **Returns:** True if the pointer is aligned, false otherwise.
 
-Definition at line [3367](final-platform-layer-h#l03367) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3732](final-platform-layer-h#l03732) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga5dd20223fd9ddd6e16e885da7d432322"></a>
 ## fplIsBigEndian
@@ -222,7 +222,7 @@ Gets a value indicating whether the current platform is big-endian or not.
 
 > **Returns:** Returns true if the platform is big-endian, false otherwise.
 
-Definition at line [3465](final-platform-layer-h#l03465) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3830](final-platform-layer-h#l03830) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga123440fcbca265c2360ccd2b71db8ccc"></a>
 ## fplIsBitSet
@@ -242,7 +242,7 @@ Returns true when the given value has the given bit set.
 
 > **Returns:** True if the bit is set, false otherwise.
 
-Definition at line [3384](final-platform-layer-h#l03384) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3749](final-platform-layer-h#l03749) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga8b9d0389253464767dde6dab50b79299"></a>
 ## fplIsLittleEndian
@@ -255,7 +255,7 @@ Gets a value indicating whether the current platform is little-endian or not.
 
 > **Returns:** Returns true if the platform is little-endian, false otherwise.
 
-Definition at line [3472](final-platform-layer-h#l03472) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3837](final-platform-layer-h#l03837) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga622f9580c54c8adcaaa641f0e3627184"></a>
 ## fplIsMaskSet
@@ -275,7 +275,7 @@ Returns true when the given mask is set in the value.
 
 > **Returns:** True if the mask is set, false otherwise.
 
-Definition at line [3425](final-platform-layer-h#l03425) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3790](final-platform-layer-h#l03790) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga0b7353a712b0309d0541567a386fa7bd"></a>
 ## fplIsPowerOfTwo
@@ -294,7 +294,7 @@ Returns true when the given value is a power of two.
 
 > **Returns:** True if the value is a power of two, false otherwise.
 
-Definition at line [3375](final-platform-layer-h#l03375) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3740](final-platform-layer-h#l03740) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga55f9076e6a150eb5f9d47333aa560a89"></a>
 ## fplKiloBytes
@@ -313,7 +313,7 @@ Returns the number of bytes for the given kilobytes.
 
 > **Returns:** Number of bytes.
 
-Definition at line [3392](final-platform-layer-h#l03392) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3757](final-platform-layer-h#l03757) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga38d26a9ba137a62bc19a8e9cc90f04d1"></a>
 ## fplMax
@@ -333,7 +333,7 @@ Returns the biggest value of A and B.
 
 > **Returns:** Biggest value.
 
-Definition at line [3540](final-platform-layer-h#l03540) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3905](final-platform-layer-h#l03905) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab8fc6f1faa8b36136a6fe3c49a9e0937"></a>
 ## fplMegaBytes
@@ -352,7 +352,7 @@ Returns the number of bytes for the given megabytes.
 
 > **Returns:** Number of bytes.
 
-Definition at line [3400](final-platform-layer-h#l03400) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3765](final-platform-layer-h#l03765) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga03ee39d20d4deae79089153b69364440"></a>
 ## fplMin
@@ -372,7 +372,7 @@ Returns the smallest value of A and B.
 
 > **Returns:** Smallest value.
 
-Definition at line [3531](final-platform-layer-h#l03531) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3896](final-platform-layer-h#l03896) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaefe0f68fda5563aa057f2fecc1901296"></a>
 ## fplOffsetOf
@@ -392,7 +392,7 @@ Returns the offset in bytes for the specified structure type and field name.
 
 > **Returns:** Offset in bytes.
 
-Definition at line [3522](final-platform-layer-h#l03522) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3887](final-platform-layer-h#l03887) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga05bbf248fbaff2ef125ee38285003072"></a>
 ## fplStackAllocate
@@ -413,7 +413,7 @@ Manually allocate the number of specified bytes of memory on the stack.
 
 > **Note:** Use this very carefully, as it may break stack memory!
 
-Definition at line [3555](final-platform-layer-h#l03555) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3920](final-platform-layer-h#l03920) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab1e2766762a88dfd8d0edac3c2456399"></a>
 ## fplStructField
@@ -434,7 +434,7 @@ Defines a single field in a struct.
 
 > **Returns:** The constructed field.
 
-Definition at line [3340](final-platform-layer-h#l03340) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3705](final-platform-layer-h#l03705) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gae0dac5cd6fe22fbb3c5bcc3995c86631"></a>
 ## fplStructInit
@@ -454,7 +454,7 @@ Initializes a struct by the given type.
 
 > **Returns:** The initialized struct command.
 
-Definition at line [3330](final-platform-layer-h#l03330) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3695](final-platform-layer-h#l03695) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga281ac99115f513be9d3adee5182f42f2"></a>
 ## fplStructSet
@@ -473,7 +473,7 @@ Overwrites the value of the given struct to a new value.
 | \[in\] | type | The identifier of the struct. |
 | \[in\] | value | The new value that is written to the struct reference. |
 
-Definition at line [3321](final-platform-layer-h#l03321) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3686](final-platform-layer-h#l03686) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa2716818bb412e621f13d2347fda2f8f"></a>
 ## fplTeraBytes
@@ -492,7 +492,7 @@ Returns the number of bytes for the given terabytes.
 
 > **Returns:** Number of bytes.
 
-Definition at line [3416](final-platform-layer-h#l03416) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3781](final-platform-layer-h#l03781) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa099a79def64aded809d64b6229da258"></a>
 ## fplZeroInit
@@ -505,7 +505,7 @@ Initializes a struct to zero.
 
 > **Returns:** The command that initializes a struct to zero, e.g. {0} or {}.
 
-Definition at line [3312](final-platform-layer-h#l03312) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3677](final-platform-layer-h#l03677) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -524,4 +524,4 @@ Sentinel values used to detect the byte order of the host platform at runtime.
 | <a name="gga3344df8a11da6a662f52e38701a0aa4eacec01c7ba5d81f9548a68dcb14e39ab7"></a>fplEndianessType_Little | Little-endian type. |
 | <a name="gga3344df8a11da6a662f52e38701a0aa4eab4b89224ff21bf62dc4dcf5402d3d359"></a>fplEndianessType_Big | Big-endian type. |
 
-Definition at line [3435](final-platform-layer-h#l03435) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3800](final-platform-layer-h#l03800) of file [final_platform_layer.h](final-platform-layer-h).

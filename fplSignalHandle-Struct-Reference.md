@@ -14,7 +14,7 @@ Stores the signal handle structure. [More...](#details)
 
 Stores the signal handle structure.
 
-Definition at line [7526](final-platform-layer-h#l07526) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8642](final-platform-layer-h#l08642) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalSignalHandle fplSignalHandle::internalHandle
 
 The internal signal handle.
 
-Definition at line [7528](final-platform-layer-h#l07528) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8644](final-platform-layer-h#l08644) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="affd30a49776cf64a940bd32ae5bad117"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplSignalHandle::isValid
 
 Is it valid.
 
-Definition at line [7530](final-platform-layer-h#l07530) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [8646](final-platform-layer-h#l08646) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

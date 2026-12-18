@@ -21,7 +21,7 @@ Stores audio format properties, such as type, sample rate, channels, etc. [More.
 
 Stores audio format properties, such as type, sample rate, channels, etc.
 
-Definition at line [6284](final-platform-layer-h#l06284) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6925](final-platform-layer-h#l06925) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -35,7 +35,7 @@ uint32_t fplAudioFormat::bufferSizeInFrames
 
 Buffer size in frames (uses default when zero, first choice).
 
-Definition at line [6288](final-platform-layer-h#l06288) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6929](final-platform-layer-h#l06929) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a60b0901e73c915924f3cff586c747f18"></a>
 ## bufferSizeInMilliseconds
@@ -46,7 +46,7 @@ uint32_t fplAudioFormat::bufferSizeInMilliseconds
 
 Buffer size in milliseconds (uses default when zero, second choice).
 
-Definition at line [6290](final-platform-layer-h#l06290) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6931](final-platform-layer-h#l06931) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a99361b2d9ab66bce9c268935526f0432"></a>
 ## channelLayout
@@ -57,7 +57,7 @@ fplAudioChannelLayout fplAudioFormat::channelLayout
 
 Audio channel layout (uses default when auto).
 
-Definition at line [6300](final-platform-layer-h#l06300) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6941](final-platform-layer-h#l06941) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a90722debcaa80ec94604fe337d5e6e21"></a>
 ## channels
@@ -68,7 +68,7 @@ uint16_t fplAudioFormat::channels
 
 Number of channels (uses default when zero).
 
-Definition at line [6292](final-platform-layer-h#l06292) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6933](final-platform-layer-h#l06933) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a75ffb93d42cc3d819ed8acd3cf7e538c"></a>
 ## defaultFields
@@ -79,7 +79,7 @@ fplAudioDefaultFields fplAudioFormat::defaultFields
 
 Audio default fields flags.
 
-Definition at line [6296](final-platform-layer-h#l06296) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6937](final-platform-layer-h#l06937) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a2bb1ddf0836560ff7c7a83595a9d7598"></a>
 ## mode
@@ -90,7 +90,7 @@ fplAudioMode fplAudioFormat::mode
 
 Audio mode.
 
-Definition at line [6302](final-platform-layer-h#l06302) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6943](final-platform-layer-h#l06943) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a737619232ddcbeeb76c1e51e868d356f"></a>
 ## periods
@@ -101,7 +101,7 @@ uint16_t fplAudioFormat::periods
 
 Number of periods (uses default when zero).
 
-Definition at line [6294](final-platform-layer-h#l06294) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6935](final-platform-layer-h#l06935) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ab92f6bb1d35ec6e13c5a8d4b00b41d13"></a>
 ## sampleRate
@@ -112,7 +112,7 @@ uint32_t fplAudioFormat::sampleRate
 
 Samples per second (uses default when zero).
 
-Definition at line [6286](final-platform-layer-h#l06286) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6927](final-platform-layer-h#l06927) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9c67aacde20c3c77b2680e64780da36c"></a>
 ## type
@@ -123,7 +123,7 @@ fplAudioFormatType fplAudioFormat::type
 
 Audio format (uses default when zero).
 
-Definition at line [6298](final-platform-layer-h#l06298) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6939](final-platform-layer-h#l06939) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

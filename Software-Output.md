@@ -83,8 +83,8 @@ while (()) {
      ev;
     while ((&ev)) {
         if (ev. == ) {
-            if (ev.. == ) {
-                 newRect = ComputeLetterbox(ev..width, ev..height, backBuffer->, backBuffer->); // ... Compute new rectangle here (Letterbox or something)
+            if (ev.window. == ) {
+                 newRect = ComputeLetterbox(ev.window.width, ev.window.height, backBuffer->, backBuffer->); // ... Compute new rectangle here (Letterbox or something)
                 backBuffer-> = newRect;
             }
         }

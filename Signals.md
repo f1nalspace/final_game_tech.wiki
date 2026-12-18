@@ -17,7 +17,7 @@ A Signal is a Kernel-Level object used to notify one or multiple waiting Threads
 
 It internally contains a Value which is either [fplSignalValue_Set](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61afa3e5c27f9c4c6748a224923559b2519) or [fplSignalValue_Unset](Threading-and-synchronizations-routines#gga158b7a27a364ecfb865eb4bdaef92a61a910c1187ccf618343f3dc4fc280e5c32).
 
-When this value gets changed, all Threads which wait on that Signal will wake up.
+When the Signal is set, one Thread that waits on it wakes up, and its wait resets the Signal again.
 
 They can be shared across process boundaries and may be used as standalone locks to shared data, but the number of Signals is limited by the OS that can be allocated at a time.
 
@@ -142,7 +142,7 @@ MyCustomStruct *customSignals; // Struct array already initialized
 
 # <a name="section_category_threading_signals_set"></a> Setting a Signal
 
-Call [fplSignalSet()](Threading-and-synchronizations-routines#ga3bc44f4f9fb1aa352d529d9e1473bc89) with a pointer to [fplSignalHandle](fplSignalHandle-Struct-Reference) as an argument, to set a Signal and wakeup all waiting Threads.
+Call [fplSignalSet()](Threading-and-synchronizations-routines#ga3bc44f4f9fb1aa352d529d9e1473bc89) with a pointer to [fplSignalHandle](fplSignalHandle-Struct-Reference) as an argument, to set a Signal and wake up one waiting Thread.
 
 > **Note:** Unlike
 > 

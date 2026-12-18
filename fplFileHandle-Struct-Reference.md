@@ -14,7 +14,7 @@ The file handle structure. [More...](#details)
 
 The file handle structure.
 
-Definition at line [8103](final-platform-layer-h#l08103) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9231](final-platform-layer-h#l09231) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalFileHandle fplFileHandle::internalHandle
 
 Internal file handle.
 
-Definition at line [8105](final-platform-layer-h#l08105) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9233](final-platform-layer-h#l09233) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ae2c7a76425fef78c5334167e00f00fc5"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplFileHandle::isValid
 
 File opened successfully.
 
-Definition at line [8107](final-platform-layer-h#l08107) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9235](final-platform-layer-h#l09235) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

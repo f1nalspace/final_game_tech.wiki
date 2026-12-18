@@ -13,7 +13,7 @@ Bitmask of enabled [fplInputBackendType](Settings-Configurations#gac79f2e90e5507
 
 Bitmask of enabled [fplInputBackendType](Settings-Configurations#gac79f2e90e55071ee79ac90fe8e4cf849) values.
 
-Definition at line [6758](final-platform-layer-h#l06758) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7441](final-platform-layer-h#l07441) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ uint32_t fplInputBackendMask::bits
 
 One bit per [fplInputBackendType](Settings-Configurations#gac79f2e90e55071ee79ac90fe8e4cf849) value. Bits for unsupported backends are silently ignored at init time.
 
-Definition at line [6760](final-platform-layer-h#l06760) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7443](final-platform-layer-h#l07443) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

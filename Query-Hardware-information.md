@@ -69,7 +69,7 @@ Use the [fplCPUGetCapabilities()](Hardware-Infos#gac3e17bffe48c3ec8febb0d84866a6
 ```c
  caps = ;
 if ((&caps)) {
-    if (caps..) {
+    if (caps.x86.hasSSE2) {
         // Do something when the x86 CPU supports SSE2 - this should be true, on most modern x86 CPUs.
     }
 }

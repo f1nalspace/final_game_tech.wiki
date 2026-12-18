@@ -13,7 +13,7 @@ A 128-bit identifier uniquely identifying an input device across backends. [More
 
 A 128-bit identifier uniquely identifying an input device across backends.
 
-Definition at line [9546](final-platform-layer-h#l09546) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10690](final-platform-layer-h#l10690) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ uint8_t fplInputDeviceGuid::bytes[16]
 
 Raw bytes of the GUID.
 
-Definition at line [9548](final-platform-layer-h#l09548) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10692](final-platform-layer-h#l10692) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

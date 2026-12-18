@@ -14,7 +14,7 @@ Stores the size of a window. [More...](#details)
 
 Stores the size of a window.
 
-Definition at line [6555](final-platform-layer-h#l06555) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7196](final-platform-layer-h#l07196) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ uint32_t fplWindowSize::height
 
 Height in screen coordinates.
 
-Definition at line [6559](final-platform-layer-h#l06559) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7200](final-platform-layer-h#l07200) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="aab3ec36cbe80e7f85225c7127458a1ee"></a>
 ## width
@@ -39,7 +39,7 @@ uint32_t fplWindowSize::width
 
 Width in screen coordinates.
 
-Definition at line [6557](final-platform-layer-h#l06557) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7198](final-platform-layer-h#l07198) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -124,4 +124,9 @@ Releases the resources allocated by the platform layer.
 > [fplPlatformInit()](#ga363c31ec4f04f13db0590ecf60581383)
 > was successful.
 
+All threads created by
+> 
+> [fplThreadCreate()](Threading-and-synchronizations-routines#ga983dbbdf5c5fa3a731402d7b7573690d)
+> must have ended before. Threads that still run are waited for up to one second, after that their thread slots are kept and not freed, and a warning is logged.
+
 > **See also:** [Releasing the Platform](Initialization-Release#section_category_initialization_release)

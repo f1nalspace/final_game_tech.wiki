@@ -16,7 +16,7 @@ A complete mapping of raw device inputs onto FPL's logical gamepad layout. [More
 
 A complete mapping of raw device inputs onto FPL's logical gamepad layout.
 
-Definition at line [9454](final-platform-layer-h#l09454) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10598](final-platform-layer-h#l10598) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ fplGamepadInputBinding fplGamepadMapping::axes[fplGamepadAxisType_Count]
 
 Bindings for the analog axis slots, indexed by [fplGamepadAxisType](Input-types-and-functions#ga7c042cb9a30bb62302c3944ea2dbae45).
 
-Definition at line [9460](final-platform-layer-h#l09460) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10604](final-platform-layer-h#l10604) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a087605485df99f998908fea859498a83"></a>
 ## buttons
@@ -41,7 +41,7 @@ fplGamepadInputBinding fplGamepadMapping::buttons[FPL_GAMEPAD_BUTTON_COUNT]
 
 Bindings for the digital button slots, indexed by [fplGamepadButtonType](Input-types-and-functions#ga9c22becb588a1afe57d40a81b84fba05).
 
-Definition at line [9458](final-platform-layer-h#l09458) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10602](final-platform-layer-h#l10602) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a88ea8a5b8b6a82611f3f89bbae54c6b6"></a>
 ## guid
@@ -52,7 +52,7 @@ fplGamepadGuid fplGamepadMapping::guid
 
 Raw 16-byte device GUID, indexed identically across backends to allow lookup.
 
-Definition at line [9456](final-platform-layer-h#l09456) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10600](final-platform-layer-h#l10600) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="acbed20f2c7906fc8e3be5572e9362bd1"></a>
 ## platform
@@ -63,7 +63,7 @@ fplGamepadPlatform fplGamepadMapping::platform
 
 Platform the mapping was authored for.
 
-Definition at line [9462](final-platform-layer-h#l09462) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10606](final-platform-layer-h#l10606) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

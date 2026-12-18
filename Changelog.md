@@ -1,3 +1,311 @@
+## v1.1.0
+
+### Overview
+
+- New process API for starting and controlling child processes and scripts (fplProcess\*)
+- New network API: sockets over IPv4, IPv6 and local paths, TCP, UDP, polling, name resolution and ping (fplNetwork\*)
+- Proper X11 input handling
+- UTF8 decode and encode is now culture-invariant
+- The clipboard has no size limit anymore, in neither direction
+- A window can start hidden, minimized, maximized or in fullscreen, and can be hidden and shown at runtime
+- Additional windows next to the main window, with Multi variants of the window functions and video in every window
+- Keyboard grab, mouse grab, cursor warp and a relative mouse mode with raw deltas, for games and virtual machine displays
+- Physical key codes (scan codes), the horizontal mouse wheel, the side mouse buttons on X11 and mouse enter/leave events
+- Exact refresh rates and the current mode of a display, under XWayland from DRM/KMS
+- Windows XP support
+- The number of threads is no longer limited by a fixed array
+- Several bugfixes
+
+### Breaking Changes
+
+- Changed: Renamed fplGetClipboardText() to [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) and fplSetClipboardText() to [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae), so the clipboard comes first in the name and the verb after it
+- Changed: fplClipboardGetText is now returning the total number of characters required or returns zero on errors and takes a size_t as the destination length
+- Changed: \[X11\] Builds with FPL_NO_RUNTIME_LINKING need libXi now (-lXi) for the relative mouse mode and the media keys, define FPL_NO_X11_XINPUT2 to build without it
+- Changed: \[X11\] Builds with FPL_NO_RUNTIME_LINKING need libdrm now (-ldrm) for the display modes under XWayland, define FPL_NO_X11_DRM to build without it
+- Changed: \[Vulkan\] [fplVideoSurfaceVulkan.surfaceKHR](fplVideoSurfaceVulkan-Struct-Reference#adf2e5d4e29025d8b92ce922fc57e1c88) is a uint64_t instead of a pointer, because VkSurfaceKHR is 64-bit on every platform
+- Changed: \[Win32\] The implementation includes winsock2.h, a windows.h without WIN32_LEAN_AND_MEAN in front of it needs FPL_NO_NETWORK
+- Changed: \[Win32\] Builds with FPL_NO_RUNTIME_LINKING need ws2_32 and iphlpapi now (-lws2_32 -liphlpapi) for the network, define FPL_NO_NETWORK to build without it
+- Removed: \[Win32\] Field ticks of fplTimestamp.win32, timestamps always use the performance counter
+
+### Details
+
+#### Core
+
+- New: Added function [fplGetVersion()](Storage-class-identifiers#ga0a0ef1b721bc6f22993f2c645d5dc00d) and the defines FPL_VERSION_MAJOR, FPL_VERSION_MINOR, FPL_VERSION_PATCH and FPL_VERSION_STRING
+- New: Added define FPL_MULTI_TRANSLATION_UNIT that switches fpl_extern_inline from "extern inline" to "static inline"
+- Fixed: [fplAlwaysAssert()](Assertion-Debug#ga63102ad9913c00f34ea320cab6f0a162), FPL_NOT_IMPLEMENTED and the assertions without the C assert were removed by Clang, they trap now
+- Fixed: FPL_CRASH_ON_ERROR crashed on warnings and infos, but never on critical errors
+- Fixed: \[POSIX\] Every log line was written twice, because the default log writers use the debug output in addition to the console and [fplDebugOut()](Assertion-Debug#ga04670a3054e1d837a3130da0b888899d) writes into the console on every platform but Windows - the default writers only use the debug output on Windows now
+- Fixed: FPL_LOG_MULTIPLE_WRITERS did not compile anymore, the default settings still wrote the field logToError that was removed from [fplLogWriterConsole](fplLogWriterConsole-Struct-Reference) (the error console is selected by fplLogWriterFlags_ErrorConsole)
+- Fixed: FPL_LOG_MULTIPLE_WRITERS read past the writers for trace messages, added field traceWriter to [fplLogSettings](fplLogSettings-Struct-Reference)
+- New\[#192\]: Added struct [fplLocaleSettings](fplLocaleSettings-Struct-Reference) and the field locale to [fplSettings](fplSettings-Struct-Reference), which control how strings are formatted based on user locales
+- Fixed\[#192\]: fplStringFormat\* was not invariant, resulting in 1,54 vs 1.54
+- Improved: \[POSIX\] fplWideStringToUTF8String / fplUTF8StringToWideString are now locale independent (manual UTF-8 encode/decode) instead of using the locale dependent mbrtowc / wcrtomb which failed under the "C" locale
+- Fixed: [fplIsStringMatchWildcard()](String-functions#gaf7838a36f52c0eab99fb9e7ba58539b9) did not backtrack ("a.b.txt" missed "\*.txt") and matched prefixes ("abc" matched "a")
+- Fixed: Memory macros tripped a false -Wstringop-overflow by computing the byte tail from a mask instead of a running counter
+- Fixed: FPL__MEM_MASK_16 was 0x0000000 (zero) instead of 0x1
+- Fixed: fplMemoryCopy, fplMemorySet and fplMemoryClear read and wrote 16/32/64 bit words at unaligned addresses, because the word size was picked by the size alone and not by the alignment of the addresses - undefined behavior (reported by UBSan) that can fault on CPUs with strict alignment such as ARM32
+- Fixed: fplMemoryCopy, fplMemorySet and fplMemoryClear produced wrong code with GCC -O3 (strict aliasing)
+- Fixed: fplMemorySet and fplMemoryClear called memset with FPL_NO_CRT
+- Changed: fplMemoryCopy, fplMemorySet and fplMemoryClear use memcpy/memset with the C-Runtime, the memory macros only with FPL_NO_CRT or FPL_FORCE_MEMORY_MACROS, FPL_NO_MEMORY_MACROS has no effect anymore
+- Fixed: [fplMemoryAlignedAllocate()](Memory-functions#gad9b4dd8af82117eba625e882362658e7) rejected an alignment of 1, accepted alignments that are no power of two, overflowed for huge sizes and wrote into a failed allocation
+- Fixed: \[POSIX\] [fplMemoryAllocate()](Memory-functions#ga6cba67b0ebe05c7abc634e5dcdb94228) wrote into a failed allocation and overflowed for huge sizes
+- Changed: \[POSIX\] A library candidate that cannot be loaded (e.g. libpthread.so before libpthread.so.0) is logged as info ("Unable to load library") instead of a warning, and no longer pushed as an error - only when no candidate at all can be loaded, the caller reports an error
+- Fixed: \[GLX\] The success log line after loading the GLX api was empty, because of a stray comma in the log call
+- New: Added fields hasAVX512BW, hasAVX512VL and hasAVX512VBMI to [fplX86CPUCapabilities](fplX86CPUCapabilities-Struct-Reference), detected from CPUID leaf 7 behind the same XCR0 check as hasAVX512
+- Fixed: [fplX86CPUCapabilities.hasEM64T](fplX86CPUCapabilities-Struct-Reference#a763bcc64352f3c9de23093784f75d290) read bit 29 of CPUID leaf 1 (thermal monitor) instead of the long mode bit of the extended leaf 0x80000001, so it was always false on AMD CPUs
+- Fixed: [fplCPUID()](Hardware-Infos#gaeafff5155a0e9ca4c338b6407c011b7e), [fplCPUGetCapabilities()](Hardware-Infos#gac3e17bffe48c3ec8febb0d84866a66b5) and [fplSetDefaultGamepadSettings()](Settings-Configurations#gac1e063fed40cb3ce80f882ab7a54c12f) crashed on a null pointer
+- Changed: \[Win32\] Windows XP is the minimum now, functions of Windows Vista or higher are loaded at runtime
+- New: \[Win32\] [fplMillisecondsQuery()](Timing-functions#gaed9c083aa1a30ae63c557e076e978a28) handles the GetTickCount() wraparound on Windows XP
+- New: \[Win32\] fplLocaleFormat_ISO639 works on Windows XP
+- Fixed: \[Win32\] [fplGetSystemLocale()](Localization-functions#gaf450349b19173115683fb0b6ca611edd), [fplGetUserLocale()](Localization-functions#gac0100ca1ec427ce4eb57f43588dd7439) and [fplGetInputLocale()](Localization-functions#ga9199cdfb6fbee37b34eb8db6098d63dc) read an uninitialized buffer on failure
+- Fixed: \[Win32\] [fplTimestampElapsed()](Timing-functions#ga9964f0320cfe60f005ce3bc1b82e3f3b) returned the system uptime for timestamps taken before and after [fplPlatformInit()](Platform-functions#ga363c31ec4f04f13db0590ecf60581383)
+- Fixed: [fplTimestampElapsed()](Timing-functions#ga9964f0320cfe60f005ce3bc1b82e3f3b) returned a huge value instead of a negative one when finish was taken before start
+- Fixed: \[MinGW\] fpl_force_inline links with -O0, CPUID/XCR0/RDTSC work and the GCC warning pragmas apply
+- Changed: \[MinGW\] fplAlignAs and fplMinAlignment take effect, aligned structs can change their layout
+- Changed: Unused arguments and variables are marked with the internal macro FPL__UNUSED() instead of a (void) cast
+
+#### Process
+
+- New: Added function [fplProcessStart()](Process-functions#ga29aee2274bc4d7e0bf6405bb4fd88fb8) that starts a child process or a script, controlled by one [fplProcessContext](fplProcessContext-Struct-Reference)
+- New: Added function [fplProcessWait()](Process-functions#ga1871c781bfa323e58238e85d131340e7) that waits for a process with a timeout, while the redirected streams are pumped
+- New: Added function [fplProcessUpdate()](Process-functions#ga018b40b4d4d3e509ee96e1c45534f48b) that pumps the redirected streams of a process without blocking
+- New: Added function [fplProcessIsRunning()](Process-functions#ga1760c1ab5049b72be675d23e2207971e) that checks the state of a process without blocking
+- New: Added function [fplProcessTryGetExitCode()](Process-functions#ga5a4c33b5d3ee16953fae2151079dd545) that gets the exit code of an already exited process
+- New: Added function [fplProcessWriteInput()](Process-functions#ga6b59d78ce84b76c5942d259f84368435) that writes into the standard-input of a running process
+- New: Added function [fplProcessCloseInput()](Process-functions#ga00b313362ddef2f8cdb850aa8262a95d) that gives a running process the end-of-file on its standard-input
+- New: Added function [fplProcessRequestStop()](Process-functions#gaec9235745bdf7d92707123590a355750) that asks a process to stop gracefully
+- New: Added function [fplProcessStop()](Process-functions#ga5420235f54394865d0a85615b2c5e0cb) that stops a process forcefully
+- New: Added function [fplProcessClose()](Process-functions#ga33693f7c2569a4c39fe19b0cd21f74d0) that releases a process handle and all its resources
+- New: Added function [fplProcessFreeResult()](Process-functions#gae4c9cd46e8d4b2c41875d7ee6a0bd23f) that releases the captured buffers of a [fplProcessResult](fplProcessResult-Struct-Reference)
+- New: Added function [fplProcessGetCurrentId()](Process-functions#gab8177d37ee8c1f7e84b238eee4ba90b3) that returns the id of the own process
+- New: Added struct [fplProcessContext](fplProcessContext-Struct-Reference) that stores every start parameter for [fplProcessStart()](Process-functions#ga29aee2274bc4d7e0bf6405bb4fd88fb8)
+- New: Added struct [fplProcessHandle](fplProcessHandle-Struct-Reference), struct [fplProcessResult](fplProcessResult-Struct-Reference) and struct [fplProcessBuffer](fplProcessBuffer-Struct-Reference)
+- New: Added enum [fplProcessResultType](Process-functions#ga05e5eee86724cb3ab6f3a80988291e74), [fplProcessFlags](Process-functions#ga8e53070a817e98f76c346e438c418dfb), [fplProcessCaptureFlags](Process-functions#ga3d525167e125d704e1704a6deef4ebef), [fplProcessInputMode](Process-functions#ga3896b8ad8c70f9ebc374031c5d108a46), [fplProcessShellMode](Process-functions#ga73f23ec83256ffc38bfb8782237dc7dd) and [fplProcessStreamType](Process-functions#gac19e35adbcddda067e37d74ce21a4b53)
+- New: Added typedef [fpl_process_output_callback](Process-functions#ga23759dcdecd8b6c96955a50853c90304) and [fpl_process_input_callback](Process-functions#ga91efb56dcb49f883bcdd60c7c4599e5a) with the macros FPL_FUNC_PROCESS_OUTPUT and FPL_FUNC_PROCESS_INPUT
+- New: The standard-output/error of a child can be captured into buffers, pushed into a callback or both, separated or merged, with an optional capture limit and optional line buffering
+- New: The standard-input of a child can be inherited, closed immediately, filled from a text, pulled from a callback or written by the caller while the process runs
+- New: Scripts and whole command lines can be started through the default shell (ComSpec/cmd.exe or /bin/sh) or through a named interpreter
+- New: Process creation flags for waiting, treating a non-zero exit code as an error, hiding the console window, detaching the child, stopping the whole process tree and killing the child when the own process exits
+- New: Added flag fplProcessFlags_NoTerminal that starts a child without a controlling terminal, so a password or host key prompt on /dev/tty fails at once instead of hanging in the terminal the application was started from - \[POSIX\] a session of its own through setsid(), without detaching the child otherwise, \[Win32\] no effect
+- Changed: \[Win32\] On Windows XP a child inherits every inheritable handle, the handle list needs Windows Vista
+
+#### Network
+
+- New: Added init flag fplInitFlags_Network, which is part of fplInitFlags_All
+- New: Added define FPL_NO_NETWORK that removes the network subsystem
+- New: Added result fplPlatformResultType_FailedNetwork
+- New: Added function [fplNetworkGetResultName()](Network-basics#ga909df6465f58ea742d96a5dc50155cb6)
+- New: Added function [fplNetworkGetLastNativeError()](Network-basics#gad1a588608cc9bf9aeba5c4ee803868d6)
+- New: Added functions fplNetworkHostToNetU16/U32/U64() and fplNetworkNetToHostU16/U32/U64()
+- New: Added functions [fplNetworkMakeAddressIPv4()](Network-IPv4#ga608a8a575ca249cdfac00ea56639ac56), fplNetworkMakeAddressIPv4Any/Loopback/Broadcast(), [fplNetworkParseAddressIPv4()](Network-IPv4#gaf49b6a38a294fb860ca44e3d23d3f49f) and [fplNetworkFormatAddressIPv4()](Network-IPv4#ga5ad4a82d2aec5574e42b30a1930f0513)
+- New: Added functions [fplNetworkMakeAddressIPv6()](Network-IPv6#gaa9fd739ac41c8339ead8d435930def46), fplNetworkMakeAddressIPv6Any/Loopback/MappedIPv4(), [fplNetworkTryGetMappedIPv4()](Network-IPv6#ga0b80209a7d0588bb5c70484e71b5e414), [fplNetworkParseAddressIPv6()](Network-IPv6#ga28764b719f016c4d3466ef335d6994a4) and [fplNetworkFormatAddressIPv6()](Network-IPv6#ga6247a008f902d3bb0b85541340abecab)
+- New: Added functions fplNetworkMakeEndpointIPv4/IPv6/Local(), [fplNetworkParseEndpoint()](Network-endpoints-and-name-resolution#ga285bd0c09bd93213d34f43a736b12721), [fplNetworkFormatEndpoint()](Network-endpoints-and-name-resolution#gab3a93303772f1a75a8b67cee2306a88d) and [fplNetworkIsEndpointEqual()](Network-endpoints-and-name-resolution#ga3c419f463490727eeb5fa6a9b37ef436)
+- New: Added sockets, polling, name resolution and ping: fplNetworkSocket\*(), [fplNetworkPoll()](Network-polling#ga2fe4964f9bce3d7f45940db0cd4d14f7), [fplNetworkResolve()](Network-endpoints-and-name-resolution#ga50db770afea97aabab89dc43eeeb4fd7) and [fplNetworkPing()](Network-ICMP-ping#ga99e20d9b973fa95a31749225f1affe2b)
+- New: Added struct [fplNetworkSocket](fplNetworkSocket-Struct-Reference), [fplNetworkEndpoint](fplNetworkEndpoint-Struct-Reference), [fplNetworkResolveHints](fplNetworkResolveHints-Struct-Reference), [fplNetworkPollEntry](fplNetworkPollEntry-Struct-Reference) and [fplNetworkPingResult](fplNetworkPingResult-Struct-Reference)
+- New: Added union [fplNetworkAddressIPv4](fplNetworkAddressIPv4-Union-Reference) and [fplNetworkAddressIPv6](fplNetworkAddressIPv6-Union-Reference)
+- New: Added enum [fplNetworkResult](Network-basics#ga15a23a1dc497f9378be3dfcd57713a54), [fplNetworkAddressFamily](Network-basics#gae27d3e673a5d721a82e93fc824e53394), [fplNetworkSocketType](Network-basics#ga43cc6906cbac5639d2b64809d8a64f1f), [fplNetworkSocketFlags](Network-sockets#ga8e358429af24c125c519546dba9d8367), [fplNetworkSocketOption](Network-sockets#ga87cb8896f6091b6f8c972b1486cf10c3), [fplNetworkShutdownMode](Network-sockets#gae3c6389b230e3cde0f9d5412a168e204), [fplNetworkReceiveFlags](Network-sockets#gad14f9573fe407d2bd342952aa60b51ea), [fplNetworkPollFlags](Network-polling#ga9b364ddcbd48930fd847a0425275c780) and [fplNetworkResolveFlags](Network-endpoints-and-name-resolution#gaf5e3c95f492207ee6f1f2a5d88a2bf94)
+
+#### Threading
+
+- New: Added function [fplGetTotalThreadCount()](Threading-and-synchronizations-routines#ga67d2bc4aa01c321af800b3ecae60e699) that returns the number of thread slots currently managed by the bucket system
+- Changed: Internal thread storage is no longer a fixed array of FPL_MAX_THREAD_COUNT, threads are stored in a growable bucket list so the number of live threads is bounded only by OS/process limits (FPL_MAX_THREAD_COUNT is now the per-bucket capacity)
+- New: Added macro FPL_MAX_THREAD_WAIT_COUNT for the per-call limit of fplThreadWaitForAll/Any (the thread wait helpers no longer reuse FPL_MAX_THREAD_COUNT which is now only the storage bucket size)
+- Changed: Renamed macro FPL_MAX_SIGNAL_COUNT to FPL_MAX_SIGNAL_WAIT_COUNT, since signals are caller-owned and never stored by the library the value only ever bounded a single fplSignalWaitForAll/Any call (FPL_MAX_SIGNAL_COUNT is kept as a deprecated alias)
+- Fixed: Two concurrent fplThreadCreate calls could be handed the same thread slot, the free slot is now found and reserved atomically under a lock
+- Fixed: \[Win32\] A failed CreateThread leaked its reserved thread slot (it was never reset to Stopped)
+- Fixed: fplThreadWaitForOne waited on the native thread handle, which a thread closes/frees itself when it ends - the wait now runs on the thread state, like fplThreadWaitForAll/Any always did
+- Fixed: A thread wait could return as soon as the slot was reused by another thread; the slot identifier is cleared on reservation and checked by every wait
+- Fixed: \[POSIX\] Two threads could join the very same pthread and hang forever, because a thread slot was marked free before its pthread was joined and the waiter read the handle out of the slot after that
+- Fixed: \[POSIX\] Threads were created joinable but never joined once the slot was recycled, which leaked the thread descriptor and let pthread identifiers be reused - threads are created detached now
+- Fixed: \[Win32\] fplThreadWaitForOne could wait on an already closed thread handle, or on a completely different thread when the slot was handed out again
+- Fixed: \[POSIX\] fplThreadWaitForAll/Any returned false when every thread was already stopped before the call
+- Fixed: \[POSIX\] fplConditionWait and fplSemaphoreWait with a timeout failed immediately with EINVAL whenever the deadline crossed a second boundary, because the nanoseconds of the absolute deadline were not carried over into the seconds - a wait loop with a 50 ms timeout busy spun for 5 % of the time
+- Fixed: \[POSIX\] fplThreadSleep(1000) did not sleep at all, because exactly one second ended up as 1000000000 nanoseconds in tv_nsec and nanosleep rejected it with EINVAL
+- Fixed: \[POSIX\] fplThreadSleep returned early when a signal interrupted the sleep, the time that is left is slept again now
+- Improved: All thread waits now spin briefly and then sleep in 1 ms slices - \[POSIX\] fplThreadWaitForAll/Any slept 10 ms per thread and per round instead of 10 ms per round, \[Win32\] they busy spun on YieldProcessor for the whole wait without ever sleeping
+- New: \[Win32\] Condition variable fallback for Windows XP
+- Fixed: \[POSIX\] ThreadSanitizer and other interposers see the pthread calls
+- Fixed: A new thread could end and hand its slot to the next thread before its creator had stored the handle and the identifier
+- Fixed: \[Win32\] An ending thread could close a stale handle of the previous thread in its slot
+- Fixed: A thread wait could wait for a later thread that got the same system identifier
+- Changed: Stopped thread slots are handed out again as late as possible
+- Changed: \[POSIX\] fplAtomicStore\* are sequentially consistent stores (__atomic_store_n)
+- Changed: \[POSIX\] fplAtomicExchange\* are sequentially consistent exchanges (__atomic_exchange_n), ThreadSanitizer did not see the fence in front of them
+- New: Added field generation to [fplThreadHandle](fplThreadHandle-Struct-Reference)
+- Fixed: [fplPlatformRelease()](Platform-functions#gab7c4dbe38171030081703f71f777f9bd) freed the slots of threads that still ran, it waits up to one second for them and keeps their slots after that
+- Fixed: \[Win32\] fplSignalWaitForAll/Any returned true on a timeout or an error
+- Fixed: \[Linux\] fplSignalReset was missing
+- Fixed: \[Linux\] fplSignalWaitForOne with a timeout never saw the signal and did not reset it
+- Fixed: \[Linux\] fplSignalWaitForAny/All did not reset the signals, and a signal of the process (EINTR) ended or restarted the wait
+- Changed: fplSignalWaitForAll/Any reject an empty list and a signal that appears twice
+- Fixed: \[POSIX\] fplThreadCreate, fplMutexInit and fplConditionInit spun forever without resources (EAGAIN)
+
+#### IO
+
+- Fixed: \[POSIX\] [fplDirectoryRemove()](Files-IO-functions#ga0f7c61208a4765b3a459b39f56f664ed) was missing, its implementation was named fplRemoveDirectory()
+- Fixed: \[POSIX\] [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) with a filter like "\*.txt" missed names with more than one dot
+- Fixed: [fplExtractFilePath()](Path-functions#gaa44f46271d45007708909a0789db78b8) returned an empty path for a file in the root directory ("/file" or a drive root on Win32), the root separator is kept now
+- Fixed: [fplExtractFilePath()](Path-functions#gaa44f46271d45007708909a0789db78b8) left the destination untouched for an empty source path, it writes an empty string now
+- Fixed: [fplPathCombine()](Path-functions#ga4ee3fdba466fc73d57500b4375ad13ef) put a separator in front of the first path when all paths before it were empty, so an empty directory and "file" were combined into the absolute path "/file"
+- Fixed: \[POSIX\] [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) found nothing for an empty path, it lists the current working directory now, just like on Win32
+- Fixed: [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d) left the entry uninitialized when the directory could not be opened, so a following [fplDirectoryListEnd()](Files-IO-functions#ga5d8bcd1e777230492f29351a16b3f64e) closed a garbage handle - the entry is cleared first now
+- Fixed: \[POSIX\] [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d)/fplDirectoryListNext() skip "." and ".." now, like on Win32
+- Fixed: \[Win32\] [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d)/fplDirectoryListNext() kept the search handle open when nothing was left to list
+- Fixed\[#184\]: \[Win32\] [fplDirectoriesCreate()](Files-IO-functions#gac828015bd5e6c5b856f9972416d81c8d) does not create parent sub-directories, an existing directory counts as success like on POSIX
+- Fixed: \[POSIX\] [fplDirectoryListBegin()](Files-IO-functions#ga4eb368550666c16ec6bc665b8143603d)/fplDirectoryListNext() left the time stamps of an entry at zero
+- Fixed: \[POSIX\] [fplPathNormalize()](Path-functions#ga79a8168a87f7997894b7ee8386a486a3) overflowed the stack for resolved paths of 2048 characters or more
+- Fixed: \[Win32\] [fplPathNormalize()](Path-functions#ga79a8168a87f7997894b7ee8386a486a3) read past its buffer for long paths, it has no length limit now
+- Fixed: \[POSIX\] [fplFileCopy()](Files-IO-functions#gae68e3036525e3b3bb0a62cdb9aa17626) failed for overwrite=false, reported failed or partial copies as success and emptied a file copied onto itself
+
+#### Audio
+
+- Fixed: Releasing audio with an async backend (e.g. PipeWire) logged an argument error, because it waited on and terminated a worker thread that async backends never create
+- Changed: While the backends are probed, a backend that cannot be loaded or rejects the audio format only logs info ("Unable to ...") instead of an error or warning, and no longer pushes an error - only when no backend could be used at all, one error names the last result of every backend
+- Fixed: \[PipeWire\] Audio initialization could hang forever when no PipeWire server was reachable, because stopping a thread loop right after starting it deadlocks inside libpipewire - the thread loop now waits until its thread has entered the loop (PipeWire 0.3.80 or newer)
+- Fixed: \[PipeWire\] The target device was ignored, the stream always played on the default device
+- Fixed: The memory of the audio backend did not include its fplAudioBackend header, the backend wrote past the platform memory (a crash in fplPlatformInit on 32-bit Windows)
+- Fixed: \[ALSA\] snd_pcm_uframes_t and snd_pcm_sframes_t were 8 bytes instead of 4 on 32-bit platforms
+- Fixed: \[ALSA\] An unrecovered error counted as a full period on 32-bit platforms
+
+#### Console
+
+- Fixed: \[Win32\] fplConsoleOut/fplConsoleError wrote nothing at all when the stream was redirected into a pipe or a file, because WriteConsoleW only works on a real console screen buffer - the raw UTF-8 bytes now go out through WriteFile in that case
+- Fixed: \[Win32\] fplConsoleOut/fplConsoleError passed the UTF-8 byte count to WriteConsoleW instead of the converted wide character count, which read past the conversion buffer for any text longer than it
+- Fixed: \[Win32\] fplConsoleOut/fplConsoleError silently wrote nothing for a text of 2048 characters or more, the text is now converted and written in parts without ever splitting a UTF-8 sequence
+
+#### Input
+
+- Fixed\[#191\]: \[X11\] Keyboard mapping table initialization was not respecting XDisplayKeycodes()
+- Fixed\[#193\]: \[Linux\] Joystick polling blocked the IO every second by default
+- Fixed\[#194\]: \[X11\] Text input produced wrong/garbage UTF-8 — now uses Xutf8LookupString via XIM/XIC (with XLookupString fallback) and supports dead-key/compose input
+- New: \[Win32\] Keys sent without a scan code get one on Windows XP too
+- Fixed: \[X11\] Media and volume keys were reported as fplKey_None
+- New: \[X11\] Media and volume keys reach the focused window even while the desktop uses them as global shortcuts, read from XInput2 raw key events
+- Fixed: \[X11/Win32\] Undefined behavior (1 &lt;&lt; 31) in the key press handling
+
+#### Window
+
+- New: Added field initialState to [fplWindowSettings](fplWindowSettings-Struct-Reference), the [fplWindowState](Settings-Configurations#ga56b305a3a99364bd850709a443303ab5) the window starts in (fplWindowState_Fullscreen is the same as isFullscreen)
+- New: Added field initialVisibility to [fplWindowSettings](fplWindowSettings-Struct-Reference), a window that starts hidden has a working video context but is never shown, so the window manager does not see it until it is shown
+- New: Added function [fplSetWindowVisibility()](Window-functions#ga9f395bf1464136b7d92fed4ef3ca6661) and [fplGetWindowVisibility()](Window-functions#ga9877586583c22efd424bc90ec3c69ca5) to hide and show the window at runtime, a hidden window keeps its state and its video context
+- Changed: [fplSetWindowState()](Window-functions#ga8a43a188d25783c3e8956cdf0a8dadce) on a hidden window only remembers the state, it is applied when the window is shown
+- Changed: [fplSetWindowFullscreenSize()](Window-functions#ga873459d22dbf4a753d2b81acbc653134), [fplSetWindowFullscreenRect()](Window-functions#gab3086e9ca9c1bbebb2ef460d44e2ea56), [fplEnableWindowFullscreen()](Window-functions#ga6e58033705de2284f1784fc51a317b1f) and [fplDisableWindowFullscreen()](Window-functions#ga079fd55f518bc1107478f09a4ef055c3) fail while the window is hidden, use fplSetWindowState(fplWindowState_Fullscreen) instead
+- Changed: The enums [fplWindowState](Settings-Configurations#ga56b305a3a99364bd850709a443303ab5) and [fplWindowVisibilityState](Settings-Configurations#gaf32d466296dea395f5822d43c732ec43) are defined in front of [fplWindowSettings](fplWindowSettings-Struct-Reference), so they are always available
+- Fixed: \[Win32\] Leaving fullscreen of a window that started in fullscreen asserted (or restored garbage), because the window placement to return to was never saved
+- Changed: Renamed fplGetClipboardText() to [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) and fplSetClipboardText() to [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae)
+- New: Added function [fplClipboardSetTextLen()](Clipboard-functions#gabf756d30dafdefc8aa59b1151792c54c) that puts a text of a given length on the clipboard, without needing a null-terminator
+- Changed: [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) follows the output buffer contract now - pass a null destination to ask for the size and call it again with a buffer of that size
+- Removed: The clipboard has no size limit anymore, in neither direction - the text lives in dynamic memory instead of a fixed buffer
+- Fixed: \[X11\] [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae) silently EMPTIED the clipboard for any text of 2048 bytes or more and still returned true, because the copy into the fixed buffer wrote nothing at all when the text did not fit
+- Fixed: \[X11\] [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) returned nothing when the owner served the text in chunks, the INCR protocol is now understood in both directions
+- Fixed: \[X11\] [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) swallowed the drag and drop answer and every window manager property change while it was waiting for the clipboard - those go the normal way now
+- Fixed: \[Win32\] [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae) allocated the clipboard memory from the UTF-8 byte count instead of the converted wide character count
+- Fixed: \[X11\] An application reading our clipboard that quits in the MIDDLE of the transfer took us down with it - Xlib answers a protocol error by killing the process, so the few calls that write into a foreign window catch their errors now
+- New: Added function [fplWarpWindowCursor()](Window-functions#gad5bc6cc73de5cb8de249627e1a048b77) that moves the cursor to a position in window coordinates, the move event that follows has a delta of zero
+- New: Added fields deltaX and deltaY to [fplMouseEvent](fplMouseEvent-Struct-Reference), the movement since the previous move event - zero for the first move after the cursor entered the window, the focus came back or the cursor was warped
+- Fixed: A key or mouse button that was released while the window had no focus stayed pressed, so its next press came back as fplButtonState_Repeat (e.g. Alt after Alt+Tab) - losing the focus now releases every key and mouse button the window still holds as pressed, before the fplWindowEventType_LostFocus event
+- New: Added functions [fplSetWindowMouseGrab()](Window-functions#ga60f8a5478e2b0b3b0f5c0c64d3f2d11d) and [fplIsWindowMouseGrabbed()](Window-functions#ga0ac18ea85c9a5ede259197d38bee211b) that keep the cursor inside the client area - the grab is only active while the window has the focus, is shown and is not minimized, and a grab another program blocks is tried again while the events are pumped
+- Changed: [fplWarpWindowCursor()](Window-functions#gad5bc6cc73de5cb8de249627e1a048b77) limits the target to the client area while the mouse is grabbed
+- New: Added functions [fplSetWindowRelativeMouse()](Window-functions#ga5583a4d771bcc4c6fa117f093ac5e6d4) and [fplIsWindowRelativeMouse()](Window-functions#gaaa90668b48fe0fbdf1807ae6e22692ce) for a hidden, locked cursor whose move events carry the raw unaccelerated device movement - Win32 raw input, X11 XInput2 with a warp fallback (FPL_NO_X11_XINPUT2 forces it)
+- Changed: [fplWarpWindowCursor()](Window-functions#gad5bc6cc73de5cb8de249627e1a048b77) in the relative mouse mode moves the position the mouse events carry and where the cursor appears when the mode ends
+- Changed: \[Win32\] [fplSetWindowCursorEnabled()](Window-functions#ga66bbb54ac480126587d32450a6593bc1) no longer registers the mouse for raw input, which did nothing but broke a raw input registration of the application
+- New: Added functions [fplSetWindowKeyboardGrab()](Window-functions#ga232bf22b21e6d910be36162b53a5ec4e) and [fplIsWindowKeyboardGrabbed()](Window-functions#gab69537bc3af9d5c87b0c21031b09460a) - system shortcuts like Alt+Tab, Super/Win, Alt+Esc, Ctrl+Esc and Alt+F4 go to the window instead of the window manager or the shell (X11 XGrabKeyboard, Win32 low level keyboard hook)
+- New: Added field scanCode to [fplKeyboardEvent](fplKeyboardEvent-Struct-Reference), the physical key as PC scan code set 1 (extended keys as 0xE0xx, Pause as 0xE11D) - independent of the keyboard layout and the same on Win32 and X11
+- New: Added fplMouseEventType_HorizontalWheel for the horizontal mouse wheel, wheelDelta is positive to the right (\[Win32\] WM_MOUSEHWHEEL, \[X11\] buttons 6 and 7) - it has its own type, so code that handles fplMouseEventType_Wheel only ever sees the vertical wheel
+- New: Added fplMouseEventType_Enter and fplMouseEventType_Leave, the cursor entered or left the client area
+- New: \[X11\] The mouse buttons 8 and 9 are reported as fplMouseButtonType_X1 and fplMouseButtonType_X2, like the side buttons on Win32 - an array indexed by [fplMouseEvent.mouseButton](fplMouseEvent-Struct-Reference#a4075c84490f50d5b4dc60244c80f1059) needs fplMouseButtonType_MaxCount entries
+- Fixed: \[Win32\] Mouse wheel events carried the cursor position in screen coordinates instead of window coordinates
+- Fixed: \[Win32\] The pressed state of the keys was kept per virtual key, so the left and right Shift, Ctrl and Alt, Enter and the keypad Enter, and the navigation keys and the keypad without NumLock shared one - holding both came as a press and a repeat, and one of the two releases was dropped. The state is kept per physical key (scan code) now
+- Fixed: \[Win32\] While both Shift keys are down, Windows sends no release for the one that is let go first - FPL releases it by itself now, like SDL
+- Fixed: \[Win32\] When the system takes a shortcut like Win+Space or Win+G, Windows sends no release for the Win key, so it stayed down - FPL releases it by itself now, like SDL
+- Fixed: \[X11\] WM_NAME and WM_ICON_NAME are set again
+- New: Added field isFocusedOnStart to [fplWindowSettings](fplWindowSettings-Struct-Reference), the window takes the input focus when it is shown at the start (default true)
+- New: \[Win32\] A window that does not take the focus on start is shown without activation, also maximized and in fullscreen
+- Changed: \[Win32\] A window that starts minimized is no longer activated
+- Fixed: \[Win32\] The fplWindowEventType_GotFocus of a window shown at the start or by [fplSetWindowVisibility()](Window-functions#ga9f395bf1464136b7d92fed4ef3ca6661) was cleared by the next [fplWindowUpdate()](Window-functions#ga34a1b00f8242ccf7359f7037353aecc6)
+- New: \[X11\] The window takes the focus on start, with _NET_ACTIVE_WINDOW or with XSetInputFocus when no EWMH window manager runs
+- New: \[X11\] A window that does not take the focus on start has a _NET_WM_USER_TIME of zero until it is mapped
+- New: \[X11\] WM_HINTS input is set to True
+- Changed: \[X11\] [fplSetWindowVisibility()](Window-functions#ga9f395bf1464136b7d92fed4ef3ca6661) shows the window and gives it the focus, as on Win32
+- Changed: The first [fplSetWindowVisibility()](Window-functions#ga9f395bf1464136b7d92fed4ef3ca6661) show of a window that started hidden is its start, it takes the focus only when isFocusedOnStart is set and it is not shown minimized (\[Win32\] it was always activated)
+- Fixed: The memory of a polled fplWindowEventType_DroppedFiles event was never released
+- Fixed: \[X11\] The last dropped file was missing when the file list did not end with a line break
+- Fixed: \[X11\] Dropped file lists with LF line endings, comment lines or a host in the file URI were parsed wrong
+- Fixed: \[X11\] XdndFinished told the drag source an even sized file list was rejected
+- Fixed: \[Win32\] Every dropped file was reported as the first one
+- Fixed: \[Win32\] Each file drop leaked the drop handle of the system
+- Fixed: \[Win32\] Dropped file paths with many non-ASCII characters were cut off
+- Fixed: \[Win32\] The window event callback got a MSG\*\* instead of a MSG\*
+- Fixed: \[X11\] The first move of the window also reported a fplWindowEventType_Resized
+- New: Added [fplWindowHandle](fplWindowHandle-Struct-Reference) and [fplWindowGetMain()](Window-functions-for-a-given-window#gae5f27cf23aa579f5525e4536b534d098)
+- New: Added Multi variants of the window functions that take a [fplWindowHandle](fplWindowHandle-Struct-Reference) (e.g. [fplWindowGetSizeMulti()](Window-functions-for-a-given-window#gafab60d9236f65af1caca13cb35c6ab00))
+- Changed: The window functions report an error when there is no window
+- New: Added field windowHandle to [fplEvent](fplEvent-Struct-Reference), the window the event belongs to
+- Changed: \[Win32\] Closing the window pushes fplWindowEventType_Closed like on X11
+- New: Added [fplWindowCreate()](Window-functions-for-a-given-window#gaeacf23543e106a495088f3e217650dc2) and [fplWindowDestroy()](Window-functions-for-a-given-window#gac2e2acb7641053d6d67be81828d8d9a0) for additional windows
+- Changed: \[Win32\] The focus events come from WM_SETFOCUS/WM_KILLFOCUS of each window instead of WM_ACTIVATEAPP
+- Changed: \[Win32\] [fplPollEvent()](Window-events#ga108ef32f7257fb7f7def9104e14a30d7) dispatches the messages of all windows of the thread
+- Changed: \[X11\] The input context follows the window focus
+- New: Added [fplWindowGetClientPositionMulti()](Window-functions-for-a-given-window#gab4ceee28d4f5569e5bd43078d88005a8) and [fplWindowSetClientPositionMulti()](Window-functions-for-a-given-window#gaed2f962f22b3288f954f4d14bb3b440c), the position of the client area in screen coordinates
+- Fixed: \[X11\] [fplGetWindowPosition()](Window-functions#gac6fe78abd4453e7649cf6c6cdde088f3) and fplWindowEventType_PositionChanged gave the position relative to the frame of the window manager, both give the position of the frame on the screen now like on Win32
+- Fixed: \[X11\] A position set before the window is shown is kept, the window manager placed the window itself
+- Fixed: \[X11\] isDecorated, isResizable and isFloating of [fplWindowSettings](fplWindowSettings-Struct-Reference) were ignored when the window was created, only the functions that change them at runtime worked
+- New: Added [fplWindowSetParentMulti()](Window-functions-for-a-given-window#ga04b43bba5e37457ed3f3d8b2bbaab10d) and [fplWindowGetParentMulti()](Window-functions-for-a-given-window#ga2a951507ec35b831f5e21d8305681bf3), an additional window stays in front of its parent
+- Fixed: \[Win32\] [fplPollEvent()](Window-events#ga108ef32f7257fb7f7def9104e14a30d7) and [fplPollEvents()](Window-events#gab963a771d8b9c886d6a9ca79fe25b029) did not update the input devices without fplInitFlags_Window
+- Changed: \[Win32\] [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) and [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae) fail without fplInitFlags_Window like on X11
+- Fixed: \[Win32\] [fplClipboardSetText()](Clipboard-functions#ga79792ed5baaecc432c56c9648b8ecaae) returned true and leaked the text when the system refused it
+- New: Added field refreshRateMillihertz to [fplDisplayMode](fplDisplayMode-Struct-Reference)
+- New: Added function [fplGetCurrentDisplayMode()](Display-Monitor-functions#ga26e95313061f01084363e126116946f2)
+- New: \[Win32\] Exact refresh rate of the current display mode from QueryDisplayConfig()
+- Fixed: \[Win32\] [fplGetDisplayModes()](Display-Monitor-functions#ga279945ab7ec239f48eed3a4673ce8cb6) did not set the DEVMODE size
+
+#### Video
+
+- New: Added field contextFlags to [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference) for debug and no error contexts ([fplOpenGLContextFlags](Settings-Configurations#ga70a1ac20c4e2553f8861f84626201595))
+- New: Added struct [fplOpenGLVersion](fplOpenGLVersion-Struct-Reference) and the fields fallbackVersions and fallbackVersionCount to [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference), tried in order before the legacy fallback
+- New: Added field isLegacyFallbackDisabled to [fplOpenGLSettings](fplOpenGLSettings-Struct-Reference)
+- New: Added fields versionIndex and contextFlags to [fplVideoSurfaceOpenGL](fplVideoSurfaceOpenGL-Struct-Reference)
+- New: Added [fplVideoMakeCurrentMulti()](Video-functions#gab265265c6eb3ecebace7f031047d62a7), [fplVideoFlipMulti()](Video-functions#ga2601ee78dbaec117dbbc90b9ffe4db00) and [fplVideoGetSurfaceMulti()](Video-functions#gaf41b5fc7d26ecf928451589aa2287185), OpenGL draws into additional windows
+- New: Added [fplVideoGetBackBufferMulti()](Video-functions#ga9c8faf3126212b304a2eea5b022a0234) and [fplVideoResizeBackBufferMulti()](Video-functions#ga4b515ffed6047680f146814b8e94e6a1), the software backend draws into additional windows
+- New: \[Vulkan\] Every additional window gets its own surface, see [fplVideoGetSurfaceMulti()](Video-functions#gaf41b5fc7d26ecf928451589aa2287185)
+- Fixed: \[GLX\] A context version the driver rejects ended the process with an X error
+- Fixed: \[GLX\] An uninitialized context was destroyed when neither a visual nor a frame buffer config was found
+- Fixed: \[WGL\] The legacy context leaked when no modern context could be requested
+- Fixed: \[Vulkan\] 32-bit builds used pointers for the 64-bit surface and debug messenger handles
+
+#### X11
+
+- Changed: Refactored internal X11 states into separate structs
+- Changed: Refactored internal X11 functions init/release into separate functions
+- New: The clipboard releases the text it owns when another application takes the selection away
+- New: XInput2 (libXi) is loaded at runtime when it is available, it gives the raw movement of the relative mouse mode - without it the mode warps the cursor back to the window center
+- Fixed: [fplPollEvent()](Window-events#ga108ef32f7257fb7f7def9104e14a30d7), [fplPollEvents()](Window-events#gab963a771d8b9c886d6a9ca79fe25b029), [fplQueryCursorPosition()](Window-functions#ga84e0a0dc589164396dce1a1638691797) and the display functions crashed without fplInitFlags_Window
+- Fixed: [fplClipboardGetText()](Clipboard-functions#ga674da380c99eb5fa94a4b97dfcaa2318) failed or reserved too much memory when the owner announced a huge INCR size
+- Fixed: A drag source that was gone or made up ended the process
+- Fixed: A chunked clipboard transfer kept the property events of the receiving window selected
+- Fixed: [fplWindowShutdown()](Window-functions#ga6d8b16dd7710ccae49469df3fa49cbc2) sent the close request to the root window instead of the own window
+- Fixed: Changes of position, decoration and fullscreen were not flushed to the server
+- Fixed: Undefined behavior in the background pixel of the window
+- Changed: The keyboard mapping is read with one request instead of one per keycode
+- Fixed: [fplIsWindowFullscreen()](Window-functions#ga7a72d292c49b355bc065c67ec6fd1c25) stayed true when the window manager left fullscreen
+- Fixed: Minimizing and restoring pushed fplWindowEventType_Hidden and fplWindowEventType_Shown, a minimized window counts as shown like on Win32
+- Fixed: Focus events of a child window or of the pointer window counted as focus changes, without a window manager the window started with fplWindowEventType_LostFocus
+- Fixed: fplSetWindowDecorated(false) also took moving, resizing and closing through the window manager away
+- Fixed: The keypad keys follow NumLock like on Win32, KP-Enter, Menu, NumLock and ScrollLock are mapped, Print is fplKey_Snapshot like on Win32
+- Fixed: The key modifiers have left and right apart, the lock states and the state after the key like on Win32
+- Fixed: The repeats of a held key bypassed the input method and the event callback, XKB detectable auto repeat is used when the server has it
+- Fixed: The key map was not rebuilt when the keyboard layout changed
+- Fixed: Key events differed from Win32: the text of a repeat came first, Delete had a character and a key released twice pushed two releases
+- Fixed: An invalid percent escape in a dropped file path became the byte 0xFF where char is unsigned (ARM)
+- Fixed: Without a primary RandR output [fplGetPrimaryDisplay()](Display-Monitor-functions#gabcb880f3decf56c2827973065fe7e06a) returned the whole screen without display modes, the output at the origin is the primary display now
+- Fixed: The default title and class name of a window was "Unnamed FPL X11 fpl__X11_Window"
+- Fixed: The clipboard served UTF-8 for the Latin-1 target STRING and could not read from an owner that only has STRING
+- Fixed: \[GLX\] isVSync sets the swap interval (GLX_EXT_swap_control, GLX_MESA_swap_control or GLX_SGI_swap_control)
+- New: Display modes under XWayland come from DRM/KMS (libdrm, loaded at runtime)
+- Fixed: Wrong refresh rate of interlaced and double scan display modes
+- Fixed: The display functions ignored XRandR and Xinerama with FPL_NO_RUNTIME_LINKING
+
 ## v1.0.0
 
 ### Overview
@@ -324,7 +632,7 @@
 - Fixed: [fplCreateVideoRectFromLTRB()](Video-functions#gaeddfb760d9c032facdee5315a7f240f2) was not compiling on GCC due to inlining failing
 - Fixed: fpl__VideoBackend_Vulkan_PrepareWindow() was crashing due to invalid free of memory
 - Fixed: \[Win32\] fpl__Win32Guid was not properly defined when opaque API was enabled
-- Fixed: \[Win32\] [fplSetWindowState()](Window-functions#ga151b3527451508c434280d693a72c7ce) was not implementing fplWindowState_Fullscreen
+- Fixed: \[Win32\] [fplSetWindowState()](Window-functions#ga8a43a188d25783c3e8956cdf0a8dadce) was not implementing fplWindowState_Fullscreen
 - Fixed: Compile errors for vulkan KHR missing cast to void pointer
 - Fixed: Renamed GetAvailableThreadCount() to [fplGetAvailableThreadCount()](Threading-and-synchronizations-routines#gacb31d8949e95f908ab3585d8392b231f)
 - Fixed: Renamed GetUsedThreadCount() to [fplGetUsedThreadCount()](Threading-and-synchronizations-routines#gabc4633b07dc579f78dae2a2afb977835)
@@ -505,7 +813,7 @@
 - New\[#60\]: \[POSIX\] Implemented [fplGetCurrentThreadId()](Threading-and-synchronizations-routines#gadb509491e64382f8b98af1fcdd0eb3c8)
 - New\[#90\]: \[POSIX\] Implemented [fplThreadCreateWithParameters()](Threading-and-synchronizations-routines#ga02f4f0c966644f8fc5d503b8ad7e6421)
 - New\[#90\]: \[Win32\] Implemented [fplThreadCreateWithParameters()](Threading-and-synchronizations-routines#ga02f4f0c966644f8fc5d503b8ad7e6421)
-- New\[#86\]: \[X11\] Implemented [fplEnableWindowFullscreen()](Window-functions#gaefd3cd826edb834a079a27871158d191) and [fplDisableWindowFullscreen()](Window-functions#gad49d97c30a06d0aaf53759ee99aa3493)
+- New\[#86\]: \[X11\] Implemented [fplEnableWindowFullscreen()](Window-functions#ga6e58033705de2284f1784fc51a317b1f) and [fplDisableWindowFullscreen()](Window-functions#ga079fd55f518bc1107478f09a4ef055c3)
 
 ### Improvements
 
@@ -732,8 +1040,8 @@
 - Changed: Replaced windowWidth and windowHeight from [fplWindowSettings](fplWindowSettings-Struct-Reference) with windowSize structure
 - Changed: Replaced fullscreenWidth and fullscreenHeight from [fplWindowSettings](fplWindowSettings-Struct-Reference) with fullscreenSize structure
 - Changed: Renamed macro FPL_PLATFORM_WIN32 to FPL_PLATFORM_WINDOWS
-- Changed: Renamed fplGetWindowArea() to [fplGetWindowSize()](Window-functions#ga78b0699f68b5467c4d73531f7dac5474)
-- Changed: Renamed fplSetWindowArea() to [fplSetWindowSize()](Window-functions#gab09d97edc9af2f681d7520923ccc3513)
+- Changed: Renamed fplGetWindowArea() to [fplGetWindowSize()](Window-functions#ga94dce1f8388b1b69de23453b6e2f85d8)
+- Changed: Renamed fplSetWindowArea() to [fplSetWindowSize()](Window-functions#ga8feece36ac0a26f6aed88eda46ad7781)
 - Changed: Renamed fplWindowSettings.windowTitle to [fplWindowSettings.title](fplWindowSettings-Struct-Reference#ada2f1dfa3887d4088b95ee3636a0045b)
 - Changed: Reversed buffer/max-size argument of [fplS32ToString()](String-functions#ga71b4568af27dff774e9ee403b691f713)
 - Changed: Renamed fullPath into name in the [fplFileEntry](fplFileEntry-Struct-Reference) structure and limit its size to FPL_MAX_FILENAME_LENGTH
@@ -747,10 +1055,10 @@
 - Fixed \[Win32/MSVC\]: Workaround for "combaseapi.h(229): error C2187: syntax error: 'identifier' was unexpected here"
 - Fixed: \[POSIX\] Parse version string (isdigit was not found)
 - Fixed: \[X11\] Added missing fpl\*Display\* stubs
-- New: Added [fplSetWindowFullscreenRect()](Window-functions#ga1c13dc0085def72d17749128ef7307fa)
+- New: Added [fplSetWindowFullscreenRect()](Window-functions#gab3086e9ca9c1bbebb2ef460d44e2ea56)
 - New: Added [fplGetDisplayCount()](Display-Monitor-functions#gaaf6c5b8b17fc8d472d0e829771ed60f9)
 - New: Added [fplGetDisplays()](Display-Monitor-functions#ga0db7b2413a3e46e91cc61f9cad8be7fd)
-- New: Added [fplGetWindowDisplay()](Display-Monitor-functions#ga819a1f251a7f71c2cd4baec12d807174)
+- New: Added [fplGetWindowDisplay()](Display-Monitor-functions#ga35c473ca4b41a703233a8014a9259b2d)
 - New: Added [fplGetPrimaryDisplay()](Display-Monitor-functions#gabcb880f3decf56c2827973065fe7e06a)
 - New: Added [fplGetDisplayFromPosition()](Display-Monitor-functions#ga0118b8774700017406cd6eaf4a9c143c)
 - New: Added fplGetDisplayModeCount()
@@ -763,10 +1071,10 @@
 - Fixed: \[Win32\] fplGetExecutableFilePath was not returning the last written character
 - Fixed: \[Win32\] fplGetHomePath was not returning the last written character
 - New: \[Win32/X11\] Use [fplWindowSettings.fullscreenRefreshRate](fplWindowSettings-Struct-Reference#ad35c569401be12db950d6a75e6647ca9) for startup when needed
-- New: \[Win32\] Implemented [fplSetWindowFullscreenRect()](Window-functions#ga1c13dc0085def72d17749128ef7307fa)
+- New: \[Win32\] Implemented [fplSetWindowFullscreenRect()](Window-functions#gab3086e9ca9c1bbebb2ef460d44e2ea56)
 - New: \[Win32\] Implemented [fplGetDisplayCount()](Display-Monitor-functions#gaaf6c5b8b17fc8d472d0e829771ed60f9)
 - New: \[Win32\] Implemented [fplGetDisplays()](Display-Monitor-functions#ga0db7b2413a3e46e91cc61f9cad8be7fd)
-- New: \[Win32\] Implemented [fplGetWindowDisplay()](Display-Monitor-functions#ga819a1f251a7f71c2cd4baec12d807174)
+- New: \[Win32\] Implemented [fplGetWindowDisplay()](Display-Monitor-functions#ga35c473ca4b41a703233a8014a9259b2d)
 - New: \[Win32\] Implemented [fplGetPrimaryDisplay()](Display-Monitor-functions#gabcb880f3decf56c2827973065fe7e06a)
 - New: \[Win32\] Implemented [fplGetDisplayFromPosition()](Display-Monitor-functions#ga0118b8774700017406cd6eaf4a9c143c)
 - New: \[Win32\] Implemented fplGetDisplayModeCount()
@@ -803,9 +1111,9 @@
 - Changed: Renamed fplGetAnsiStringLength() to [fplGetStringLength()](String-functions#gaf858f74893219ea4a069e3337a94bcca)
 - Changed: Renamed fplOpenAnsiBinaryFile() to fplOpenBinaryFile()
 - Changed: Renamed fplCreateAnsiBinaryFile() to fplCreateBinaryFile()
-- Changed: Renamed fplSetWindowAnsiTitle() to [fplSetWindowTitle()](Window-functions#ga749691670c017b3f4bb28bd24e566f8c)
-- Changed: Renamed fplGetClipboardAnsiText() to [fplGetClipboardText()](Clipboard-functions#gaf2d578efae41dd4abe1eb8e4bbebfe55)
-- Changed: Renamed fplSetClipboardAnsiText() to [fplSetClipboardText()](Clipboard-functions#gaa390719b3e282544b468dfa1c90fc963)
+- Changed: Renamed fplSetWindowAnsiTitle() to [fplSetWindowTitle()](Window-functions#ga0324cd21d18f99d845ffc930bb0bb6be)
+- Changed: Renamed fplGetClipboardAnsiText() to fplGetClipboardText()
+- Changed: Renamed fplSetClipboardAnsiText() to fplSetClipboardText()
 - Changed: Renamed all fplAtomicCompareAndExchange\*() to fplAtomicCompareAndSwap\*()
 - Changed: Renamed all fplAtomicAdd\*() to fplAtomicFetchAndAdd\*()
 - Changed: Renamed all fplAtomicInc\*() to fplAtomicAddAndFetch\*()
@@ -851,8 +1159,8 @@
 - New: Added macro [fplCopyStruct()](Function-macros#gaa746a22e1fdc6666968fc4869f882d7a)
 - New: Added macro [fplIsBigEndian()](Function-macros#ga5dd20223fd9ddd6e16e885da7d432322)
 - New: Added macro [fplIsLittleEndian()](Function-macros#ga8b9d0389253464767dde6dab50b79299)
-- New: Added [fplGetWindowState()](Window-functions#ga218d256f1927335e55ab9b4cc4879bdd)
-- New: Added [fplSetWindowState()](Window-functions#ga151b3527451508c434280d693a72c7ce)
+- New: Added [fplGetWindowState()](Window-functions#ga6929ccb28820aed9bd6dfc2ea236e899)
+- New: Added [fplSetWindowState()](Window-functions#ga8a43a188d25783c3e8956cdf0a8dadce)
 - Changed: \[Win32\] GetTickCount() replaced with GetTickCount64()
 - Changed: \[Win32\] Use unicode (\*W) win32 api functions for everything now
 - Changed: \[Win32\] fplGetOperatingSystemInfos uses additional RtlGetVersion
@@ -1250,13 +1558,13 @@
 - Changed: fplConsoleWaitForCharInput returns char instead of const char
 - Changed: Added isDecorated field to [fplWindowSettings](fplWindowSettings-Struct-Reference)
 - Changed: Added isFloating field to [fplWindowSettings](fplWindowSettings-Struct-Reference)
-- Changed: Renamed [fplSetWindowTitle()](Window-functions#ga749691670c017b3f4bb28bd24e566f8c) -&gt; fplSetWindowAnsiTitle()
+- Changed: Renamed [fplSetWindowTitle()](Window-functions#ga0324cd21d18f99d845ffc930bb0bb6be) -&gt; fplSetWindowAnsiTitle()
 - Changed: Copy Ansi/Wide String pushes error for buffer range error
 - Fixed: Fixed api name mismatch CloseFile() -&gt; fplCloseFile()
 - Fixed: Corrected wrong doxygen defines
 - Fixed: Corrected most clang compile warnings
-- New: Added [fplIsWindowDecorated()](Window-functions#ga298318208aacc46eb58eb4fef0879f29) / [fplSetWindowDecorated()](Window-functions#ga396ce33c4134eb80ec04bc3123c75566)
-- New: Added [fplIsWindowFloating()](Window-functions#ga2b1ad4e0024377cbcaeb774913083fb5) / [fplSetWindowFloating()](Window-functions#ga19df5c7d964a513e4ff52dcdd893a2a3)
+- New: Added [fplIsWindowDecorated()](Window-functions#gab6c84ffdfc7706c0cc62307ac5cdd198) / [fplSetWindowDecorated()](Window-functions#ga54d1760fed11eedaacbd1da68ad6ffd3)
+- New: Added [fplIsWindowFloating()](Window-functions#ga457196f737ead750544c32cadfc6b81f) / [fplSetWindowFloating()](Window-functions#ga4e3a1e00084bc326b5a1177b73516d2c)
 - New: Added fplSetWindowWideTitle()
 - New: Added fplGetTimeInMillisecondsHP()
 - New: Added fplGetTimeInMillisecondsLP()
@@ -1267,8 +1575,8 @@
 - Fixed: \[Win32\] Corrected wrong case-sensitivity in includes
 - Fixed: \[Win32\] Fixed Cursor visibility was not properly changeable
 - Fixed: \[Win32\] Function prototype macros was not properly named
-- New: \[Win32\] Implemented [fplIsWindowDecorated()](Window-functions#ga298318208aacc46eb58eb4fef0879f29) / [fplSetWindowDecorated()](Window-functions#ga396ce33c4134eb80ec04bc3123c75566)
-- New: \[Win32\] Implemented [fplIsWindowFloating()](Window-functions#ga2b1ad4e0024377cbcaeb774913083fb5) / [fplSetWindowFloating()](Window-functions#ga19df5c7d964a513e4ff52dcdd893a2a3)
+- New: \[Win32\] Implemented [fplIsWindowDecorated()](Window-functions#gab6c84ffdfc7706c0cc62307ac5cdd198) / [fplSetWindowDecorated()](Window-functions#ga54d1760fed11eedaacbd1da68ad6ffd3)
+- New: \[Win32\] Implemented [fplIsWindowFloating()](Window-functions#ga457196f737ead750544c32cadfc6b81f) / [fplSetWindowFloating()](Window-functions#ga4e3a1e00084bc326b5a1177b73516d2c)
 - New: \[Win32\] Implemented fplSetWindowWideTitle()
 - New: \[Win32\] Implemented fplGetTimeInMillisecondsLP()
 - New: \[Win32\] Implemented fplGetTimeInMillisecondsHP()

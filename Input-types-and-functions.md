@@ -11,9 +11,15 @@ This category contains the types and functions for querying keyboard, mouse and 
 | struct | [fplGamepadInputBinding](fplGamepadInputBinding-Struct-Reference)<br>Describes the raw input source bound to one logical FPL gamepad button or axis slot. [More...](fplGamepadInputBinding-Struct-Reference#details) |
 | struct | [fplGamepadMapping](fplGamepadMapping-Struct-Reference)<br>A complete mapping of raw device inputs onto FPL's logical gamepad layout. [More...](fplGamepadMapping-Struct-Reference#details) |
 | struct | [fplGamepadState](fplGamepadState-Struct-Reference)<br>A structure containing the entire gamepad state, that defines a full gamepad state in XInput/XBox layout. [More...](fplGamepadState-Struct-Reference#details) |
+| struct | [fplGamepadState::\[struct\].__unnamed0__.__unnamed0__](fplGamepadState-struct-unnamed0-unnamed0-Struct-Reference) |
+| struct | [fplGamepadState::\[struct\].__unnamed0__.__unnamed0__.__unnamed0__.__unnamed0__](fplGamepadState-struct-unnamed0-unnamed0-unnamed0-unnamed0-Struct-Reference) |
+| struct | [fplGamepadState::\[struct\].__unnamed0__.__unnamed0__.__unnamed0__.__unnamed1__](fplGamepadState-struct-unnamed0-unnamed0-unnamed0-unnamed1-Struct-Reference) |
+| union | [fplGamepadState::\[union\].__unnamed0__](fplGamepadState-union-unnamed0-Union-Reference) |
+| union | [fplGamepadState::\[union\].__unnamed0__.__unnamed0__.__unnamed0__](fplGamepadState-union-unnamed0-unnamed0-unnamed0-Union-Reference) |
 | struct | [fplGamepadStates](fplGamepadStates-Struct-Reference)<br>A struct containing the full state for all gamepad devices. [More...](fplGamepadStates-Struct-Reference#details) |
 | struct | [fplInputBackendSupport](fplInputBackendSupport-Struct-Reference)<br>Describes the capabilities of a single input backend. [More...](fplInputBackendSupport-Struct-Reference#details) |
 | struct | [fplInputDevice](fplInputDevice-Struct-Reference)<br>Describes a single input device exposed by some backend. [More...](fplInputDevice-Struct-Reference#details) |
+| union | [fplInputDevice::\[union\].state](fplInputDevice-union-state-Union-Reference) |
 | struct | [fplInputDeviceGuid](fplInputDeviceGuid-Struct-Reference)<br>A 128-bit identifier uniquely identifying an input device across backends. [More...](fplInputDeviceGuid-Struct-Reference#details) |
 | struct | [fplKeyboardState](fplKeyboardState-Struct-Reference)<br>A struct containing the full keyboard state. [More...](fplKeyboardState-Struct-Reference#details) |
 | struct | [fplMouseState](fplMouseState-Struct-Reference)<br>A struct containing the full mouse state. [More...](fplMouseState-Struct-Reference#details) |
@@ -63,12 +69,12 @@ This category contains the types and functions for querying keyboard, mouse and 
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplFindInputDevice](#ga5ddf5a0af23414f3234210b78a3348e8) (const [fplInputDeviceGuid](fplInputDeviceGuid-Struct-Reference) \*guid, [fplInputDevice](fplInputDevice-Struct-Reference) \*outDevice)<br>Looks up a single device by its GUID. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplGamepadMappingApply](#gab5f976191089264ff22a80404bb6e7b5) (const [fplGamepadMapping](fplGamepadMapping-Struct-Reference) \*mapping, const [fplGamepadData](fplGamepadData-Struct-Reference) \*input, [fplGamepadState](fplGamepadState-Struct-Reference) \*outState)<br>Applies a [fplGamepadMapping](fplGamepadMapping-Struct-Reference) over a raw device snapshot and writes the result into `outState`. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplGamepadMappingApplyDefault](#ga3fac7cd42d1c3fdd44be682057471200) (const [fplGamepadData](fplGamepadData-Struct-Reference) \*input, [fplGamepadState](fplGamepadState-Struct-Reference) \*outState)<br>Applies the built-in default convention to a raw device snapshot when no mapping is installed. |
-| <a name="ga6790cc9d780709ee1067b42549aa0bcc"></a> [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | **fplGetGamepadDevices** ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Gamepad](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a634c5851d67be95635e98193f1688e93). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | [fplGetGamepadDevices](#ga6790cc9d780709ee1067b42549aa0bcc) ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Gamepad](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a634c5851d67be95635e98193f1688e93). |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | [fplGetInputBackendSupport](#gaa977aee50d8dc6d587446d4a1e1ac0aa) ([fplInputBackendSupport](fplInputBackendSupport-Struct-Reference) \*outSupports, const uint32_t maxCount)<br>Writes capabilities of all known input backends into `outSupports`. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) bool | [fplGetInputBackendSupportByType](#gad4fe1de078fb8ce3f9ebf5c135cbafba) (const [fplInputBackendType](Settings-Configurations#gac79f2e90e55071ee79ac90fe8e4cf849) type, [fplInputBackendSupport](fplInputBackendSupport-Struct-Reference) \*outSupport)<br>Looks up the support descriptor for a single backend type. |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | [fplGetInputDevices](#gad19cbacdb9b0718caabdeac505703cee) (const [fplInputSourceType](Settings-Configurations#ga21669fd84cb010b7a08385106ca6d2d0) sourceFilter, [fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Enumerates all input devices currently known to the input subsystem. |
-| <a name="gaf70109b7cad0f2ce59f33edb78c0ef41"></a> [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | **fplGetKeyboardDevices** ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Keyboard](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5183927096ec1552ed3e2822fccd1db2). |
-| <a name="gaccfba437722b033ff1bfdaae3ecf6ace"></a> [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | **fplGetMouseDevices** ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Mouse](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5e866a7e90511bb9cef59b023b9cd96e). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | [fplGetKeyboardDevices](#gaf70109b7cad0f2ce59f33edb78c0ef41) ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Keyboard](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5183927096ec1552ed3e2822fccd1db2). |
+| [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) uint32_t | [fplGetMouseDevices](#gaccfba437722b033ff1bfdaae3ecf6ace) ([fplInputDevice](fplInputDevice-Struct-Reference) \*outDevices, const uint32_t maxDevices)<br>Convenience wrapper that returns devices with [fplInputSourceType_Mouse](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5e866a7e90511bb9cef59b023b9cd96e). |
 | [fpl_common_api](Storage-class-identifiers#gae9bde9249f833eb6612a18d8a86e0da2) const char \* | [fplKeyGetName](#ga10c2a18507af9329ca9c8fa00a097e00) (const [fplKey](#ga9185f280678f06dd64a5d6d675a35a73) key)<br>Gets the string representation of the given key. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplPollGamepadStates](#ga1bc15798e3128e01cdcf09d0f1f0d567) ([fplGamepadStates](fplGamepadStates-Struct-Reference) \*outStates)<br>Polls the current gamepad states and writes it out into the output structure. |
 | [fpl_platform_api](Storage-class-identifiers#gaa8f306dc44b7fa9ce8937e3c059483e0) bool | [fplPollKeyboardState](#ga851f0ff6e1d610720448215ab8214415) ([fplKeyboardState](fplKeyboardState-Struct-Reference) \*outState)<br>Polls the current keyboard state and writes it out into the output structure. |
@@ -92,7 +98,7 @@ This category contains the types and functions for querying keyboard, mouse and 
 
 Number of logical button slots stored in a [fplGamepadMapping](fplGamepadMapping-Struct-Reference) (matches [fplGamepadButtonType](#ga9c22becb588a1afe57d40a81b84fba05)).
 
-Definition at line [9448](final-platform-layer-h#l09448) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10592](final-platform-layer-h#l10592) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga631e3f09b52956c6f5b33559de10b4da"></a>
 ## FPL_GAMEPAD_DATA_MAX_AXES
@@ -103,7 +109,7 @@ Definition at line [9448](final-platform-layer-h#l09448) of file [final_platform
 
 Maximum number of raw axes captured in a [fplGamepadData](fplGamepadData-Struct-Reference) snapshot.
 
-Definition at line [9466](final-platform-layer-h#l09466) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10610](final-platform-layer-h#l10610) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga22ba0f13879a482c097800e3b7172257"></a>
 ## FPL_GAMEPAD_DATA_MAX_BUTTONS
@@ -114,7 +120,7 @@ Definition at line [9466](final-platform-layer-h#l09466) of file [final_platform
 
 Maximum number of raw buttons captured in a [fplGamepadData](fplGamepadData-Struct-Reference) snapshot.
 
-Definition at line [9468](final-platform-layer-h#l09468) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10612](final-platform-layer-h#l10612) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga038142cd54049c4e856cd2ae51733d2f"></a>
 ## FPL_GAMEPAD_DATA_MAX_HATS
@@ -125,7 +131,7 @@ Definition at line [9468](final-platform-layer-h#l09468) of file [final_platform
 
 Maximum number of raw hats captured in a [fplGamepadData](fplGamepadData-Struct-Reference) snapshot.
 
-Definition at line [9470](final-platform-layer-h#l09470) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10614](final-platform-layer-h#l10614) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gac21b3f6c51b38b3994dec53796d1ae29"></a>
 ## FPL_GAMEPAD_GUID_SIZE
@@ -136,7 +142,7 @@ Definition at line [9470](final-platform-layer-h#l09470) of file [final_platform
 
 Defines the size of a game controller GUID in bytes.
 
-Definition at line [9171](final-platform-layer-h#l09171) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10313](final-platform-layer-h#l10313) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga3c74a476da8c8124dd47932496fc5432"></a>
 ## FPL_MAX_GAMEPAD_STATE_COUNT
@@ -147,7 +153,7 @@ Definition at line [9171](final-platform-layer-h#l09171) of file [final_platform
 
 Max number of gamepad states.
 
-Definition at line [9344](final-platform-layer-h#l09344) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10486](final-platform-layer-h#l10486) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab6fb6fdca43841baeff462ba1abbd7f1"></a>
 ## FPL_MAX_INPUT_DEVICE_COUNT
@@ -158,7 +164,7 @@ Definition at line [9344](final-platform-layer-h#l09344) of file [final_platform
 
 Maximum number of devices held by the input subsystem at once.
 
-Definition at line [9540](final-platform-layer-h#l09540) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10684](final-platform-layer-h#l10684) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga077c2d438fb8e27166383f209855f01c"></a>
 ## FPL_MAX_INPUT_DEVICE_NAME
@@ -169,7 +175,7 @@ Definition at line [9540](final-platform-layer-h#l09540) of file [final_platform
 
 Maximum length of the [fplInputDevice](fplInputDevice-Struct-Reference) name field.
 
-Definition at line [9537](final-platform-layer-h#l09537) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10681](final-platform-layer-h#l10681) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga0f02fed2334fb1333ed7ab7777e15140"></a>
 ## FPL_MAX_KEYBOARD_STATE_COUNT
@@ -182,7 +188,7 @@ Definition at line [9537](final-platform-layer-h#l09537) of file [final_platform
 
 Max number of keyboard states.
 
-Definition at line [9094](final-platform-layer-h#l09094) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10234](final-platform-layer-h#l10234) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-typedef-members"></a>
 ## Typedef Documentation
@@ -196,7 +202,7 @@ typedef uint8_t fplGamepadGuid[FPL_GAMEPAD_GUID_SIZE]
 
 A typedef that defines a 16-byte GUID used to identify a game controller.
 
-Definition at line [9177](final-platform-layer-h#l09177) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10319](final-platform-layer-h#l10319) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga150e5a924eb3abf3b5dfed6f1ce623a4"></a>
 ## fplGamepadName
@@ -207,7 +213,7 @@ typedef char fplGamepadName[FPL_MAX_NAME_LENGTH]
 
 A typedef that defines the name of a game controller.
 
-Definition at line [9165](final-platform-layer-h#l09165) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10307](final-platform-layer-h#l10307) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -227,7 +233,7 @@ An enumeration of button states.
 | <a name="gga6f21f0adeede3ae52f5191ce765afc0aa1aa513ffa994272b77cd2118bda31035"></a>fplButtonState_Press | Key pressed. |
 | <a name="gga6f21f0adeede3ae52f5191ce765afc0aac7a79bac16ff894760be686cc2c6881a"></a>fplButtonState_Repeat | Key is held down. |
 
-Definition at line [8711](final-platform-layer-h#l08711) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9851](final-platform-layer-h#l09851) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa3b1d35a99b2ecc4c4e482fb68799ddb"></a>
 ## fplGamepadAxisSign
@@ -244,7 +250,7 @@ Half-axis selector used when an axis source is bound with the SDL +/- prefixes.
 | <a name="ggaa3b1d35a99b2ecc4c4e482fb68799ddbaa9d07dd443cfa31a0f5544e0dfb9b8dd"></a>fplGamepadAxisSign_Positive | Only the positive half (+aN form). Output is remapped to 0 .. 1. |
 | <a name="ggaa3b1d35a99b2ecc4c4e482fb68799ddbae1f3d633f99596cc770ae44de6d22bb5"></a>fplGamepadAxisSign_Negative | Only the negative half (-aN form). Output is remapped to 0 .. 1. |
 
-Definition at line [9381](final-platform-layer-h#l09381) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10525](final-platform-layer-h#l10525) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga7c042cb9a30bb62302c3944ea2dbae45"></a>
 ## fplGamepadAxisType
@@ -265,7 +271,7 @@ Logical analog axis slots filled by a [fplGamepadMapping](fplGamepadMapping-Stru
 | <a name="gga7c042cb9a30bb62302c3944ea2dbae45a10b477423127f602d6b2bee65db59fa2"></a>fplGamepadAxisType_RightTrigger | Right trigger (0 .. 1). |
 | <a name="gga7c042cb9a30bb62302c3944ea2dbae45a0a9dd5862e05e977223cdc8a5024404a"></a>fplGamepadAxisType_Count | Number of logical axis slots. |
 
-Definition at line [9411](final-platform-layer-h#l09411) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10555](final-platform-layer-h#l10555) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga9c22becb588a1afe57d40a81b84fba05"></a>
 ## fplGamepadButtonType
@@ -293,7 +299,7 @@ An enumeration of gamepad buttons.
 | <a name="gga9c22becb588a1afe57d40a81b84fba05a05174deab2e7d0d460f8e747ed08c51f"></a>fplGamepadButtonType_LeftShoulder | Left-Shoulder. |
 | <a name="gga9c22becb588a1afe57d40a81b84fba05a54f1e238f9e2cfe2028da32792a53aee"></a>fplGamepadButtonType_RightShoulder | Right-Shoulder. |
 
-Definition at line [9192](final-platform-layer-h#l09192) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10334](final-platform-layer-h#l10334) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa1c0b7da58c2ee4f065872d13b739013"></a>
 ## fplGamepadEventType
@@ -311,7 +317,7 @@ An enumeration of gamepad event types (Connected, Disconnected, StateChanged, et
 | <a name="ggaa1c0b7da58c2ee4f065872d13b739013a1be0fdcc6707636d2bbce588fa3ca0a8"></a>fplGamepadEventType_Disconnected | Gamepad disconnected. |
 | <a name="ggaa1c0b7da58c2ee4f065872d13b739013a1825e847a6668f5aa4bbad005d56710c"></a>fplGamepadEventType_StateChanged | Gamepad state updated. |
 
-Definition at line [9314](final-platform-layer-h#l09314) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10456](final-platform-layer-h#l10456) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga2696ac91c539fbe3eb1ae1d76a051e1c"></a>
 ## fplGamepadInputType
@@ -329,7 +335,7 @@ Source kind referenced by a single [fplGamepadInputBinding](fplGamepadInputBindi
 | <a name="gga2696ac91c539fbe3eb1ae1d76a051e1caa49c75e3cc959b2bb6e196cc92ebd584"></a>fplGamepadInputType_Axis | Analog axis at [fplGamepadInputBinding::index](fplGamepadInputBinding-Struct-Reference#a8d3a13586fbc2227f2edebb312341dd5). |
 | <a name="gga2696ac91c539fbe3eb1ae1d76a051e1ca6ad15cd25bba6a73b00b46031a4bdbc3"></a>fplGamepadInputType_Hat | Hat (POV) at [fplGamepadInputBinding::index](fplGamepadInputBinding-Struct-Reference#a8d3a13586fbc2227f2edebb312341dd5), sampled with [fplGamepadInputBinding::hatMask](fplGamepadInputBinding-Struct-Reference#a8aefef89e38f8b0d4b43363ca63373f1). |
 
-Definition at line [9366](final-platform-layer-h#l09366) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10510](final-platform-layer-h#l10510) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab78149cd0b0b0f83ad09e957b1d71bab"></a>
 ## fplGamepadPlatform
@@ -349,7 +355,7 @@ Target platform tag of a [fplGamepadMapping](fplGamepadMapping-Struct-Reference)
 | <a name="ggab78149cd0b0b0f83ad09e957b1d71baba0c78a29fecb25d02fbb439340376c938"></a>fplGamepadPlatform_Android | Android. |
 | <a name="ggab78149cd0b0b0f83ad09e957b1d71babafd20716fd8b3a404571cb795a597fe37"></a>fplGamepadPlatform_iOS | Apple iOS. |
 
-Definition at line [9432](final-platform-layer-h#l09432) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10576](final-platform-layer-h#l10576) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga83004aa202e01b7466034fbe15b9fe81"></a>
 ## fplInputConnectionState
@@ -368,7 +374,7 @@ Connection state of an input device.
 | <a name="gga83004aa202e01b7466034fbe15b9fe81a1b4650e68df5ced1a02eac90c1c29350"></a>fplInputConnectionState_Disconnected | Device is not currently connected. |
 | <a name="gga83004aa202e01b7466034fbe15b9fe81ab6c8a8aac973ddb60a43b6bdd9b45b33"></a>fplInputConnectionState_Connected | Device is currently connected. |
 
-Definition at line [9572](final-platform-layer-h#l09572) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10716](final-platform-layer-h#l10716) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga59ef02235b792a9dcff14b3a0369525c"></a>
 ## fplInputDeviceFeatureFlags
@@ -386,7 +392,7 @@ Bitmask describing the features a single [fplInputDevice](fplInputDevice-Struct-
 | <a name="gga59ef02235b792a9dcff14b3a0369525ca5ba2e5b0eeb14102cccbd5ef8947d146"></a>fplInputDeviceFeatureFlags_Events | Device can produce events. |
 | <a name="gga59ef02235b792a9dcff14b3a0369525ca934d4a86518706e53c412f273c2c2e28"></a>fplInputDeviceFeatureFlags_Hotplug | Device participates in hotplug notifications. |
 
-Definition at line [9555](final-platform-layer-h#l09555) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10699](final-platform-layer-h#l10699) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga9185f280678f06dd64a5d6d675a35a73"></a>
 ## fplKey
@@ -536,7 +542,7 @@ An enumeration of mapped keys (Based on MS Virtual-Key-Codes, mostly directly ma
 | <a name="gga9185f280678f06dd64a5d6d675a35a73ac18cdd873a1c8e688b3f8f1dc5969230"></a>fplKey_Last | Last key. |
 | <a name="gga9185f280678f06dd64a5d6d675a35a73ac05e587bea4acfa2be1c8d166143e34e"></a>fplKey_First | First key. |
 
-Definition at line [8724](final-platform-layer-h#l08724) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9864](final-platform-layer-h#l09864) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gad7f0f4414347fab47a40664c04ad6b1f"></a>
 ## fplKeyboardModifierFlags
@@ -562,7 +568,7 @@ An enumeration of keyboard modifier flags.
 | <a name="ggad7f0f4414347fab47a40664c04ad6b1fa71ad59175bbb51afe960e3f2152298d5"></a>fplKeyboardModifierFlags_NumLock | Numlock state is active. |
 | <a name="ggad7f0f4414347fab47a40664c04ad6b1fa8eefeb97ac1f44a4d196c7fa542907a8"></a>fplKeyboardModifierFlags_ScrollLock | Scrolllock state is active. |
 
-Definition at line [9061](final-platform-layer-h#l09061) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10201](final-platform-layer-h#l10201) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaa049d283866709b2444033d301d52adb"></a>
 ## fplMouseButtonType
@@ -583,7 +589,7 @@ An enumeration of mouse button types (Left, Right, etc.).
 | <a name="ggaa049d283866709b2444033d301d52adba61bf1c1e2ec79166a265311b718a5a66"></a>fplMouseButtonType_X2 | Second extended mouse button (typically "forward"). |
 | <a name="ggaa049d283866709b2444033d301d52adba7aadd65c36b6626ff7b3fa801d93b058"></a>fplMouseButtonType_MaxCount | Max mouse button count. |
 
-Definition at line [9120](final-platform-layer-h#l09120) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [10261](final-platform-layer-h#l10261) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation
@@ -645,6 +651,32 @@ Applies the built-in default convention to a raw device snapshot when no mapping
 
 > **Note:** The default convention follows SDL's "unknown DInput device" layout — buttons 0..3 → A/B/X/Y, 4/5 → shoulders, 8/9 → back/start, 10/11 → thumb buttons; axes 0/1 → left stick, 2/5 → right stick (XYZ-RZ DInput quirk), 6/7 → triggers; hat\[0\] → dpad. Backends that produce a different raw layout (e.g. Linux joydev) should still align with this ordering for the default to be useful.
 
+<a name="ga6790cc9d780709ee1067b42549aa0bcc"></a>
+## fplGetGamepadDevices()
+
+```c
+fpl_common_api uint32_t fplGetGamepadDevices ( fplInputDevice * outDevices, const uint32_t maxDevices )
+```
+
+Convenience wrapper that returns devices with [fplInputSourceType_Gamepad](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a634c5851d67be95635e98193f1688e93).
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[out\] | outDevices | Caller-supplied array, may be null when `maxDevices` is 0. |
+| \[in\] | maxDevices | Capacity of `outDevices`. |
+
+> **Returns:** Returns the number of devices written, or the number of available devices when
+> 
+> `outDevices`
+> is null or
+> 
+> `maxDevices`
+> is 0.
+
+> **See also:** [fplGetInputDevices()](#gad19cbacdb9b0718caabdeac505703cee)
+
 <a name="gaa977aee50d8dc6d587446d4a1e1ac0aa"></a>
 ## fplGetInputBackendSupport()
 
@@ -701,7 +733,65 @@ Enumerates all input devices currently known to the input subsystem.
 | \[out\] | outDevices | Caller-supplied array, may be null when `maxDevices` is 0. |
 | \[in\] | maxDevices | Capacity of `outDevices`. |
 
-> **Returns:** Number of devices written.
+> **Returns:** Returns the number of devices written, or the number of available devices when
+> 
+> `outDevices`
+> is null or
+> 
+> `maxDevices`
+> is 0.
+
+<a name="gaf70109b7cad0f2ce59f33edb78c0ef41"></a>
+## fplGetKeyboardDevices()
+
+```c
+fpl_common_api uint32_t fplGetKeyboardDevices ( fplInputDevice * outDevices, const uint32_t maxDevices )
+```
+
+Convenience wrapper that returns devices with [fplInputSourceType_Keyboard](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5183927096ec1552ed3e2822fccd1db2).
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[out\] | outDevices | Caller-supplied array, may be null when `maxDevices` is 0. |
+| \[in\] | maxDevices | Capacity of `outDevices`. |
+
+> **Returns:** Returns the number of devices written, or the number of available devices when
+> 
+> `outDevices`
+> is null or
+> 
+> `maxDevices`
+> is 0.
+
+> **See also:** [fplGetInputDevices()](#gad19cbacdb9b0718caabdeac505703cee)
+
+<a name="gaccfba437722b033ff1bfdaae3ecf6ace"></a>
+## fplGetMouseDevices()
+
+```c
+fpl_common_api uint32_t fplGetMouseDevices ( fplInputDevice * outDevices, const uint32_t maxDevices )
+```
+
+Convenience wrapper that returns devices with [fplInputSourceType_Mouse](Settings-Configurations#gga21669fd84cb010b7a08385106ca6d2d0a5e866a7e90511bb9cef59b023b9cd96e).
+
+**Parameters**
+
+| Direction | Parameter | Description |
+|---|---|---|
+| \[out\] | outDevices | Caller-supplied array, may be null when `maxDevices` is 0. |
+| \[in\] | maxDevices | Capacity of `outDevices`. |
+
+> **Returns:** Returns the number of devices written, or the number of available devices when
+> 
+> `outDevices`
+> is null or
+> 
+> `maxDevices`
+> is 0.
+
+> **See also:** [fplGetInputDevices()](#gad19cbacdb9b0718caabdeac505703cee)
 
 <a name="ga10c2a18507af9329ca9c8fa00a097e00"></a>
 ## fplKeyGetName()
@@ -735,6 +825,16 @@ Polls the current gamepad states and writes it out into the output structure.
 |---|---|---|
 | \[out\] | outStates | Reference to the gamepad states structure [fplGamepadStates](fplGamepadStates-Struct-Reference). |
 
+> **Returns:** Returns true when a gamepad backend has reported a gamepad, false when none was reported, gamepads are not enabled, the platform is not initialized or
+> 
+> `outStates`
+> is fpl_null. Use
+> 
+> [fplGamepadState::isConnected](fplGamepadState-Struct-Reference#a3e908d1921955f29be07da1e293dc5ca)
+> to see which slots hold a connected gamepad.
+
+> **Note:** On Unix/BSD there is no gamepad backend, this always returns false.
+
 > **See also:** [Gamepad](Polling-of-input-states#subsection_category_input_polling_gamepad)
 
 <a name="ga851f0ff6e1d610720448215ab8214415"></a>
@@ -751,6 +851,11 @@ Polls the current keyboard state and writes it out into the output structure.
 | Direction | Parameter | Description |
 |---|---|---|
 | \[out\] | outState | Reference to the keyboard state structure [fplKeyboardState](fplKeyboardState-Struct-Reference). |
+
+> **Returns:** Returns true when a keyboard backend has written the state, false when the keyboard is not enabled, no keyboard backend is active, the platform is not initialized or
+> 
+> `outState`
+> is fpl_null.
 
 > **See also:** [Keyboard](Polling-of-input-states#subsection_category_input_polling_keyboard)
 
@@ -769,6 +874,11 @@ Polls the current mouse state and writes it out into the output structure.
 |---|---|---|
 | \[out\] | outState | Reference to the mouse state structure [fplMouseState](fplMouseState-Struct-Reference). |
 
+> **Returns:** Returns true when a mouse backend has written the state, false when the mouse is not enabled, no mouse backend is active, the platform is not initialized or
+> 
+> `outState`
+> is fpl_null.
+
 > **See also:** [Mouse](Polling-of-input-states#subsection_category_input_polling_mouse)
 
 <a name="gadd1d5c8312f46b8f17cc514d86755cc3"></a>
@@ -780,4 +890,7 @@ fpl_common_api bool fplUpdateInputDevices ( void )
 
 Refreshes the input subsystem's device list and processes pending hotplug events.
 
-> **Returns:** True when at least one backend reported a change.
+> **Returns:** Returns false when the platform is not initialized or the input events are disabled (
+> 
+> [fplInputSettings::disabledEvents](fplInputSettings-Struct-Reference#a99ce4a7d960929a39e9c8649a87ff436)
+> ), true otherwise.

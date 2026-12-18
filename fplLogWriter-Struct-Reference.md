@@ -15,7 +15,7 @@ Stores log writer settings. [More...](#details)
 
 Stores log writer settings.
 
-Definition at line [7053](final-platform-layer-h#l07053) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7749](final-platform-layer-h#l07749) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -29,7 +29,7 @@ fplLogWriterConsole fplLogWriter::console
 
 Console.
 
-Definition at line [7057](final-platform-layer-h#l07057) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7753](final-platform-layer-h#l07753) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a82d72aa169da7a9b591c09357709ceaf"></a>
 ## custom
@@ -40,7 +40,7 @@ fplLogWriterCustom fplLogWriter::custom
 
 Custom.
 
-Definition at line [7059](final-platform-layer-h#l07059) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7755](final-platform-layer-h#l07755) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a296dd6fbc9c976470ec08cfd0c4c588d"></a>
 ## flags
@@ -51,7 +51,7 @@ fplLogWriterFlags fplLogWriter::flags
 
 Flags.
 
-Definition at line [7055](final-platform-layer-h#l07055) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7751](final-platform-layer-h#l07751) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

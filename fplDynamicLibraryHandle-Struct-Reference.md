@@ -14,7 +14,7 @@ Stores the internal handle to a dynamic library. [More...](#details)
 
 Stores the internal handle to a dynamic library.
 
-Definition at line [7200](final-platform-layer-h#l07200) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7898](final-platform-layer-h#l07898) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -28,7 +28,7 @@ fplInternalDynamicLibraryHandle fplDynamicLibraryHandle::internalHandle
 
 Internal library handle.
 
-Definition at line [7202](final-platform-layer-h#l07202) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7900](final-platform-layer-h#l07900) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="adf38823a24dcfc839c65092325428fc2"></a>
 ## isValid
@@ -39,7 +39,7 @@ fpl_b32 fplDynamicLibraryHandle::isValid
 
 Library opened successfully.
 
-Definition at line [7204](final-platform-layer-h#l07204) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7902](final-platform-layer-h#l07902) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

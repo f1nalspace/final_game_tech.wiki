@@ -4,7 +4,7 @@ This category contains assertion &amp; debug macro functions. [More...](#details
 
 | Type | Name |
 |---|---|
-| #define | [fplAlwaysAssert](#ga63102ad9913c00f34ea320cab6f0a162)(exp)<br>Always crashes the application with a null-pointer assignment when the specified expression evaluates to false. |
+| #define | [fplAlwaysAssert](#ga63102ad9913c00f34ea320cab6f0a162)(exp)<br>Always stops the debugger and crashes the application when the specified expression evaluates to false, in release builds as well. |
 | #define | [fplAssert](#ga966f7de1265d2a2114a2432f83ce7152)(exp)<br>Breaks with a runtime assertion when the specified expression evaluates to false. |
 | #define | [fplAssertPtr](#gab77f42de2da51309d5d57f03b9dd6fc6)(ptr)<br>Breaks when the specified pointer is null. |
 | #define | [fplDebugBreak](#gab824a68efaf8cca5331f8b8979fd3a11)()<br>Stops the debugger on this line always. |
@@ -32,7 +32,7 @@ This category contains assertion &amp; debug macro functions.
 #define fplAlwaysAssert ( exp)
 ```
 
-Always crashes the application with a null-pointer assignment when the specified expression evaluates to false.
+Always stops the debugger and crashes the application when the specified expression evaluates to false, in release builds as well.
 
 **Parameters**
 
@@ -40,7 +40,7 @@ Always crashes the application with a null-pointer assignment when the specified
 |---|---|---|
 | \[in\] | exp | Expression to evaluate. |
 
-Definition at line [3137](final-platform-layer-h#l03137) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3484](final-platform-layer-h#l03484) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga966f7de1265d2a2114a2432f83ce7152"></a>
 ## fplAssert
@@ -57,7 +57,7 @@ Breaks with a runtime assertion when the specified expression evaluates to false
 |---|---|---|
 | \[in\] | exp | Expression to evaluate. |
 
-Definition at line [3123](final-platform-layer-h#l03123) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3470](final-platform-layer-h#l03470) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab77f42de2da51309d5d57f03b9dd6fc6"></a>
 ## fplAssertPtr
@@ -74,7 +74,7 @@ Breaks when the specified pointer is null.
 |---|---|---|
 | \[in\] | ptr | Pointer to evaluate. |
 
-Definition at line [3144](final-platform-layer-h#l03144) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3491](final-platform-layer-h#l03491) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab824a68efaf8cca5331f8b8979fd3a11"></a>
 ## fplDebugBreak
@@ -85,7 +85,7 @@ Definition at line [3144](final-platform-layer-h#l03144) of file [final_platform
 
 Stops the debugger on this line always.
 
-Definition at line [3186](final-platform-layer-h#l03186) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3533](final-platform-layer-h#l03533) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga7f62d3b323ce8b683c9d65f5d94ded1e"></a>
 ## fplStaticAssert
@@ -102,7 +102,7 @@ Breaks the compilation when the specified expression evaluates to false.
 |---|---|---|
 | \[in\] | exp | Expression to evaluate. |
 
-Definition at line [3130](final-platform-layer-h#l03130) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [3477](final-platform-layer-h#l03477) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation

@@ -9,6 +9,7 @@ Stores settings, such as window, video, etc. [More...](#details)
 | [fplAudioSettings](fplAudioSettings-Struct-Reference) | [audio](#a930b054988c05c2fe13271dc94f75d9f)<br>Audio settings. |
 | [fplConsoleSettings](fplConsoleSettings-Struct-Reference) | [console](#ace64fa03a91fbae5550a5c2544a8c4c5)<br>Console settings. |
 | [fplInputSettings](fplInputSettings-Struct-Reference) | [input](#adadf585631f48b42c031d7ed6fa3aa4e)<br>Input settings. |
+| [fplLocaleSettings](fplLocaleSettings-Struct-Reference) | [locale](#ac7c41feb87ae485c0f582c95333c9edf)<br>Locale settings. |
 | [fplMemorySettings](fplMemorySettings-Struct-Reference) | [memory](#abfdd95d11fad621afacf108194b33d8f)<br>Memory settings. |
 | [fplVideoSettings](fplVideoSettings-Struct-Reference) | [video](#af107f19d489a9b6c9b03a5534ea7a187)<br>Video settings. |
 | [fplWindowSettings](fplWindowSettings-Struct-Reference) | [window](#a1fb7180bd7fc7671451233c467db4a42)<br>Window settings. |
@@ -18,7 +19,7 @@ Stores settings, such as window, video, etc. [More...](#details)
 
 Stores settings, such as window, video, etc.
 
-Definition at line [6870](final-platform-layer-h#l06870) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7563](final-platform-layer-h#l07563) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -32,7 +33,7 @@ fplAudioSettings fplSettings::audio
 
 Audio settings.
 
-Definition at line [6876](final-platform-layer-h#l06876) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7569](final-platform-layer-h#l07569) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ace64fa03a91fbae5550a5c2544a8c4c5"></a>
 ## console
@@ -43,7 +44,7 @@ fplConsoleSettings fplSettings::console
 
 Console settings.
 
-Definition at line [6880](final-platform-layer-h#l06880) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7573](final-platform-layer-h#l07573) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="adadf585631f48b42c031d7ed6fa3aa4e"></a>
 ## input
@@ -54,7 +55,18 @@ fplInputSettings fplSettings::input
 
 Input settings.
 
-Definition at line [6878](final-platform-layer-h#l06878) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7571](final-platform-layer-h#l07571) of file [final_platform_layer.h](final-platform-layer-h).
+
+<a name="ac7c41feb87ae485c0f582c95333c9edf"></a>
+## locale
+
+```c
+fplLocaleSettings fplSettings::locale
+```
+
+Locale settings.
+
+Definition at line [7577](final-platform-layer-h#l07577) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="abfdd95d11fad621afacf108194b33d8f"></a>
 ## memory
@@ -65,7 +77,7 @@ fplMemorySettings fplSettings::memory
 
 Memory settings.
 
-Definition at line [6882](final-platform-layer-h#l06882) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7575](final-platform-layer-h#l07575) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="af107f19d489a9b6c9b03a5534ea7a187"></a>
 ## video
@@ -76,7 +88,7 @@ fplVideoSettings fplSettings::video
 
 Video settings.
 
-Definition at line [6874](final-platform-layer-h#l06874) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7567](final-platform-layer-h#l07567) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a1fb7180bd7fc7671451233c467db4a42"></a>
 ## window
@@ -87,7 +99,7 @@ fplWindowSettings fplSettings::window
 
 Window settings.
 
-Definition at line [6872](final-platform-layer-h#l06872) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7565](final-platform-layer-h#l07565) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

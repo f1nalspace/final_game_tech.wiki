@@ -16,7 +16,7 @@ Stores the version information for the operating system. [More...](#details)
 
 Stores the version information for the operating system.
 
-Definition at line [5493](final-platform-layer-h#l05493) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6085](final-platform-layer-h#l06085) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -30,7 +30,7 @@ char fplOSVersionInfos::distributionName[FPL_MAX_NAME_LENGTH]
 
 Name of the distribution (may be empty).
 
-Definition at line [5497](final-platform-layer-h#l05497) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6089](final-platform-layer-h#l06089) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a9bcf7ba55a4b2645c240d94dc18a6e04"></a>
 ## distributionVersion
@@ -41,7 +41,7 @@ fplVersionInfo fplOSVersionInfos::distributionVersion
 
 Version of the distribution (may be empty).
 
-Definition at line [5501](final-platform-layer-h#l05501) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6093](final-platform-layer-h#l06093) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a907a844931cf422df5933ad6194b3566"></a>
 ## osName
@@ -52,7 +52,7 @@ char fplOSVersionInfos::osName[FPL_MAX_NAME_LENGTH]
 
 Name of the operating system.
 
-Definition at line [5495](final-platform-layer-h#l05495) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6087](final-platform-layer-h#l06087) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="a95a31aa850efbf5ccda9cad65b62458a"></a>
 ## osVersion
@@ -63,7 +63,7 @@ fplVersionInfo fplOSVersionInfos::osVersion
 
 Version of the operating system.
 
-Definition at line [5499](final-platform-layer-h#l05499) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6091](final-platform-layer-h#l06091) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

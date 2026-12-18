@@ -7,6 +7,7 @@ This category contains types and functions for handling files and directories. [
 | struct | [fplFileEntry](fplFileEntry-Struct-Reference)<br>A structure containing the information for a file or directory (name, type, attributes, etc.). [More...](fplFileEntry-Struct-Reference#details) |
 | struct | [fplFileHandle](fplFileHandle-Struct-Reference)<br>The file handle structure. [More...](fplFileHandle-Struct-Reference#details) |
 | union | [fplFilePermissions](fplFilePermissions-Union-Reference)<br>[fplFilePermissionMasks](#ga59c3af14b7a224261a59f25891a51477) operator overloads for C++. [More...](fplFilePermissions-Union-Reference#details) |
+| struct | [fplFilePermissions::\[struct\].__unnamed0__](fplFilePermissions-struct-unnamed0-Struct-Reference) |
 | struct | [fplFileTimeStamps](fplFileTimeStamps-Struct-Reference)<br>A structure containing timestamps for creation/access/modify date. [More...](fplFileTimeStamps-Struct-Reference#details) |
 | union | [fplInternalFileEntryHandle](fplInternalFileEntryHandle-Union-Reference)<br>FileAttributeFlags operator overloads for C++. [More...](fplInternalFileEntryHandle-Union-Reference#details) |
 | union | [fplInternalFileHandle](fplInternalFileHandle-Union-Reference)<br>A union containing the internal file handle for any platform. [More...](fplInternalFileHandle-Union-Reference#details) |
@@ -87,7 +88,7 @@ typedef uint64_t fplFileTimeStamp
 
 The elapsed seconds since the UNIX epoch (1970-01-01 00:00:00).
 
-Definition at line [8234](final-platform-layer-h#l08234) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9362](final-platform-layer-h#l09362) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-enum-members"></a>
 ## Enumeration Type Documentation
@@ -109,7 +110,7 @@ An enumeration of file attribute flags (Normal, Readonly, Hidden, etc.).
 | <a name="ggaa851beac4d192774aa40d8ea6db3a92ea608fbbba2833b74f3553f322ac5a2905"></a>fplFileAttributeFlags_System | System. |
 | <a name="ggaa851beac4d192774aa40d8ea6db3a92ea059419688984e6bfadefba5d4f53ff3d"></a>fplFileAttributeFlags_Archive | Archive. |
 
-Definition at line [8193](final-platform-layer-h#l08193) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9321](final-platform-layer-h#l09321) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gadba9ac7fcf14797bdcd438f4258c986e"></a>
 ## fplFileEntryType
@@ -126,7 +127,7 @@ An enumeration of file entry types (File, Directory, etc.).
 | <a name="ggadba9ac7fcf14797bdcd438f4258c986eacc53c7120509f26fbafe54bd12825968"></a>fplFileEntryType_File | Entry is a file. |
 | <a name="ggadba9ac7fcf14797bdcd438f4258c986ea9047947bb5eaae3ccf7663878b930ebb"></a>fplFileEntryType_Directory | Entry is a directory. |
 
-Definition at line [8127](final-platform-layer-h#l08127) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9255](final-platform-layer-h#l09255) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gab0e1ad7e10fad20964972918791f61d5"></a>
 ## fplFilePermissionFlags
@@ -144,7 +145,7 @@ An enumeration of file permission flags.
 | <a name="ggab0e1ad7e10fad20964972918791f61d5aed6d53d8dc2cd574c224cdc54a52c479"></a>fplFilePermissionFlags_CanWrite | CanWrite. |
 | <a name="ggab0e1ad7e10fad20964972918791f61d5aa37a00850b87388691dc8a4dd564aa59"></a>fplFilePermissionFlags_CanRead | CanRead. |
 
-Definition at line [8140](final-platform-layer-h#l08140) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9268](final-platform-layer-h#l09268) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="ga59c3af14b7a224261a59f25891a51477"></a>
 ## fplFilePermissionMasks
@@ -164,7 +165,7 @@ An enumeration of file permission types.
 | <a name="gga59c3af14b7a224261a59f25891a51477a1c4d631f5ee44104ff06947bc841a28d"></a>fplFilePermissionMasks_Group | Group. |
 | <a name="gga59c3af14b7a224261a59f25891a51477ac5f2725eb282a23b07c1d39c5b587baf"></a>fplFilePermissionMasks_Owner | Owner. |
 
-Definition at line [8157](final-platform-layer-h#l08157) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9285](final-platform-layer-h#l09285) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="gaffc7367fb6f1ea607b74c6fc0c861eb6"></a>
 ## fplFilePositionMode
@@ -181,7 +182,7 @@ An enumeration of file position modes (Beginning, Current, End).
 | <a name="ggaffc7367fb6f1ea607b74c6fc0c861eb6a76d91875c3aaa86e97299e13043395a7"></a>fplFilePositionMode_Current | Starts from the current position. |
 | <a name="ggaffc7367fb6f1ea607b74c6fc0c861eb6acbec8100328ecdd21dc4c6cd8caa10f5"></a>fplFilePositionMode_End | Starts from the end. |
 
-Definition at line [8114](final-platform-layer-h#l08114) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [9242](final-platform-layer-h#l09242) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-func-members"></a>
 ## Function Documentation
@@ -201,7 +202,7 @@ Creates all the directories in the given path.
 |---|---|---|
 | \[in\] | path | The path to the directory. |
 
-> **Returns:** Returns true when at least one directory was created, false otherwise.
+> **Returns:** Returns true when the last directory was created or already exists, false otherwise.
 
 <a name="ga1a499efec1480c30a0eb024b15e7aa7b"></a>
 ## fplDirectoryExists()
@@ -233,7 +234,7 @@ Iterates through files/directories in the given directory.
 
 | Direction | Parameter | Description |
 |---|---|---|
-| \[in\] | path | The full path. |
+| \[in\] | path | The full path. An empty path is the current working directory. |
 | \[in\] | filter | The filter wildcard. If empty or null, it is rewritten internally to "\*" (match all) and stored as such in the entry's internal root info. |
 | \[out\] | entry | Reference to the file entry structure [fplFileEntry](fplFileEntry-Struct-Reference). |
 
@@ -251,6 +252,8 @@ path
 > 
 > entry
 > ; the caller may free or reuse the source strings immediately after this call returns.
+
+The entries "." and ".." are never returned.
 
 > **See also:** [Directory Traversing](Working-with-Paths-Files#section_category_io_paths_traversing)
 
@@ -293,6 +296,8 @@ Gets the next file entry from iterating through files/directories.
 > **Note:** This function is not recursive, so it will traverse the first level only!
 
 When no entries are found, the resources are automatically cleaned up.
+
+The entries "." and ".." are never returned.
 
 > **See also:** [Directory Traversing](Working-with-Paths-Files#section_category_io_paths_traversing)
 
@@ -365,9 +370,11 @@ Copies the given source file to the target path and returns true when the copy w
 |---|---|---|
 | \[in\] | sourceFilePath | The source file path. |
 | \[in\] | targetFilePath | The target file path. |
-| \[in\] | overwrite | The overwrite boolean indicating if the file can be overwritten or not. |
+| \[in\] | overwrite | The overwrite boolean indicating if the file can be overwritten or not. When false, the call fails when the target exists and the target is left untouched. |
 
 > **Returns:** Returns true when the file was copied, false otherwise.
+
+> **Note:** On POSIX a target that the call created is removed again when the copy fails, a new target gets the permission bits of the source minus umask and an overwritten target keeps its own.
 
 <a name="ga2f68ddfa5929509f421b5dd37487c470"></a>
 ## fplFileCreateBinary()
@@ -813,7 +820,11 @@ Sets the current file position by the given position, depending on the mode it's
 | \[in\] | position | Position in bytes. |
 | \[in\] | mode | Position mode. |
 
-> **Note:** Depending on the platform/architecture, this supports a max size of 2^31 or 2^63 bytes.
+> **Returns:** Returns the new file position in bytes from the beginning of the file, or zero when the file handle is fpl_null or not valid.
+
+> **Note:** When the seek itself fails, Win32 returns zero and POSIX returns the -1 of lseek() converted to the unsigned return type.
+
+Depending on the platform/architecture, this supports a max size of 2^31 or 2^63 bytes.
 
 > **See also:** [Setting the current file position (Seeking)](Using-Binary-Files#subsection_category_io_binaryfiles_pos_set)
 
@@ -834,7 +845,11 @@ Sets the current file position by the given position, depending on the mode it's
 | \[in\] | position | Position in bytes. |
 | \[in\] | mode | Position mode. |
 
-> **Note:** Supports max size of 2^31.
+> **Returns:** Returns the new file position in bytes from the beginning of the file, or zero when the file handle is fpl_null or not valid.
+
+> **Note:** When the seek itself fails, Win32 returns zero and POSIX returns the -1 of lseek() converted to the unsigned return type.
+
+Supports max size of 2^31.
 
 > **See also:** [Setting the current file position (Seeking)](Using-Binary-Files#subsection_category_io_binaryfiles_pos_set)
 
@@ -855,7 +870,11 @@ Sets the current file position by the given position, depending on the mode it's
 | \[in\] | position | Position in bytes. |
 | \[in\] | mode | Position mode. |
 
-> **Note:** Supports max size of 2^63.
+> **Returns:** Returns the new file position in bytes from the beginning of the file, or zero when the file handle is fpl_null or not valid.
+
+> **Note:** When the seek itself fails, Win32 returns zero and POSIX returns the -1 of lseek() converted to the unsigned return type.
+
+Supports max size of 2^63.
 
 > **See also:** [Setting the current file position (Seeking)](Using-Binary-Files#subsection_category_io_binaryfiles_pos_set)
 

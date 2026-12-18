@@ -13,7 +13,7 @@ Stores custom logging properties. [More...](#details)
 
 Stores custom logging properties.
 
-Definition at line [7044](final-platform-layer-h#l07044) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7740](final-platform-layer-h#l07740) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ fpl_log_func_callback* fplLogWriterCustom::callback
 
 User callback.
 
-Definition at line [7046](final-platform-layer-h#l07046) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [7742](final-platform-layer-h#l07742) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 

@@ -6,6 +6,7 @@
 # <a name="section_console_examples"></a> Console examples
 
 - [Hello World Console Application!](Hello-World-Console-Application)
+- [Start a program and capture its output](Start-a-program-and-capture-its-output)
 - [Simple audio playback](Simple-audio-playback)
 
 # <a name="section_windowed_examples"></a> Window examples

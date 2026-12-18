@@ -13,7 +13,7 @@ Stores the mapping of all audio channels to an audio speaker. [More...](#details
 
 Stores the mapping of all audio channels to an audio speaker.
 
-Definition at line [6275](final-platform-layer-h#l06275) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6916](final-platform-layer-h#l06916) of file [final_platform_layer.h](final-platform-layer-h).
 
 <a name="doc-variable-members"></a>
 ## Field Documentation
@@ -27,7 +27,7 @@ fplAudioChannelType fplAudioChannelMap::speakers[FPL_MAX_AUDIO_CHANNEL_COUNT]
 
 The mapping from channel 0-31 to an audio speaker.
 
-Definition at line [6277](final-platform-layer-h#l06277) of file [final_platform_layer.h](final-platform-layer-h).
+Definition at line [6918](final-platform-layer-h#l06918) of file [final_platform_layer.h](final-platform-layer-h).
 
 ---
 
